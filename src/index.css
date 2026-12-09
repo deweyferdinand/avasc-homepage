@@ -1308,6 +1308,13 @@ footer {
 .college-index a { color: var(--color-leaf); padding-block: 0.45rem; }
 
 .college-story { max-width: 44rem; }
+.college-devotion { margin: 1.75rem 0 0; }
+.college-devotion img { border-radius: 0 2rem 0 0; }
+.college-devotion figcaption {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin-top: 0.6rem;
+}
 .college-story section { scroll-margin-top: 2rem; }
 .college-story section + section {
   border-top: 1px solid var(--border);

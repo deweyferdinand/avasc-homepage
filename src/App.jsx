@@ -428,9 +428,9 @@ function App({ page = "home" }) {
         <section aria-labelledby="about-title" className="section about-section" id="about">
           <div className="container split-layout">
             <SectionImage
-              name="field-notes"
+                name="velankanni-coast"
               className="about-image"
-              alt="Illustration of a botanical sketchbook, a leaf specimen and a hand lens."
+                alt="Watercolour of Vellankanni Madha holding the infant Jesus, with the white basilica beside the sea."
             />
             <div className="about-copy">
               <SectionIntro
@@ -566,7 +566,7 @@ function App({ page = "home" }) {
               <SectionImage
                 name="campus-workshop"
                 className="campus-image"
-                alt="Illustration of students building a paper model together at a library table."
+                alt="Stained-glass illustration of Vellankanni Madha and the infant Jesus surrounded by green and gold glass."
               />
               <div className="campus-links">
                 <Heading as={3}>Spaces for learning and connection</Heading>

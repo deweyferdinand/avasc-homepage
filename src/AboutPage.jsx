@@ -46,6 +46,14 @@ export default function AboutPage() {
               Sixty-nine students and six faculty members made up the first four departments
               on the new campus.</p>
             <a className="college-reference" href={`${collegeSite}/history`}>Read the college history</a>
+            <figure className="college-devotion" id="madha">
+              <SectionImage
+                name="velankanni-portrait"
+                alt="Devotional portrait of Vellankanni Madha in a gold sari, holding the crowned infant Jesus."
+                sizes="(max-width: 740px) 94vw, (max-width: 1120px) 62vw, 704px"
+              />
+              <figcaption>Vellankanni Madha, Our Lady of Good Health</figcaption>
+            </figure>
           </section>
           <section id="mission" aria-labelledby="mission-title">
             <h2 className="section-title" id="mission-title">Vision and mission</h2>
