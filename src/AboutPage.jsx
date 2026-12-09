@@ -1,0 +1,73 @@
+import SectionImage from "./SectionImage.jsx";
+
+const collegeSite = "https://avasctnj.edu.in";
+
+export default function AboutPage() {
+  return (
+    <main id="main" className="college-about">
+      <section className="college-intro" aria-labelledby="college-title">
+        <div className="container">
+          <nav aria-label="Breadcrumb" className="college-breadcrumb">
+            <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">About</span>
+          </nav>
+          <div className="college-intro-grid">
+            <div>
+              <h1 id="college-title" className="hero-title">About <em>AVASC</em></h1>
+              <p className="college-lead">Annai Vailankanni Arts and Science College opened in
+                Thanjavur in 2009 to make higher education accessible to students across rural
+                and urban communities.</p>
+            </div>
+            <figure>
+              <SectionImage
+                name="college-entrance"
+                alt="The curved entrance canopy and blue façade at Bishop Sundaram Campus."
+                sizes="(max-width: 740px) 94vw, (max-width: 1312px) 56vw, 710px"
+                priority
+              />
+              <figcaption>Bishop Sundaram Campus, Thanjavur</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <div className="container college-body">
+        <nav aria-label="On this page" className="college-index">
+          <h2>On this page</h2>
+          <a href="#history">Our history</a>
+          <a href="#mission">Vision and mission</a>
+          <a href="#profile">College profile</a>
+        </nav>
+        <div className="college-story">
+          <section id="history" aria-labelledby="history-title">
+            <h2 className="section-title" id="history-title">Our history</h2>
+            <p>Bishop M. Devadass Ambrose founded the college so that a student’s background or
+              family income would not stand in the way of earning a degree. The first classes
+              met in V.O.C. Nagar in the 2009–10 academic year.</p>
+            <p>On 16 June 2010, teaching began at Bishop Sundaram Campus on Pudukkottai Road.
+              Sixty-nine students and six faculty members made up the first four departments
+              on the new campus.</p>
+            <a className="college-reference" href={`${collegeSite}/history`}>Read the college history</a>
+          </section>
+          <section id="mission" aria-labelledby="mission-title">
+            <h2 className="section-title" id="mission-title">Vision and mission</h2>
+            <p>AVASC connects academic study with ethical judgment. Its vision gives physical
+              health, emotional balance and service to others a place alongside preparation for work.</p>
+            <p>The college’s mission includes widening access for rural students, developing
+              communication and independent study skills, and helping graduates take responsibility
+              for the communities in which they live.</p>
+            <a className="college-reference" href={`${collegeSite}/vision-and-mission`}>Read the full vision and mission</a>
+          </section>
+          <section id="profile" aria-labelledby="profile-title">
+            <h2 className="section-title" id="profile-title">College profile</h2>
+            <dl className="college-facts">
+              <div><dt>Affiliating university</dt><dd>Bharathidasan University, Tiruchirappalli</dd></div>
+              <div><dt>College type</dt><dd>Coeducational, self-financing</dd></div>
+              <div><dt>Accreditation</dt><dd>NAAC A+ in the first cycle, with a score of 3.45</dd></div>
+              <div><dt>Campus address</dt><dd>Bishop Sundaram Campus, Pudukkottai Road, Thanjavur, Tamil Nadu 613007</dd></div>
+            </dl>
+            <a className="college-reference" href={`${collegeSite}/college-profile`}>View the official college profile</a>
+          </section>
+        </div>
+      </div>
+    </main>
+  );
+}

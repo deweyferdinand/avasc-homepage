@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import AboutPage from "./AboutPage.jsx";
+import SectionImage from "./SectionImage.jsx";
 
 const iconPaths = {
   arrow: (
@@ -155,13 +157,13 @@ function Heading({
 }
 
 const navItems = [
-  { label: "About", target: "#about" },
-  { label: "Academics", target: "#academics" },
-  { label: "Admissions", target: "#admissions" },
-  { label: "Research", target: "#research" },
-  { label: "Campus Life", target: "#campus" },
-  { label: "Student Services", target: "#services" },
-  { label: "Placements", target: "#placements" },
+  { label: "About", target: "/about" },
+  { label: "Academics", target: "/#academics" },
+  { label: "Admissions", target: "/#admissions" },
+  { label: "Research", target: "/#research" },
+  { label: "Campus Life", target: "/#campus" },
+  { label: "Student Services", target: "/#services" },
+  { label: "Placements", target: "/#placements" },
 ];
 
 const quickLinks = [
@@ -211,7 +213,7 @@ const serviceGroups = [
 
 function Brand({ compact = false }) {
   return (
-    <Link className={`brand${compact ? " brand-compact" : ""}`} href="#top">
+    <Link className={`brand${compact ? " brand-compact" : ""}`} href="/#top">
       <img
         alt="Annai Vailankanni Arts and Science College, affiliated to Bharathidasan University, accredited A plus by NAAC"
         className="official-logo"
@@ -220,23 +222,6 @@ function Brand({ compact = false }) {
         width="1156"
       />
     </Link>
-  );
-}
-
-function SectionImage({ name, alt, className = "", priority = false }) {
-  return (
-    <img
-      className={`section-image ${className}`.trim()}
-      src={`/images/${name}-1280.jpg`}
-      srcSet={`/images/${name}-640.jpg 640w, /images/${name}-1280.jpg 1280w`}
-      sizes="(max-width: 860px) 94vw, (max-width: 1280px) 50vw, 620px"
-      width="1280"
-      height="853"
-      alt={alt}
-      loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : undefined}
-      decoding="async"
-    />
   );
 }
 
@@ -256,7 +241,8 @@ function SectionIntro({
   );
 }
 
-function App() {
+function App({ page = "home" }) {
+  const isAbout = page === "about";
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const menuButton = useRef(null);
@@ -289,9 +275,9 @@ function App() {
           <div className="container utility-inner">
             <span className="utility-note">Official information gateway</span>
             <nav aria-label="Utility navigation" className="utility-links">
-              <Link href="#services">Student services</Link>
-              <Link href="#community">Alumni</Link>
-              <Link href="#contact">Contact</Link>
+              <Link href="/#services">Student services</Link>
+              <Link href="/#community">Alumni</Link>
+              <Link href="/#contact">Contact</Link>
               <Button
                 ref={searchButton}
                 ariaLabel={searchOpen ? "Close site search" : "Open site search"}
@@ -328,23 +314,6 @@ function App() {
         </div>
         <div className="nav-shell">
           <div className="container nav-inner">
-            <nav
-              aria-label="Primary navigation"
-              id="primary-navigation"
-              className={`primary-nav${menuOpen ? " is-open" : ""}`}
-            >
-              {navItems.map((item) => (
-                <Link href={item.target} key={item.label} onClick={closeMenu}>
-                  {item.label}
-                </Link>
-              ))}
-              <Link className="mobile-community-link" href="#community" onClick={closeMenu}>
-                Alumni & community
-              </Link>
-            </nav>
-            <Link className="button button-primary nav-cta" href="#admissions">
-              Admission guide <Icon name="arrow" size={17} />
-            </Link>
             <Button
               ref={menuButton}
               aria-controls="primary-navigation"
@@ -356,10 +325,33 @@ function App() {
               <Icon name={menuOpen ? "close" : "menu"} />
               Menu
             </Button>
+            <nav
+              aria-label="Primary navigation"
+              id="primary-navigation"
+              className={`primary-nav${menuOpen ? " is-open" : ""}`}
+            >
+              {navItems.map((item) => (
+                <Link
+                  href={item.target}
+                  key={item.label}
+                  onClick={closeMenu}
+                  aria-current={isAbout && item.target === "/about" ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link className="mobile-community-link" href="/#community" onClick={closeMenu}>
+                Alumni & community
+              </Link>
+            </nav>
+            <Link className="button button-primary nav-cta" href="/#admissions">
+              Admission guide <Icon name="arrow" size={17} />
+            </Link>
           </div>
         </div>
       </header>
 
+      {isAbout ? <AboutPage /> : (
       <main id="main">
         <section aria-labelledby="notice-heading" className="notice-strip">
           <div className="container notice-inner">
@@ -395,7 +387,7 @@ function App() {
                 <Link className="button button-gold" href="#academics">
                   Explore programmes <Icon name="arrow" />
                 </Link>
-                <Link className="button button-ghost" href="#about">
+                <Link className="button button-ghost" href="/about">
                   Discover AVASC
                 </Link>
               </div>
@@ -452,10 +444,10 @@ function App() {
                 learning.
               </p>
               <p>
-                Institutional history, mission, affiliation and accreditation details will be
-                included after approval by the responsible content owners.
+                Read about the college’s beginnings in Thanjavur, its approach to education
+                and its home at Bishop Sundaram Campus.
               </p>
-              <Link className="text-link" href="#contact">
+              <Link className="text-link" href="/about">
                 Learn more about AVASC <Icon name="arrow" size={17} />
               </Link>
             </div>
@@ -751,6 +743,7 @@ function App() {
           </div>
         </section>
       </main>
+      )}
 
       <footer>
         <div className="container footer-main">
@@ -767,7 +760,7 @@ function App() {
             <div className="footer-group" key={title}>
               <Heading as={3}>{title}</Heading>
               {links.map((link) => (
-                <Link href="#contact" key={link}>
+                <Link href={link === "About AVASC" ? "/about" : "/#contact"} key={link}>
                   {link}
                 </Link>
               ))}
@@ -777,9 +770,9 @@ function App() {
         <div className="container footer-bottom">
           <span>© AVASC. Content pending institutional approval.</span>
           <div>
-            <Link href="#contact">Accessibility</Link>
-            <Link href="#contact">Privacy</Link>
-            <Link href="#contact">Sitemap</Link>
+            <Link href="/#contact">Accessibility</Link>
+            <Link href="/#contact">Privacy</Link>
+            <Link href="/#contact">Sitemap</Link>
           </div>
         </div>
       </footer>

@@ -241,7 +241,8 @@
   width: 100%;
 }
 
-.primary-nav a:hover::after {
+.primary-nav a:hover::after,
+.primary-nav a[aria-current="page"]::after {
   transform: scaleX(1);
 }
 
@@ -1237,6 +1238,114 @@ footer {
   .audience-links, .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .audience-links a:nth-child(odd) { margin-right: 0.8rem; }
   .footer-main .footer-group:last-child { grid-column: 1 / -1; }
+}
+
+.college-intro {
+  background: var(--color-forest);
+  color: var(--color-paper);
+  padding-block: 1.4rem clamp(2.5rem, 5vw, 4.75rem);
+}
+
+.college-breadcrumb {
+  align-items: center;
+  color: var(--color-gold-soft);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.75rem, 3vw, 3rem);
+}
+
+.college-breadcrumb a:hover, .college-index a:hover { text-decoration: underline; }
+
+.college-intro-grid {
+  align-items: center;
+  display: grid;
+  gap: var(--column-gap);
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+}
+
+.college-lead {
+  color: var(--color-paper);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.7;
+  margin-top: 1.4rem;
+  max-width: 37ch;
+}
+
+.college-intro figure img {
+  aspect-ratio: 2 / 1;
+  border-bottom: 3px solid var(--color-gold);
+  border-radius: 0 2.5rem 0 0;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.college-intro figcaption {
+  color: var(--color-gold-soft);
+  font-size: 0.82rem;
+  margin-top: 0.55rem;
+}
+
+.college-body {
+  align-items: start;
+  column-gap: var(--column-gap);
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.3fr);
+  padding-block: var(--section-space);
+}
+
+.college-index {
+  border-left: 2px solid var(--color-gold);
+  display: grid;
+  padding-left: 1.2rem;
+  position: sticky;
+  top: 2rem;
+}
+
+.college-index h2 { font-weight: 700; margin-bottom: 0.45rem; }
+.college-index a { color: var(--color-leaf); padding-block: 0.45rem; }
+
+.college-story { max-width: 44rem; }
+.college-story section { scroll-margin-top: 2rem; }
+.college-story section + section {
+  border-top: 1px solid var(--border);
+  margin-top: 2.75rem;
+  padding-top: 2.75rem;
+}
+.college-story .section-title { font-size: clamp(2.1rem, 3.2vw, 3.1rem); }
+.college-story p { color: var(--color-ink); line-height: 1.8; margin-top: 1rem; }
+.college-reference {
+  color: var(--color-leaf);
+  display: inline-block;
+  font-weight: 600;
+  margin-top: 1.15rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.college-facts { margin-top: 1.25rem; }
+.college-facts div {
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 0.25rem 1rem;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 1.9fr);
+  line-height: 1.6;
+  padding-block: 0.85rem;
+}
+.college-facts dt { font-weight: 700; }
+.college-facts dd { margin: 0; }
+
+@media (max-width: 740px) {
+  .college-intro-grid, .college-body { grid-template-columns: minmax(0, 1fr); row-gap: 1.8rem; }
+  .college-index { position: static; }
+  .college-body { padding-block: 2.5rem; }
+  .college-intro figure img { aspect-ratio: 1.7; }
+  .primary-nav a[aria-current="page"] { color: var(--color-leaf); text-decoration: underline; }
+}
+
+@media (max-width: 420px) {
+  .college-facts div { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
