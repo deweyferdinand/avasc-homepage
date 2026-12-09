@@ -2,12 +2,12 @@
 
 This is the standalone React version of the supplied Figma Make homepage for Annai Vailankanni Arts and Science College. Edit the page content in `src/App.jsx`, the responsive layout in `src/index.css`, and the college images in `public/`.
 
-## Publish on Vercel
+## Edit and publish from VS Code
 
-1. Sign in to the Vercel account that should own the site and open [Vercel Drop](https://vercel.com/drop).
-2. Drop the project ZIP onto the page. You can also select the extracted folder containing `package.json`.
-3. Choose your team, enter a project name such as `avasc-homepage`, and select **Deploy**.
-4. Open the production URL that Vercel displays when the deployment is ready.
+1. Open the `avasc-homepage` Git folder in VS Code. On another computer, use **Git: Clone** with [the GitHub repository](https://github.com/deweyferdinand/avasc-homepage).
+2. Run the local preview as described below. Edit `src/App.jsx` or `src/index.css` and save to see your changes in the preview.
+3. When you want to publish, open **Source Control**, review and stage the files you want to include, enter a commit message, and select **Commit**.
+4. Select **Sync Changes** or **Push** on the `main` branch. Vercel builds that commit and updates the [live homepage](https://avasc-homepage.vercel.app/) when the deployment succeeds.
 
 The project includes these build settings in `vercel.json`.
 
@@ -20,7 +20,7 @@ The project includes these build settings in `vercel.json`.
 | Build command | `npm run build` |
 | Output directory | `dist` |
 
-For automatic deployments after edits, put the extracted source in a Git repository and connect it under your Vercel project's Git settings.
+You can follow the build status and logs in the project's [Vercel deployments](https://vercel.com/dewey-ferdinands-projects/avasc-homepage/deployments).
 
 ## Run locally
 
