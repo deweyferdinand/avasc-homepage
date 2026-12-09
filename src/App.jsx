@@ -223,6 +223,23 @@ function Brand({ compact = false }) {
   );
 }
 
+function SectionImage({ name, alt, className = "", priority = false }) {
+  return (
+    <img
+      className={`section-image ${className}`.trim()}
+      src={`/images/${name}-1280.jpg`}
+      srcSet={`/images/${name}-640.jpg 640w, /images/${name}-1280.jpg 1280w`}
+      sizes="(max-width: 860px) 94vw, (max-width: 1280px) 50vw, 620px"
+      width="1280"
+      height="853"
+      alt={alt}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
+      decoding="async"
+    />
+  );
+}
+
 function SectionIntro({
   id,
   eyebrow,
@@ -337,6 +354,7 @@ function App() {
               onClick={() => setMenuOpen((value) => !value)}
             >
               <Icon name={menuOpen ? "close" : "menu"} />
+              Menu
             </Button>
           </div>
         </div>
@@ -385,19 +403,17 @@ function App() {
                 Provisional homepage — institutional content is subject to formal verification.
               </p>
             </div>
-            <div
-              className="hero-visual"
-              role="img"
-              aria-label="Abstract architectural illustration representing the AVASC campus"
-            >
-              <div className="sun-disc" />
-              <div className="arch arch-one" />
-              <div className="arch arch-two" />
-              <div className="arch arch-three" />
-              <div className="building-line building-line-one" />
-              <div className="building-line building-line-two" />
-              <span className="visual-caption">Approved campus photography pending</span>
-            </div>
+            <figure className="hero-visual">
+              <SectionImage
+                name="college-entrance"
+                alt="The blue façade and curved entrance canopy of Annai Vailankanni Arts and Science College."
+                priority
+              />
+              <figcaption>
+                <span>Thanjavur campus</span>
+                <small>AI rendering from a campus photograph</small>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -420,14 +436,11 @@ function App() {
 
         <section aria-labelledby="about-title" className="section about-section" id="about">
           <div className="container split-layout">
-            <div className="editorial-art" aria-hidden="true">
-              <div className="art-block art-block-main">
-                <span>AV</span>
-                <small>Academic community</small>
-              </div>
-              <div className="art-block art-block-accent">Purpose</div>
-              <div className="art-rule" />
-            </div>
+            <SectionImage
+              name="field-notes"
+              className="about-image"
+              alt="Illustration of a botanical sketchbook, a leaf specimen and a hand lens."
+            />
             <div className="about-copy">
               <SectionIntro
                 id="about-title"
@@ -490,9 +503,8 @@ function App() {
               </Link>
             </div>
             <div className="programme-grid">
-              {programmeCategories.map((programme, index) => (
+              {programmeCategories.map((programme) => (
                 <article className="programme-card" key={programme.title}>
-                  <span className="programme-number">0{index + 1}</span>
                   <span className="eyebrow">{programme.eyebrow}</span>
                   <Heading as={3}>{programme.title}</Heading>
                   <p>{programme.copy}</p>
@@ -560,22 +572,13 @@ function App() {
               />
             </div>
             <div className="campus-layout">
-              <div className="campus-feature">
-                <div
-                  className="campus-art"
-                  aria-label="Photography placeholder for a verified AVASC learning environment"
-                  role="img"
-                >
-                  <span>Approved campus image</span>
-                  <small>awaiting content review</small>
-                </div>
-                <Heading as={3}>Spaces for learning and connection</Heading>
-                <p>
-                  Facilities and student-life information will be presented with verified details
-                  and authentic AVASC photography.
-                </p>
-              </div>
+              <SectionImage
+                name="campus-workshop"
+                className="campus-image"
+                alt="Illustration of students building a paper model together at a library table."
+              />
               <div className="campus-links">
+                <Heading as={3}>Spaces for learning and connection</Heading>
                 {[
                   "Library & learning resources",
                   "Laboratories & classrooms",

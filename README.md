@@ -40,6 +40,6 @@ npm run preview
 
 ## What the homepage includes
 
-The mobile menu and section links work within one page. As in the original, Search opens an availability notice. Admissions dates, service URLs, campus photographs, and contact details are marked as pending in the page content. The supplied college banner and favicon are bundled locally. Google Fonts supplies the display and body fonts, with local fallbacks.
+The mobile menu and section links work within one page. Search opens an availability notice. Admissions dates, service URLs and contact details are marked as pending. The hero is an AI rendering based on the supplied campus photograph. Discover AVASC and Campus Life use original illustrations. Each image in `public/images/` has a 640-pixel and a 1280-pixel version. The college banner and favicon are bundled locally. Google Fonts supplies the display and body fonts, with local fallbacks.
 
 The source marked the homepage as provisional and disabled search indexing. This version preserves that setting in the robots meta tag in `index.html` and in `public/robots.txt`. Review both when the college is ready for search engines to index the site.
