@@ -411,7 +411,6 @@ function App() {
               />
               <figcaption>
                 <span>Thanjavur campus</span>
-                <small>AI rendering from a campus photograph</small>
               </figcaption>
             </figure>
           </div>
