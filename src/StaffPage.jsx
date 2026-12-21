@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import departments from "./staff.json";
 import "./staff.css";
 
@@ -10,12 +10,48 @@ const leadership = [
 ];
 
 const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
+const plural = (count, singular, pluralForm = singular + "s") => count === 1 ? singular : pluralForm;
+
+// Each portrait is a verified tile in the existing department image.
+// The tile and original filename are recorded against the DOCX serial number in staff.json.
+function FacultyPortrait({ department, photoCount, portrait }) {
+  const [failed, setFailed] = useState(false);
+  const columns = Math.min(4, photoCount);
+  const rows = Math.ceil(photoCount / 4);
+  const hasPhoto = portrait && !failed && columns > 0 && portrait.tile < columns * rows;
+
+  return hasPhoto ? (
+    <div className="faculty-portrait" data-photo-source={portrait.file}>
+      <img
+        src={`/staff/${department.toLowerCase().replaceAll(" ", "-")}.jpg`}
+        alt=""
+        loading="lazy"
+        width={168 * columns}
+        height={208 * rows}
+        style={{
+          width: `${columns * 100}%`,
+          height: `${rows * 100}%`,
+          left: `-${portrait.tile % columns * 100}%`,
+          top: `-${Math.floor(portrait.tile / columns) * 100}%`,
+        }}
+        onError={() => setFailed(true)}
+      />
+    </div>
+  ) : (
+    <div className="faculty-portrait faculty-placeholder">
+      <span className="placeholder-person" aria-hidden="true" />
+      <span className="placeholder-text">Photo unavailable</span>
+    </div>
+  );
+}
 
 export default function StaffPage() {
   const params = new URLSearchParams(window.location.search);
   const initialDepartment = params.get("department") || "";
   const [selected, setSelected] = useState(departments.some(group => group.department === initialDepartment) ? initialDepartment : "");
   const [query, setQuery] = useState(params.get("q") || "");
+  const departmentControl = useRef(null);
+  const searchControl = useRef(null);
   const search = normalize(query.trim());
   const groups = departments
     .filter(group => !selected || group.department === selected)
@@ -26,6 +62,17 @@ export default function StaffPage() {
     .filter(group => group.members.length);
   const count = groups.reduce((total, group) => total + group.members.length, 0);
   const browsing = !search && !selected;
+
+  function chooseDepartment(department) {
+    setSelected(department);
+    departmentControl.current?.focus();
+  }
+
+  function clearFilters() {
+    setSelected("");
+    setQuery("");
+    searchControl.current?.focus();
+  }
 
   return (
     <main id="main" className="staff-directory">
@@ -42,39 +89,37 @@ export default function StaffPage() {
           <h2 className="section-title" id="directory-title">Department directory</h2>
           <div className="staff-controls">
             <label className="staff-filter">Search faculty
-              <input type="search" value={query} placeholder="Name or qualification" onChange={event => setQuery(event.target.value)} />
+              <input ref={searchControl} type="search" value={query} placeholder="Name or qualification" onChange={event => setQuery(event.target.value)} />
             </label>
             <label className="staff-filter">Department
-              <select value={selected} onChange={event => setSelected(event.target.value)}>
+              <select ref={departmentControl} value={selected} onChange={event => setSelected(event.target.value)}>
                 <option value="">All departments</option>
                 {departments.map(({ department }) => <option key={department}>{department}</option>)}
               </select>
             </label>
-            {(selected || query) && <button className="staff-reset" onClick={() => { setSelected(""); setQuery(""); }}>Clear filters</button>}
+            {(selected || query) && <button type="button" className="staff-reset" onClick={clearFilters}>Clear filters</button>}
           </div>
-          <p className="staff-results" role="status">{count} staff members · {groups.length} departments{browsing ? " — select a department to view staff." : ""}</p>
+          <p className="staff-results" role="status">{count} {plural(count, "staff member")} · {groups.length} {plural(groups.length, "department")}{browsing ? " — select a department to view staff." : ""}</p>
           {browsing ? (
             <div className="department-grid">
               {groups.map(({department, members}) => (
-                <button key={department} onClick={() => setSelected(department)}>
-                  <span><strong>{department}</strong><small>{members.length} staff members</small></span><span aria-hidden="true">→</span>
+                <button key={department} type="button" onClick={() => chooseDepartment(department)}>
+                  <span><strong>{department}</strong><small>{members.length} {plural(members.length, "staff member")}</small></span><span aria-hidden="true">→</span>
                 </button>
               ))}
             </div>
           ) : groups.length ? groups.map(({ department, members, photoCount }) => (
-            <section className="staff-group" key={department}>
+            <section className="staff-group" key={department} aria-label={department}>
               <h3>{department}</h3>
-              <ul>{members.map(({ name, qualification }, index) => (
-                <li key={name + index}>
-                  <strong>{name}</strong><p>{qualification || "Qualification not listed"}</p>
+              <ul className="faculty-grid">{members.map(({ name, qualification, serial, portrait }) => (
+                <li className="faculty-card" key={serial}>
+                  <FacultyPortrait department={department} photoCount={photoCount} portrait={portrait} />
+                  <div className="faculty-details">
+                    <strong>{name}</strong>
+                    <p>{qualification || "Qualification not listed"}</p>
+                  </div>
                 </li>
               ))}</ul>
-              {!search && photoCount > 0 && <figure className="staff-gallery">
-                <figcaption>Department photo gallery <small>Individual photo-to-name matching is pending.</small></figcaption>
-                <img src={`/staff/${department.toLowerCase().replaceAll(" ", "-")}.jpg`}
-                  alt={`Staff portraits from the Department of ${department}`}
-                  width={168 * Math.min(4, photoCount)} height={208 * Math.ceil(photoCount / 4)} loading="lazy" />
-              </figure>}
             </section>
           )) : <p className="staff-empty">No staff found. Try a different name or department.</p>}
         </section>
