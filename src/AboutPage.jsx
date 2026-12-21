@@ -4,7 +4,7 @@ const collegeSite = "https://avasctnj.edu.in";
 
 export default function AboutPage() {
   return (
-    <main id="main" className="college-about">
+    <main id="main" tabIndex={-1} className="college-about">
       <section className="college-intro" aria-labelledby="college-title">
         <div className="container">
           <nav aria-label="Breadcrumb" className="college-breadcrumb">
@@ -73,8 +73,13 @@ export default function AboutPage() {
           <section id="profile" aria-labelledby="profile-title">
             <h2 className="section-title" id="profile-title">College profile</h2>
             <dl className="college-facts">
+              <div><dt>Established</dt><dd>2009</dd></div>
+              <div><dt>Management</dt><dd>Diocese of Tanjore Society</dd></div>
+              <div><dt>Campus area</dt><dd>12.48 acres</dd></div>
               <div><dt>Affiliating university</dt><dd>Bharathidasan University, Tiruchirappalli</dd></div>
               <div><dt>College type</dt><dd>Coeducational, self-financing</dd></div>
+              <div><dt>UGC recognition</dt><dd>Sections 2(f) and 12(B)</dd></div>
+              <div><dt>Programmes</dt><dd>16 undergraduate, 9 postgraduate, 4 doctoral</dd></div>
               <div><dt>Accreditation</dt><dd>NAAC A+ in the first cycle, with a score of 3.45</dd></div>
               <div><dt>Campus address</dt><dd>Bishop Sundaram Campus, Pudukkottai Road, Thanjavur, Tamil Nadu 613007</dd></div>
             </dl>

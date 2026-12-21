@@ -6,7 +6,7 @@ const leadership = [
   { role: "Bishop", designation: "Bishop of Tanjore", name: "Most. Rev. Dr. T. Sagayaraj" },
   { role: "Administrator", name: "Rev Fr Arone M" },
   { role: "Principal", name: "Dr A John Peter" },
-  { role: "Secretary", name: "Rev. Dr. A. John Zacharias" },
+  { role: "Secretary", designation: "Secretary and Correspondent", name: "Rev. Dr. A. John Zacharias" },
 ];
 
 const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
@@ -75,7 +75,7 @@ export default function StaffPage() {
   }
 
   return (
-    <main id="main" className="staff-directory">
+    <main id="main" tabIndex={-1} className="staff-directory">
       <section className="college-intro staff-intro" aria-labelledby="staff-title">
         <div className="container">
           <nav className="college-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Faculty &amp; staff</span></nav>
