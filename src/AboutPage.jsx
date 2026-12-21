@@ -33,8 +33,10 @@ export default function AboutPage() {
         <nav aria-label="On this page" className="college-index">
           <h2>On this page</h2>
           <a href="#history">Our history</a>
+          <a href="#madha">Vellankanni Madha</a>
           <a href="#mission">Vision and mission</a>
           <a href="#profile">College profile</a>
+          <a href="/staff#leadership">College leadership</a>
         </nav>
         <div className="college-story">
           <section id="history" aria-labelledby="history-title">
@@ -46,7 +48,11 @@ export default function AboutPage() {
               Sixty-nine students and six faculty members made up the first four departments
               on the new campus.</p>
             <a className="college-reference" href={`${collegeSite}/history`}>Read the college history</a>
-            <figure className="college-devotion" id="madha">
+            </section>
+          <section id="madha" aria-labelledby="madha-title">
+            <h2 className="section-title" id="madha-title">Vellankanni Madha</h2>
+            <p>Our Lady of Good Health is reflected in the college name and its Catholic heritage.</p>
+            <figure className="college-devotion">
               <SectionImage
                 name="velankanni-portrait"
                 alt="Devotional portrait of Vellankanni Madha in a gold sari, holding the crowned infant Jesus."

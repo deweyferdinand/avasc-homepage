@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import AboutPage from "./AboutPage.jsx";
 import StaffPage from "./StaffPage.jsx";
 import SectionImage from "./SectionImage.jsx";
+import departments from "./staff.json";
 
 const iconPaths = {
   arrow: (
@@ -160,6 +161,7 @@ function Heading({
 const navItems = [
   { label: "About", target: "/about" },
   { label: "Academics", target: "/#academics" },
+  { label: "Faculty", target: "/staff" },
   { label: "Admissions", target: "/#admissions" },
   { label: "Research", target: "/#research" },
   { label: "Campus Life", target: "/#campus" },
@@ -173,7 +175,7 @@ const quickLinks = [
   { icon: "monitor", label: "Student ERP", detail: "Availability unverified", href: "#services" },
   { icon: "document", label: "Examinations", detail: "Resources & notices", href: "#services" },
   { icon: "calendar", label: "Academic calendar", detail: "Publication pending", href: "#updates" },
-  { icon: "help", label: "Student support", detail: "Find the right service", href: "#services" },
+  { icon: "users", label: "Faculty & staff", detail: "Department directory", href: "/staff" },
 ];
 
 const programmeCategories = [
@@ -246,6 +248,9 @@ function App({ page = "home" }) {
   const isAbout = page === "about";
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const searchInput = useRef(null);
+  useEffect(() => { if (searchOpen) searchInput.current?.focus(); }, [searchOpen]);
   const menuButton = useRef(null);
   const searchButton = useRef(null);
 
@@ -265,6 +270,21 @@ function App({ page = "home" }) {
   }, [menuOpen, searchOpen]);
 
   const closeMenu = () => setMenuOpen(false);
+  const searchItems = [
+    ...navItems.map(item => ({ title: item.label, href: item.target, detail: "Page or section" })),
+    { title: "Programmes and eligibility", href: "/#academics", detail: "Academic pathways" },
+    { title: "College history", href: "/about#history", detail: "About AVASC" },
+    { title: "Vellankanni Madha", href: "/about#madha", detail: "College heritage" },
+    { title: "College leadership", href: "/staff#leadership", detail: "Faculty & staff" },
+    { title: "Contact and campus address", href: "/#contact", detail: "Visit AVASC" },
+    { title: "News and academic calendar", href: "/#updates", detail: "Updates" },
+    ...departments.flatMap(group => [
+      { title: group.department, href: "/staff?department=" + encodeURIComponent(group.department) + "#departments", detail: "Department" },
+      ...group.members.map(member => ({ title: member.name, href: "/staff?department=" + encodeURIComponent(group.department) + "&q=" + encodeURIComponent(member.name) + "#departments", detail: group.department })),
+    ]),
+  ];
+  const words = searchQuery.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const results = words.length ? searchItems.filter(item => words.every(word => (item.title + " " + item.detail).toLowerCase().includes(word))) : searchItems.slice(0, 6);
 
   return (
     <>
@@ -292,21 +312,19 @@ function App({ page = "home" }) {
           </div>
         </div>
         {searchOpen && (
-          <div className="search-notice" role="status">
+          <section className="site-search" aria-label="Website search">
             <div className="container">
-              <Icon name="search" />
-              <p>
-                <strong>Site search is not yet connected.</strong> Use the navigation or contact the
-                college for help finding information.
-              </p>
-              <Button ariaLabel="Close search notice" onClick={() => {
-                setSearchOpen(false);
-                searchButton.current?.focus();
-              }}>
-                <Icon name="close" />
-              </Button>
+              <div className="site-search-top">
+                <label htmlFor="site-search-input">Search AVASC</label>
+                <Button ariaLabel="Close search" onClick={() => { setSearchOpen(false); searchButton.current?.focus(); }}><Icon name="close" /></Button>
+              </div>
+              <input id="site-search-input" ref={searchInput} type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="Search departments, faculty, admissions…" />
+              <p role="status">{words.length ? results.length + " results" : "Popular destinations"}</p>
+              <div className="site-search-results">{results.slice(0, 12).map((item, index) => <Link href={item.href} key={item.href + index} onClick={() => setSearchOpen(false)}><strong>{item.title}</strong><small>{item.detail}</small><Icon name="arrow" size={16} /></Link>)}</div>
+              {results.length > 12 && <p>Showing the first 12 results. Refine your search for more specific results.</p>}
+              {results.length === 0 && <p>No results. Try a different search.</p>}
             </div>
-          </div>
+          </section>
         )}
         <div className="identity-bar">
           <div className="container identity-inner">
@@ -336,11 +354,12 @@ function App({ page = "home" }) {
                   href={item.target}
                   key={item.label}
                   onClick={closeMenu}
-                  aria-current={isAbout && item.target === "/about" ? "page" : undefined}
+                  aria-current={(isAbout && item.target === "/about") || (page === "staff" && item.target === "/staff") ? "page" : undefined}
                 >
                   {item.label}
                 </Link>
               ))}
+              <Link className="mobile-community-link" href="/#contact" onClick={closeMenu}>Contact</Link>
               <Link className="mobile-community-link" href="/#community" onClick={closeMenu}>
                 Alumni & community
               </Link>
@@ -378,11 +397,10 @@ function App({ page = "home" }) {
             <div className="hero-content">
               <span className="eyebrow eyebrow-light">Welcome to AVASC</span>
               <Heading as={1} className="hero-title" id="hero-title">
-                Knowledge that opens <em>new possibilities.</em>
+                Your future begins <em>at AVASC.</em>
               </Heading>
               <p className="hero-lead">
-                A clear starting point for exploring academic pathways, student services and life
-                across the AVASC community.
+                Explore academic pathways, student life and the college community at Annai Vailankanni Arts and Science College, Thanjavur.
               </p>
               <div className="hero-actions">
                 <Link className="button button-gold" href="#academics">
@@ -392,9 +410,6 @@ function App({ page = "home" }) {
                   Discover AVASC
                 </Link>
               </div>
-              <p className="content-status">
-                Provisional homepage — institutional content is subject to formal verification.
-              </p>
             </div>
             <figure className="hero-visual">
               <SectionImage
@@ -426,6 +441,39 @@ function App({ page = "home" }) {
           </div>
         </section>
 
+        <section
+          aria-labelledby="academics-title"
+          className="section programmes-section"
+          id="academics"
+        >
+          <div className="container">
+            <div className="section-heading-row">
+              <SectionIntro
+                id="academics-title"
+                eyebrow="Academic pathways"
+                title="Explore academic pathways."
+                copy="Explore programme categories before moving to verified course, eligibility and admission details."
+              />
+              <Link className="text-link" href="/staff#departments">
+                Explore departments <Icon name="arrow" size={17} />
+              </Link>
+            </div>
+            <div className="programme-grid">
+              {programmeCategories.map((programme) => (
+                <article className="programme-card" key={programme.title}>
+
+                  <Heading as={3}>{programme.title}</Heading>
+                  <p>{programme.copy}</p>
+                </article>
+              ))}
+            </div>
+            <p className="verification-note">
+              <Icon name="shield" size={17} /> Programme names, duration and eligibility will be
+              published only after academic verification.
+            </p>
+          </div>
+        </section>
+
         <section aria-labelledby="about-title" className="section about-section" id="about">
           <div className="container split-layout">
             <SectionImage
@@ -440,9 +488,7 @@ function App({ page = "home" }) {
                 title="An education shaped around curiosity, capability and community."
               />
               <p className="large-copy">
-                AVASC is presented here as a connected academic community—one where learners can
-                find their pathway, access the right support and take part in a wider culture of
-                learning.
+                A college community rooted in academic learning, service and opportunity.
               </p>
               <p>
                 Read about the college’s beginnings in Thanjavur, its approach to education
@@ -452,68 +498,6 @@ function App({ page = "home" }) {
                 Learn more about AVASC <Icon name="arrow" size={17} />
               </Link>
             </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="evidence-title" className="evidence-section">
-          <div className="container evidence-grid">
-            <div>
-              <span className="eyebrow eyebrow-light">Credibility, documented</span>
-              <Heading className="evidence-title" id="evidence-title">
-                Trust begins with information that can be verified.
-              </Heading>
-            </div>
-            <div className="evidence-list">
-              {["Institutional profile", "Academic portfolio", "Quality & accreditation"].map(
-                (item, index) => (
-                  <div className="evidence-item" key={item}>
-                    <span>0{index + 1}</span>
-                    <strong>{item}</strong>
-                    <small>Official source pending</small>
-                  </div>
-                ),
-              )}
-            </div>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="academics-title"
-          className="section programmes-section"
-          id="academics"
-        >
-          <div className="container">
-            <div className="section-heading-row">
-              <SectionIntro
-                id="academics-title"
-                eyebrow="Academic pathways"
-                title="Find the next step in your learning journey."
-                copy="Explore programme categories before moving to verified course, eligibility and admission details."
-              />
-              <Link className="text-link" href="#contact">
-                Request programme information <Icon name="arrow" size={17} />
-              </Link>
-            </div>
-            <div className="programme-grid">
-              {programmeCategories.map((programme) => (
-                <article className="programme-card" key={programme.title}>
-                  <span className="eyebrow">{programme.eyebrow}</span>
-                  <Heading as={3}>{programme.title}</Heading>
-                  <p>{programme.copy}</p>
-                  <Link
-                    aria-label={`Explore ${programme.title}`}
-                    className="circle-link"
-                    href="#contact"
-                  >
-                    <Icon name="arrow" />
-                  </Link>
-                </article>
-              ))}
-            </div>
-            <p className="verification-note">
-              <Icon name="shield" size={17} /> Programme names, duration and eligibility will be
-              published only after academic verification.
-            </p>
           </div>
         </section>
 
@@ -530,8 +514,8 @@ function App({ page = "home" }) {
                 title="A clearer route from interest to enrolment."
                 copy="Use this pathway to understand the steps. Official dates, criteria and application services remain subject to publication."
               />
-              <Link className="button button-primary" href="#contact">
-                Contact admissions <Icon name="arrow" />
+              <Link className="button button-primary" href="#academics">
+                Review academic pathways <Icon name="arrow" />
               </Link>
             </div>
             <ol className="steps-list">
@@ -576,12 +560,8 @@ function App({ page = "home" }) {
                   "Laboratories & classrooms",
                   "Sports & student activities",
                   "Clubs & community engagement",
-                ].map((item, index) => (
-                  <Link href="#contact" key={item}>
-                    <span>0{index + 1}</span>
-                    <strong>{item}</strong>
-                    <Icon name="arrow" />
-                  </Link>
+                ].map((item) => (
+                  <div className="campus-resource" key={item}><strong>{item}</strong></div>
                 ))}
               </div>
             </div>
@@ -600,9 +580,6 @@ function App({ page = "home" }) {
                 Discover official research activities, publications and opportunities as they are
                 verified.
               </p>
-              <Link href="#contact">
-                Explore research <Icon name="arrow" size={17} />
-              </Link>
             </article>
             <article id="placements">
               <span className="opportunity-icon">
@@ -614,9 +591,6 @@ function App({ page = "home" }) {
                 Access career guidance, skill development and recruiter information without
                 unsupported outcome claims.
               </p>
-              <Link href="#contact">
-                Career development <Icon name="arrow" size={17} />
-              </Link>
             </article>
           </div>
         </section>
@@ -625,9 +599,6 @@ function App({ page = "home" }) {
           <div className="container">
             <div className="section-heading-row">
               <SectionIntro id="updates-title" eyebrow="News & updates" title="Stay connected with AVASC." />
-              <Link className="text-link" href="#contact">
-                View all updates <Icon name="arrow" size={17} />
-              </Link>
             </div>
             <div className="updates-grid">
               <article className="featured-update">
@@ -636,8 +607,7 @@ function App({ page = "home" }) {
                   <span className="eyebrow">Institutional news</span>
                   <Heading as={3}>Verified campus news will appear here.</Heading>
                   <p>
-                    No fictional news or event information has been used in this provisional
-                    homepage.
+                    College announcements will be added when available.
                   </p>
                 </div>
               </article>
@@ -671,7 +641,7 @@ function App({ page = "home" }) {
               id="services-title"
               eyebrow="Student gateway"
               title="Services and support, easier to find."
-              copy="Each service has an independent status so unavailable systems never become a dead end."
+              copy="Official service links will be published when confirmed."
             />
             <div className="services-grid">
               {serviceGroups.map((group) => (
@@ -688,9 +658,6 @@ function App({ page = "home" }) {
                       </li>
                     ))}
                   </ul>
-                  <Link href="#contact">
-                    Get assistance <Icon name="arrow" size={17} />
-                  </Link>
                 </article>
               ))}
             </div>
@@ -713,9 +680,9 @@ function App({ page = "home" }) {
                 community with clear routes to information and support.
               </p>
               <div className="audience-links">
-                {["Current students", "Faculty & staff", "Alumni", "Recruiters & partners"].map(
+                {["Current students", "Faculty & staff", "Recruiters & partners"].map(
                   (item) => (
-                    <Link href={item === "Faculty & staff" ? "/staff" : "#contact"} key={item}>
+                    <Link href={item === "Faculty & staff" ? "/staff" : item === "Current students" ? "#services" : item === "Recruiters & partners" ? "#placements" : "#community"} key={item}>
                       {item}
                       <Icon name="chevron" size={16} />
                     </Link>
@@ -730,15 +697,14 @@ function App({ page = "home" }) {
           <div className="container contact-inner">
             <div>
               <span className="eyebrow eyebrow-light">Need guidance?</span>
-              <Heading id="contact-title">We’ll help you find the right next step.</Heading>
+              <Heading id="contact-title">Visit our campus.</Heading>
             </div>
             <div className="contact-actions">
               <p>
-                Verified telephone, email, address and office hours are awaiting institutional
-                approval.
+                Bishop Sundaram Campus, Pudukkottai Road, Thanjavur, Tamil Nadu 613007. Telephone, email and office hours will be added once confirmed.
               </p>
-              <Link className="button button-gold" href="#top">
-                Return to navigation <Icon name="arrow" />
+              <Link className="button button-gold" href="/about#profile">
+                View college profile <Icon name="arrow" />
               </Link>
             </div>
           </div>
@@ -750,18 +716,18 @@ function App({ page = "home" }) {
         <div className="container footer-main">
           <div className="footer-brand">
             <Brand compact />
-            <p>A provisional digital gateway for the AVASC academic community.</p>
+            <p>Annai Vailankanni Arts and Science College, Thanjavur.</p>
             <span>Institutional contact details pending verification.</span>
           </div>
           {[
-            ["Institution", ["About AVASC", "Faculty & staff", "Leadership", "Departments", "Quality assurance"]],
+            ["Institution", ["About AVASC", "Faculty & staff", "Leadership", "Departments", "College profile"]],
             ["Academics", ["Programmes", "Admissions", "Academic calendar", "Research"]],
-            ["Student services", ["ERP", "LMS", "Examinations", "Student support"]],
+            ["Student services", ["Student support", "Academic calendar", "Contact"]],
           ].map(([title, links]) => (
             <div className="footer-group" key={title}>
               <Heading as={3}>{title}</Heading>
               {links.map((link) => (
-                <Link href={({ "About AVASC": "/about", "Faculty & staff": "/staff", Leadership: "/staff#leadership", Departments: "/staff#departments" })[link] ?? "/#contact"} key={link}>
+                <Link href={({ "About AVASC": "/about", "Faculty & staff": "/staff", Leadership: "/staff#leadership", Departments: "/staff#departments", "College profile": "/about#profile", Programmes: "/#academics", Admissions: "/#admissions", "Academic calendar": "/#updates", Research: "/#research", "Student support": "/#services", Contact: "/#contact" })[link]} key={link}>
                   {link}
                 </Link>
               ))}
@@ -771,9 +737,7 @@ function App({ page = "home" }) {
         <div className="container footer-bottom">
           <span>© AVASC. Content pending institutional approval.</span>
           <div>
-            <Link href="/#contact">Accessibility</Link>
-            <Link href="/#contact">Privacy</Link>
-            <Link href="/#contact">Sitemap</Link>
+            <Link href="/#top">Back to top</Link>
           </div>
         </div>
       </footer>
