@@ -3,10 +3,10 @@ import departments from "./staff.json";
 import "./staff.css";
 
 const leadership = [
-  { role: "Bishop" },
+  { role: "Bishop", designation: "Bishop of Tanjore", name: "Most. Rev. Dr. T. Sagayaraj" },
+  { role: "Administrator", name: "Rev Fr Arone M" },
+  { role: "Principal", name: "Dr A John Peter" },
   { role: "Secretary", name: "Rev. Dr. A. John Zacharias" },
-  { role: "Principal" },
-  { role: "Administrator", name: "Arone" },
 ];
 
 const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
@@ -80,10 +80,10 @@ export default function StaffPage() {
         </section>
         <section id="leadership" aria-labelledby="leadership-title">
           <h2 className="section-title" id="leadership-title">College leadership</h2>
-          <div className="staff-leadership">{leadership.map(({ role, name }) => (
+          <div className="staff-leadership">{leadership.map(({ role, name, designation }) => (
             <figure key={role}>
               <img src={`/staff/${role.toLowerCase()}.jpg`} alt="" width="120" height="150" loading="lazy" />
-              <figcaption><strong>{role}</strong>{name && <span>{name}</span>}</figcaption>
+              <figcaption><strong>{name}</strong><span>{designation || role}</span></figcaption>
             </figure>
           ))}</div>
         </section>
