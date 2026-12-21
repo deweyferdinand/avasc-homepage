@@ -1729,3 +1729,60 @@ html { scroll-padding-top: 4.5rem; }
 .compact-campus-photos figure:nth-child(2) img[src*="media-studio"] { object-position: center top; }
 .detail-page .college-breadcrumb { overflow-wrap:anywhere; }
 @media(max-width:680px) { .quick-item small { font-size:.875rem; } }
+
+/* Approved Dewey UX remediation — keep native routes and college identity. */
+.desktop-nav-links { display:flex; align-items:center; gap:clamp(.4rem,.75vw,.8rem); }
+.mobile-nav-groups { display:none; }
+.detail-intro,.resources-intro,.staff-intro { padding-block:1.15rem clamp(1.4rem,2.6vw,2.3rem); }
+.detail-intro .college-breadcrumb,.resources-intro .college-breadcrumb,.staff-intro .college-breadcrumb { margin-bottom:.85rem; }
+.detail-intro .hero-title,.resources-intro .hero-title,.staff-intro .hero-title { font-size:clamp(2rem,4.1vw,3.4rem); line-height:1.12; max-width:30ch; }
+.detail-intro-actions { display:flex; flex-wrap:wrap; gap:.65rem 1.2rem; align-items:center; margin-top:1.15rem; }
+.detail-intro-actions .detail-link { color:var(--color-gold-soft); }
+.detail-intro-actions .button { white-space:normal; text-align:center; max-width:100%; }
+.detail-intro-actions .button-primary { background:var(--color-gold); color:var(--color-forest-deep); }
+.detail-intro-actions .button-primary:hover { background:var(--color-gold-soft); }
+.detail-jump-nav { display:flex; flex-wrap:wrap; gap:.45rem; margin:0 0 1.6rem; padding-bottom:1rem; border-bottom:1px solid var(--border); }
+.detail-jump-nav a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.5rem .8rem; font-size:.9rem; font-weight:600; border:1px solid var(--border); color:var(--color-forest); background:white; border-radius:4px; }
+.detail-jump-nav a:hover { background:var(--color-cream); border-color:var(--color-leaf); text-decoration:underline; }
+.detail-jump-nav a:focus-visible,.detail-table-wrap:focus-visible { outline:3px solid var(--color-leaf); outline-offset:3px; }
+.detail-body { padding-block:clamp(1.4rem,3vw,3rem); }
+.enquiry-form { display:grid; gap:.85rem; border:1px solid var(--border); background:var(--color-cream); padding:clamp(1rem,2.5vw,1.6rem); max-width:45rem; }
+.enquiry-form p { margin:0; overflow-wrap:anywhere; }
+.enquiry-form label { display:grid; gap:.4rem; color:var(--color-forest); font-weight:600; }
+.enquiry-form select,.enquiry-form textarea { min-width:0; width:100%; min-height:48px; border:1px solid #85968e; border-radius:4px; background:white; padding:.75rem; font:inherit; color:var(--color-ink); font-weight:400; }
+.enquiry-form textarea { resize:vertical; }
+.enquiry-actions { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+.enquiry-actions .button { cursor:pointer; white-space:normal; }
+.site-search-results { display:flex; flex-direction:column; gap:1rem; }
+.search-result-group h3 { font-weight:700; font-size:.95rem; color:var(--color-forest); margin:0 0 .45rem; }
+.search-result-group > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.55rem; }
+.search-result-group p { margin:.4rem 0; }
+.search-recovery { display:flex; flex-wrap:wrap; gap:.5rem 1rem; }
+.search-recovery p { flex-basis:100%; }
+.search-recovery a { display:flex; align-items:center; min-height:44px; font-weight:600; color:var(--color-leaf); text-decoration:underline; }
+.table-title { font-weight:600; }
+.table-scroll-hint { font-size:.875rem; color:var(--color-muted)!important; }
+.detail-table-wrap { margin-block:.5rem 1.5rem; }
+.campus-photo-grid,.campus-photo-grid:not(.compact-campus-photos),.compact-campus-photos { display:grid; grid-template-columns:minmax(0,1fr) minmax(0, .82fr); align-items:start; }
+.campus-photo-grid .campus-main-photo { display:block; order:0; grid-column:auto; }
+.campus-photo-grid .campus-main-photo img { aspect-ratio:3/2; object-fit:cover; }
+.campus-event-photos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; align-items:start; }
+.campus-event-photos figure:first-child,.campus-event-photos figure:nth-child(2) { order:0; display:block; grid-column:auto; }
+.campus-event-photos figure img { aspect-ratio:auto; object-fit:contain; max-width:200px; margin:auto; }
+.campus-gallery-links { display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; }
+.staff-intro-actions { display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; }
+.staff-intro-actions a { min-height:44px; display:inline-flex; align-items:center; }
+@media(min-width:1121px) { .primary-nav { min-width:0; } .desktop-nav-links a { font-size:.835rem; } }
+@media(max-width:1120px) {
+ .desktop-nav-links { display:none; }
+ .mobile-nav-groups { display:grid; gap:.75rem; padding:.6rem 0; }
+ .mobile-nav-group h2 { color:var(--color-muted); font-size:.875rem; font-weight:700; margin:.35rem 0; }
+ .mobile-nav-group > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 .9rem; }
+ .mobile-nav-group a { white-space:normal; overflow-wrap:anywhere; padding:.65rem .1rem; }
+}
+@media(max-width:800px) {
+ .detail-jump-nav { gap:.35rem; }
+ .detail-jump-nav a { flex:1 1 auto; }
+ .campus-photo-grid,.campus-photo-grid:not(.compact-campus-photos),.compact-campus-photos { grid-template-columns:minmax(0,1fr); }
+ .campus-event-photos { max-width:425px; }
+}

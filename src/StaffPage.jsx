@@ -89,7 +89,7 @@ export default function StaffPage() {
           <nav className="college-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Faculty &amp; staff</span></nav>
           <h1 className="hero-title" id="staff-title">Faculty &amp; staff</h1>
           <p>Academic year 2026–27</p>
-          <a className="staff-leadership-link" href="#leadership">Meet college leadership ↓</a>
+          <div className="staff-intro-actions"><a className="staff-leadership-link" href="#departments">Browse departments ↓</a><a className="staff-leadership-link" href="#leadership">Meet college leadership ↓</a></div>
         </div>
       </section>
       <div className="container staff-content">
@@ -107,7 +107,7 @@ export default function StaffPage() {
             </label>
             <button type="button" className="staff-reset" disabled={!selected && !query} onClick={clearFilters}>Clear filters</button>
           </div>
-          <p className="staff-results" role="status">{count} {plural(count, "staff member")} · {groups.length} {plural(groups.length, "department")}{browsing ? " — select a department to view staff." : ""}</p>
+          <p className="staff-results" role="status">{count} {plural(count, "staff member")} · {groups.length} academic and support {plural(groups.length, "group")}{browsing ? " — select a group to view staff." : ""}</p>
           {browsing ? (
             <div className="department-grid">
               {groups.map(({department, members}) => (

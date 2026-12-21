@@ -40,7 +40,7 @@ npm run preview
 
 ## What the homepage includes
 
-The mobile menu and section links work within one page. Search opens an availability notice. Admissions dates, service URLs and contact details are marked as pending. The hero is an AI rendering based on the supplied campus photograph. Discover AVASC and Campus Life use original illustrations. Each image in `public/images/` has a 640-pixel and a 1280-pixel version. The college banner and favicon are bundled locally. Google Fonts supplies the display and body fonts, with local fallbacks.
+The homepage links to dedicated destination pages, with a responsive navigation menu, site-wide search and college information. The hero uses a rendering based on the supplied campus photograph; heritage artwork is separate from photographs of campus activities. The college banner and favicon are bundled locally. Google Fonts supplies the display and body fonts, with local fallbacks.
 
 The source marked the homepage as provisional and disabled search indexing. This version preserves that setting in the robots meta tag in `index.html` and in `public/robots.txt`. Review both when the college is ready for search engines to index the site.
 
@@ -53,3 +53,7 @@ Validation: `npm run build` then `node scripts/check-site.mjs`. Preserve the pro
 Historical facts come from the official college site, its 2023 SSR and 2024 NIRF submission, and Bharathidasan University regulations. Programme subjects and careers are indicative, not exact syllabi or guaranteed placements. 2027–28 dates, available seats, complete tuition/hostel fees and current placement numbers need client verification. Do not enable an application CTA that implies admissions are open until confirmed.
 
 Campus photos are from the official gallery, hostel and media-studio pages. The media studio image is an official facilities poster. Older galleries, ERP/LMS, documents and detailed committee records remain linked to their external official systems, clearly marked. Before moving the original domain, archive the old site and PDFs, verify every external URL and coordinate the original domain's DNS/hosting. Redirect aliases on the Vercel host alone do not redirect requests to the original domain.
+
+## Dewey UX maintenance (21 December 2026)
+
+Compound search queries now link to programme sections, hostel admission, forms and other specific destinations. Search results are grouped and duplicate destinations removed. The programme enquiry CTA preselects the relevant programme on the admissions page. The enquiry form prepares an email draft locally; it has no server submission or database. The next intake status, complete fees and vacancies remain unconfirmed. The placement table has keyboard access and a scroll hint; the news archive is distinct from verified current notices. Direct university results and five published examination PDF links replace the generic old downloads link. Existing campus photos are displayed at appropriate sizes and faculty portraits remain mapped by serial number.

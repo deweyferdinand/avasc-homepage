@@ -16,9 +16,12 @@ for(const redirect of config.redirects){
  assert.ok(path==="/"||fs.existsSync("dist"+path+"/index.html"),redirect.source+" -> "+redirect.destination);
  assert.notEqual(redirect.source,path);
 }
-for(const [q,expected] of Object.entries({fees:"/admissions#fees",hostel:"/hostel",syllabus:"/student-services#syllabus",result:"/student-services#examinations",principal:"/staff#leader-principal",NAAC:"/quality#naac",MBA:"/programmes/mba","B.Com Bank Management":"/programmes/bcom-bank-management"})){
+const queries={fees:"/admissions#fees",hostel:"/hostel",syllabus:"/student-services#syllabus",result:"/student-services#examinations",principal:"/staff#leader-principal",NAAC:"/quality#naac",MBA:"/programmes/mba","B.Com Bank Management":"/programmes/bcom-bank-management","MBA fees":"/programmes/mba#fees","MBA tuition":"/programmes/mba#fees","hostel fees":"/hostel#admission","admission form":"/admissions#enquiry","MBA eligibility":"/programmes/mba#eligibility","MBA syllabus":"/programmes/mba#subjects","MBA careers":"/programmes/mba#careers","revaluation form":"/student-services#forms"};
+for(const [q,expected] of Object.entries(queries)){
  assert.equal(searchSite(prioritySearchItems,q)[0]?.href,expected,q);
 }
 assert.ok(!searchSite(prioritySearchItems,"MBA").some(x=>x.href==="/programmes/bcom-bank-management"));
 for(const image of ["avasc-job-fair-students.jpg","avasc-media-studio.jpg","avasc-hostel.jpg","avasc-job-fair-2025.jpg","avasc-annual-day-2023.jpg"]) assert.ok(fs.existsSync("dist/images/"+image),image);
-console.log("PASS: "+Object.keys(detailRoutes).length+" native detail routes, "+config.redirects.length+" legacy redirects, 8 search regression queries, 29 unique programmes and 5 campus images.");
+assert.equal(searchSite(prioritySearchItems,"zzzzinvalidquery").length,0);
+for(const q of Object.keys(queries)){const hits=searchSite(prioritySearchItems,q);assert.equal(new Set(hits.map(x=>x.href)).size,hits.length,q+" duplicate destinations");}
+console.log("PASS: "+Object.keys(detailRoutes).length+" native detail routes, "+config.redirects.length+" legacy redirects, "+Object.keys(queries).length+" search regression queries, 29 unique programmes and 5 campus images.");

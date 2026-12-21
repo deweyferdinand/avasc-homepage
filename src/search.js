@@ -9,7 +9,7 @@ export function normalize(value="") {
   for(const [pattern,replacement] of degrees) s=s.replace(pattern,replacement);
   return s.replace(/[^\p{L}\p{N}]+/gu," ").trim();
 }
-const synonymGroups=[["fee","fees","tuition","cost","charges"],["result","results","marks","examination","exams"],["hostel","accommodation","residence"],["syllabus","syllabi","curriculum"],["admission","admissions","apply","application","enrolment"],["placement","placements","recruitment"],["faculty","staff","teachers"],["naac","accreditation"],["scholarship","scholarships","financial aid"]];
+const synonymGroups=[["fee","fees","tuition","cost","charges"],["result","results","marks","examination","exams"],["hostel","accommodation","residence"],["syllabus","syllabi","curriculum","subjects"],["admission","admissions","apply","application","enrolment"],["placement","placements","recruitment"],["faculty","staff","teachers"],["naac","accreditation"],["scholarship","scholarships","financial aid"],["seat","seats","vacancy","vacancies","availability"],["eligibility","requirements","entry"],["career","careers","jobs"],["form","forms"]];
 const variants=word=>synonymGroups.find(g=>g.includes(word))||[word];
 const scoreToken=(tokens,query)=>tokens.includes(query)?5:variants(query).some(v=>tokens.includes(v))?3:query.length>=3&&tokens.some(t=>t.startsWith(query))?1:0;
 export function searchSite(items,query) {
@@ -17,6 +17,7 @@ export function searchSite(items,query) {
   if(!terms.length)return items.slice(0,6);
   const seen=new Set();
   return items.map((item,index)=>{
+    if(item.intent && (!terms.some(term=>item.intent.some(word=>variants(term).includes(word))) || !terms.some(term=>normalize(item.programmeTitle).split(" ").includes(term))))return null;
     const title=normalize(item.title), details=normalize(item.detail+" "+(item.keywords||""));
     const tokens=title.split(" "), info=details.split(" ");
     let score=0;
@@ -29,17 +30,29 @@ export function searchSite(items,query) {
     else if(title.startsWith(q+" "))score+=100;
     return {item,score,index};
   }).filter(Boolean).sort((a,b)=>b.score-a.score||a.index-b.index).map(({item})=>item)
-    .filter(item=>{const key=item.href+"|"+normalize(item.title);if(seen.has(key))return false;seen.add(key);return true;});
+    .filter(item=>{const key=item.href;if(seen.has(key))return false;seen.add(key);return true;});
+}
+export function groupSearchResults(results) {
+  const groups=new Map();
+  for (const item of results) {
+    const category=item.href.startsWith('/programmes')?'Programmes':item.href.startsWith('/staff')?'Faculty & staff':/^\/(admissions|hostel|student-services)/.test(item.href)?'Admissions & student services':'College information';
+    if(!groups.has(category))groups.set(category,[]);
+    groups.get(category).push(item);
+  }
+  return [...groups].map(([title,items])=>({title,items}));
 }
 export const prioritySearchItems=[
  {title:"Fees and tuition",href:"/admissions#fees",detail:"Admissions · published fees",keywords:"cost charges miscellaneous admission fee"},
  {title:"Examination results",href:"/student-services#examinations",detail:"Results, ERP and university examinations"},
+ {title:"Examination forms",href:"/student-services#forms",detail:"Condonation, retotalling, revaluation, transparency and semester examination application PDFs",keywords:"exam downloads form photocopy"},
  {title:"Syllabus and curriculum",href:"/student-services#syllabus",detail:"University syllabi and subject regulations"},
  {title:"Hostel accommodation",href:"/hostel",detail:"Campus residence and hostel admission"},
+ {title:"Hostel fees and admission",href:"/hostel#admission",detail:"Room availability, mess charges and hostel form",intent:["fees","admission","form"],programmeTitle:"hostel accommodation residence"},
  {title:"Principal",href:"/staff#leader-principal",detail:"Dr A John Peter · college leadership"},
  {title:"NAAC accreditation",href:"/quality#naac",detail:"A+ grade, quality assurance and reports"},
  {title:"IQAC",href:"/quality#iqac",detail:"Internal Quality Assurance Cell"},
  {title:"Admission status and application",href:"/admissions#apply",detail:"Dates, next intake, application and enquiry"},
+ {title:"Admission form and enquiry",href:"/admissions#enquiry",detail:"Ask about the next intake and application form"},
  {title:"Documents for admission",href:"/admissions#documents",detail:"Application checklist certificates"},
  {title:"Seats and availability",href:"/admissions#seats",detail:"Historical intake and current vacancy enquiries"},
  {title:"Campus facilities and gallery",href:"/campus",detail:"Labs studio library sports students hostel"},
@@ -48,4 +61,10 @@ export const prioritySearchItems=[
  ...notices.map(n=>({title:n.title,href:n.href,detail:n.date+" · "+n.type,keywords:n.text})),
  {title:"Admission document checklist",href:"/admissions#documents",detail:"Transfer certificate, marksheets and other admission documents",keywords:documents.join(" ")},
  ...programmes.map(p=>({title:p.title,href:p.href,detail:p.level+" · "+p.duration,keywords:p.topics.join(" ")})),
+ ...programmes.flatMap(p=>[
+   {anchor:"fees",title:"fees and seats",intent:["fees","seats"],detail:"Published fee components and seat availability"},
+   {anchor:"eligibility",title:"eligibility",intent:["eligibility"],detail:"Entry requirements"},
+   {anchor:"subjects",title:"subjects and syllabus",intent:["subjects","syllabus"],detail:"Indicative subject areas and university curriculum"},
+   {anchor:"careers",title:"careers",intent:["careers"],detail:"Possible career pathways"},
+ ].map(s=>({title:p.title+" "+s.title,href:p.href+"#"+s.anchor,detail:s.detail,intent:s.intent,programmeTitle:p.title}))),
 ];

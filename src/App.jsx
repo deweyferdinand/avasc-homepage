@@ -1,7 +1,7 @@
 import { Children, isValidElement, useEffect, useRef, useState } from "react";
-import DetailPage, { CampusPhotos, NoticeCards, PlacementEvidence, sitePages } from "./DetailPage.jsx";
-import { programmeHref } from "./admissionsData.js";
-import { normalize, prioritySearchItems, searchSite } from "./search.js";
+import DetailPage, { CampusPhotos, NoticeCards, PlacementEvidence, sitePages, enquiryHref } from "./DetailPage.jsx";
+import { programmeHref, programmes } from "./admissionsData.js";
+import { normalize, prioritySearchItems, searchSite, groupSearchResults } from "./search.js";
 import AboutPage from "./AboutPage.jsx";
 import StaffPage, { leadership } from "./StaffPage.jsx";
 import ResourcesPage from "./ResourcesPage.jsx";
@@ -176,10 +176,16 @@ const navItems = [
   { label: "Faculty", target: "/staff" },
   { label: "Admissions", target: "/admissions" },
   { label: "Campus life", target: "/campus" },
-  { label: "Research", target: "/research" },
   { label: "Student services", target: "/student-services" },
   { label: "Placements", target: "/placements" },
-  { label: "Resources", target: "/resources" },
+  { label: "IQAC & NAAC", target: "/quality" },
+  { label: "News", target: "/news" },
+];
+const mobileNavGroups = [
+  ["College", [["Home","/"],["About","/about"],["Leadership","/staff#leadership"],["IQAC & NAAC","/quality"],["News","/news"]]],
+  ["Study at AVASC", [["Programmes","/programmes"],["Faculty & staff","/staff"],["Admissions","/admissions"],["Research","/research"]]],
+  ["Student life & support", [["Campus life","/campus"],["Hostel","/hostel"],["Student services","/student-services"],["Placements","/placements"],["Resources","/resources"]]],
+  ["Connect", [["Alumni","/alumni"],["Contact","/contact"]]],
 ];
 
 const quickLinks = [
@@ -297,6 +303,8 @@ function App({ page = "home", path = window.location.pathname }) {
   ];
   const words = normalize(searchQuery).split(" ").filter(Boolean);
   const results = searchSite(searchItems,searchQuery);
+  const resultGroups=groupSearchResults(results);
+  const activeProgramme=programmes.find(p=>p.href===(path.replace(/\/$/,"")) || (path.replace(/\/$/,"")==="/admissions"&&p.slug===new URLSearchParams(window.location.search).get("programme")));
   return (
     <>
       <Link className="skip-link" href="#main">
@@ -307,7 +315,8 @@ function App({ page = "home", path = window.location.pathname }) {
           <div className="container utility-inner">
             <span className="utility-note">Annai Vailankanni Arts and Science College</span>
             <nav aria-label="Utility navigation" className="utility-links">
-              <Link href="/student-services">Student services</Link>
+              <Link href="/research">Research</Link>
+              <Link href="/resources">Resources</Link>
               <Link href="/alumni">Alumni</Link>
               <Link href="/contact">Contact</Link>
             </nav>
@@ -325,7 +334,7 @@ function App({ page = "home", path = window.location.pathname }) {
           <Button
             ref={menuButton}
             aria-controls="primary-navigation"
-            ariaLabel={menuOpen ? "Close navigation" : "Open navigation"}
+            ariaLabel={menuOpen ? "Close menu" : "Open menu"}
             className="menu-button"
             expanded={menuOpen}
             onClick={() => { setSearchOpen(false); setMenuOpen(value => !value); }}
@@ -338,13 +347,12 @@ function App({ page = "home", path = window.location.pathname }) {
             id="primary-navigation"
             className={`primary-nav${menuOpen ? " is-open" : ""}`}
           >
-            {navItems.map(item => (
+            <div className="desktop-nav-links">{navItems.map(item => (
               <Link href={item.target} key={item.label} onClick={closeMenu} aria-current={navCurrent(item.target)}>
                 {item.label}
               </Link>
-            ))}
-            <Link className="mobile-community-link" href="/contact" onClick={closeMenu} aria-current={navCurrent("/contact")}>Contact</Link>
-            <Link className="mobile-community-link" href="/alumni" onClick={closeMenu} aria-current={navCurrent("/alumni")}>Alumni &amp; community</Link>
+            ))}</div>
+            <div className="mobile-nav-groups">{mobileNavGroups.map(([title,links])=><div className="mobile-nav-group" key={title}><h2>{title}</h2><div>{links.map(([label,target])=><Link key={target} href={target} onClick={closeMenu} aria-current={navCurrent(target)}>{label}</Link>)}</div></div>)}</div>
           </nav>
           <div className="nav-actions">
             <Button
@@ -357,7 +365,7 @@ function App({ page = "home", path = window.location.pathname }) {
             >
               <Icon name={searchOpen ? "close" : "search"} size={20} /><span>Search</span>
             </Button>
-            <Link className="button button-primary nav-cta" href="/admissions#apply" onClick={closeMenu}>
+            <Link className="button button-primary nav-cta" href={enquiryHref(activeProgramme?.slug)} onClick={closeMenu}>
               Enquire <Icon name="arrow" size={17} />
             </Link>
           </div>
@@ -371,9 +379,8 @@ function App({ page = "home", path = window.location.pathname }) {
               </div>
               <input id="site-search-input" ref={searchInput} type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="Programmes, faculty, services…" />
               <p role="status">{words.length ? results.length + (results.length === 1 ? " result" : " results") : "Popular destinations"}</p>
-              <div className="site-search-results">{results.slice(0, 12).map((item, index) => <Link href={item.href} key={item.href + index} onClick={closeMenu}><strong>{item.title}</strong><small>{item.detail}</small><Icon name="arrow" size={16} /></Link>)}</div>
-              {results.length > 12 && <p>Showing the first 12 results. Refine your search for more specific results.</p>}
-              {results.length === 0 && <p>No results. Try a different search.</p>}
+              <div className="site-search-results">{resultGroups.map(group=><section className="search-result-group" key={group.title}><h3>{group.title}</h3><div>{group.items.slice(0,group.title==="Faculty & staff"?4:6).map(item=><Link href={item.href} key={item.href} onClick={closeMenu}><strong>{item.title}</strong><small>{item.detail}</small><Icon name="arrow" size={16}/></Link>)}</div>{group.items.length>(group.title==="Faculty & staff"?4:6)&&<p>{group.items.length} matches in this group. Refine your search to see a specific result.</p>}</section>)}</div>
+              {results.length === 0 && <div className="search-recovery"><p>No results. Try a programme name or choose a popular destination:</p><Link href="/programmes">Programmes</Link><Link href="/admissions#fees">Fees</Link><Link href="/hostel">Hostel</Link><Link href="/student-services">Student services</Link><Link href="/contact">Contact the college</Link></div>}
             </div>
           </section>
         )}
@@ -601,7 +608,7 @@ function App({ page = "home", path = window.location.pathname }) {
         <section aria-labelledby="updates-title" className="section updates-section" id="updates" tabIndex={-1}>
           <div className="container">
             <div className="section-heading-row">
-              <SectionIntro id="updates-title" title="News and notices" copy="Published college announcements and activity records, with their dates." />
+              <SectionIntro id="updates-title" title="News and notices" copy="Published announcements and activity records from 2026 and earlier. Check current intake information before applying." />
             </div>
             <NoticeCards/>
             <Link className="text-link" href="/news">View all notices <Icon name="arrow" size={17}/></Link>
