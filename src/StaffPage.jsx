@@ -1,8 +1,8 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import departments from "./staff.json";
 import "./staff.css";
 
-const leadership = [
+export const leadership = [
   { role: "Bishop", designation: "Bishop of Tanjore", name: "Most. Rev. Dr. T. Sagayaraj" },
   { role: "Administrator", name: "Rev Fr Arone M" },
   { role: "Principal", name: "Dr A John Peter" },
@@ -10,6 +10,7 @@ const leadership = [
 ];
 
 const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
+const formatQualification = value => value.trim().replace(/,\s*/g, ", ").replace(/,\s*$/, "");
 const plural = (count, singular, pluralForm = singular + "s") => count === 1 ? singular : pluralForm;
 
 // Each portrait is a verified tile in the existing department image.
@@ -52,16 +53,23 @@ export default function StaffPage() {
   const [query, setQuery] = useState(params.get("q") || "");
   const departmentControl = useRef(null);
   const searchControl = useRef(null);
-  const search = normalize(query.trim());
+  const words = query.trim().split(/\s+/).map(normalize).filter(Boolean);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const setParam = (key, value) => value ? url.searchParams.set(key, value) : url.searchParams.delete(key);
+    setParam("department", selected);
+    setParam("q", query.trim());
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+  }, [selected, query]);
   const groups = departments
     .filter(group => !selected || group.department === selected)
     .map(group => ({
       ...group,
-      members: group.members.filter(member => !search || normalize(member.name).includes(search) || normalize(member.qualification).includes(search) || normalize(group.department).includes(search)),
+      members: group.members.filter(member => words.every(word => normalize(member.name + " " + member.qualification + " " + group.department).includes(word))),
     }))
     .filter(group => group.members.length);
   const count = groups.reduce((total, group) => total + group.members.length, 0);
-  const browsing = !search && !selected;
+  const browsing = words.length === 0 && !selected;
 
   function chooseDepartment(department) {
     setSelected(department);
@@ -85,11 +93,11 @@ export default function StaffPage() {
         </div>
       </section>
       <div className="container staff-content">
-        <section id="departments" aria-labelledby="directory-title">
+        <section id="departments" tabIndex={-1} aria-labelledby="directory-title">
           <h2 className="section-title" id="directory-title">Department directory</h2>
           <div className="staff-controls">
             <label className="staff-filter">Search faculty
-              <input ref={searchControl} type="search" value={query} placeholder="Name or qualification" onChange={event => setQuery(event.target.value)} />
+              <input ref={searchControl} type="search" value={query} placeholder="Name, department or qualification" onChange={event => setQuery(event.target.value)} />
             </label>
             <label className="staff-filter">Department
               <select ref={departmentControl} value={selected} onChange={event => setSelected(event.target.value)}>
@@ -97,7 +105,7 @@ export default function StaffPage() {
                 {departments.map(({ department }) => <option key={department}>{department}</option>)}
               </select>
             </label>
-            {(selected || query) && <button type="button" className="staff-reset" onClick={clearFilters}>Clear filters</button>}
+            <button type="button" className="staff-reset" disabled={!selected && !query} onClick={clearFilters}>Clear filters</button>
           </div>
           <p className="staff-results" role="status">{count} {plural(count, "staff member")} · {groups.length} {plural(groups.length, "department")}{browsing ? " — select a department to view staff." : ""}</p>
           {browsing ? (
@@ -116,17 +124,17 @@ export default function StaffPage() {
                   <FacultyPortrait department={department} photoCount={photoCount} portrait={portrait} />
                   <div className="faculty-details">
                     <strong>{name}</strong>
-                    <p>{qualification || "Qualification not listed"}</p>
+                    <p>{qualification ? formatQualification(qualification) : "Qualification not listed"}</p>
                   </div>
                 </li>
               ))}</ul>
             </section>
           )) : <p className="staff-empty">No staff found. Try a different name or department.</p>}
         </section>
-        <section id="leadership" aria-labelledby="leadership-title">
+        <section id="leadership" tabIndex={-1} aria-labelledby="leadership-title">
           <h2 className="section-title" id="leadership-title">College leadership</h2>
           <div className="staff-leadership">{leadership.map(({ role, name, designation }) => (
-            <figure key={role}>
+            <figure key={role} id={"leader-" + role.toLowerCase()} tabIndex={-1}>
               <img src={`/staff/${role.toLowerCase()}.jpg`} alt="" width="120" height="150" loading="lazy" />
               <figcaption><strong>{name}</strong><span>{designation || role}</span></figcaption>
             </figure>

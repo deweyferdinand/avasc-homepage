@@ -125,3 +125,17 @@
   .staff-group .faculty-card { gap: .8rem; padding: .75rem; min-height: 8.25rem; }
   .faculty-portrait { flex-basis: 5.75rem; }
 }
+/* Keep the same card width regardless of the number of matches. */
+.staff-group .faculty-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.staff-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+.staff-reset:disabled { cursor: default; opacity: .55; }
+.staff-filter input, .staff-filter select { font-size: 1rem; }
+.staff-group li .faculty-details p { font-size: .925rem; color: var(--color-ink); }
+.placeholder-text { font-size: .75rem; }
+.staff-leadership figure { border-radius: 4px; overflow-wrap: anywhere; }
+.staff-leadership figcaption span { line-height: 1.5; }
+.staff-leadership figure:target { outline: 3px solid var(--color-leaf); outline-offset: 3px; }
+@media (max-width: 680px) {
+  .staff-controls { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .staff-reset { justify-self: start; }
+}

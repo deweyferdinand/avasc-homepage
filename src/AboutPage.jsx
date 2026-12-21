@@ -1,8 +1,12 @@
 import SectionImage from "./SectionImage.jsx";
+import useCurrentSection from "./useCurrentSection.js";
 
 const collegeSite = "https://avasctnj.edu.in";
 
+const aboutSections = ["history", "madha", "mission", "profile"];
+
 export default function AboutPage() {
+  const active = useCurrentSection(aboutSections);
   return (
     <main id="main" tabIndex={-1} className="college-about">
       <section className="college-intro" aria-labelledby="college-title">
@@ -32,14 +36,15 @@ export default function AboutPage() {
       <div className="container college-body">
         <nav aria-label="On this page" className="college-index">
           <h2>On this page</h2>
-          <a href="#history">Our history</a>
-          <a href="#madha">Vellankanni Madha</a>
-          <a href="#mission">Vision and mission</a>
-          <a href="#profile">College profile</a>
+          <a href="#history" aria-current={active === "history" ? "location" : undefined}>Our history</a>
+          <a href="#madha" aria-current={active === "madha" ? "location" : undefined}>Vellankanni Madha</a>
+          <a href="#mission" aria-current={active === "mission" ? "location" : undefined}>Vision and mission</a>
+          <a href="#profile" aria-current={active === "profile" ? "location" : undefined}>College profile</a>
           <a href="/staff#leadership">College leadership</a>
+          <a href="/resources#governance">Governance and administration</a>
         </nav>
         <div className="college-story">
-          <section id="history" aria-labelledby="history-title">
+          <section id="history" tabIndex={-1} aria-labelledby="history-title">
             <h2 className="section-title" id="history-title">Our history</h2>
             <p>Bishop M. Devadass Ambrose founded the college so that a student’s background or
               family income would not stand in the way of earning a degree. The first classes
@@ -49,7 +54,7 @@ export default function AboutPage() {
               on the new campus.</p>
             <a className="college-reference" href={`${collegeSite}/history`}>Read the college history</a>
             </section>
-          <section id="madha" aria-labelledby="madha-title">
+          <section id="madha" tabIndex={-1} aria-labelledby="madha-title">
             <h2 className="section-title" id="madha-title">Vellankanni Madha</h2>
             <p>Our Lady of Good Health is reflected in the college name and its Catholic heritage.</p>
             <figure className="college-devotion">
@@ -61,7 +66,7 @@ export default function AboutPage() {
               <figcaption>Vellankanni Madha, Our Lady of Good Health</figcaption>
             </figure>
           </section>
-          <section id="mission" aria-labelledby="mission-title">
+          <section id="mission" tabIndex={-1} aria-labelledby="mission-title">
             <h2 className="section-title" id="mission-title">Vision and mission</h2>
             <p>AVASC connects academic study with ethical judgment. Its vision gives physical
               health, emotional balance and service to others a place alongside preparation for work.</p>
@@ -70,7 +75,7 @@ export default function AboutPage() {
               for the communities in which they live.</p>
             <a className="college-reference" href={`${collegeSite}/vision-and-mission`}>Read the full vision and mission</a>
           </section>
-          <section id="profile" aria-labelledby="profile-title">
+          <section id="profile" tabIndex={-1} aria-labelledby="profile-title">
             <h2 className="section-title" id="profile-title">College profile</h2>
             <dl className="college-facts">
               <div><dt>Established</dt><dd>2009</dd></div>

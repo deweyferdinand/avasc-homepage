@@ -6,6 +6,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/about", "destination": "/about/index.html" },
-    { "source": "/staff", "destination": "/staff/index.html" }
+    { "source": "/staff", "destination": "/staff/index.html" },
+    { "source": "/resources", "destination": "/resources/index.html" }
   ]
 }

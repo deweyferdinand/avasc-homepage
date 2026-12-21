@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import AboutPage from "./AboutPage.jsx";
-import StaffPage from "./StaffPage.jsx";
+import StaffPage, { leadership } from "./StaffPage.jsx";
+import ResourcesPage from "./ResourcesPage.jsx";
+import { resourceGroups } from "./resourceContent.js";
+import useCurrentSection from "./useCurrentSection.js";
 import SectionImage from "./SectionImage.jsx";
 import departments from "./staff.json";
 import { official, programmeCategories, serviceGroups } from "./collegeContent.js";
@@ -161,15 +164,19 @@ function Heading({
   );
 }
 
+const homeSections = ["academics", "about", "admissions", "campus", "research", "placements", "updates", "services", "community", "contact"];
+const courseAnchor = course => "programme-" + course.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
 const navItems = [
+  { label: "Home", target: "/" },
   { label: "About", target: "/about" },
   { label: "Academics", target: "/#academics" },
   { label: "Faculty", target: "/staff" },
   { label: "Admissions", target: "/#admissions" },
+  { label: "Campus life", target: "/#campus" },
   { label: "Research", target: "/#research" },
-  { label: "Campus Life", target: "/#campus" },
-  { label: "Student Services", target: "/#services" },
+  { label: "Student services", target: "/#services" },
   { label: "Placements", target: "/#placements" },
+  { label: "Resources", target: "/resources" },
 ];
 
 const quickLinks = [
@@ -183,7 +190,7 @@ const quickLinks = [
 
 function Brand({ compact = false }) {
   return (
-    <Link className={`brand${compact ? " brand-compact" : ""}`} href="/#top">
+    <Link className={`brand${compact ? " brand-compact" : ""}`} href="/" aria-label="Annai Vailankanni Arts and Science College home">
       <img
         alt="Annai Vailankanni Arts and Science College, affiliated to Bharathidasan University, accredited A plus by NAAC"
         className="official-logo"
@@ -220,6 +227,8 @@ function App({ page = "home" }) {
   useEffect(() => { if (searchOpen) searchInput.current?.focus(); }, [searchOpen]);
   const menuButton = useRef(null);
   const searchButton = useRef(null);
+  const navShell = useRef(null);
+  const currentSection = useCurrentSection(homeSections, page === "home");
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -241,26 +250,51 @@ function App({ page = "home" }) {
     return () => document.removeEventListener("keydown", handleEscape);
   }, [menuOpen, searchOpen]);
 
-  const closeMenu = () => setMenuOpen(false);
+  useEffect(() => {
+    if (!menuOpen && !searchOpen) return;
+    function outside(event) {
+      if (!navShell.current?.contains(event.target)) { setMenuOpen(false); setSearchOpen(false); }
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [menuOpen, searchOpen]);
+
+  const closeMenu = () => { setMenuOpen(false); setSearchOpen(false); };
+  function navCurrent(target) {
+    if (["about", "staff", "resources"].includes(page) && target === "/" + page) return "page";
+    if (page !== "home") return undefined;
+    if (target === "/" && !currentSection) return "page";
+    return target === "/#" + currentSection ? "location" : undefined;
+  }
   const searchItems = [
-    ...navItems.map(item => ({ title: item.label, href: item.target, detail: "Page or section" })),
+    ...navItems.map(item => ({ title: item.label, href: item.target, detail: item.target.startsWith("/#") ? "Homepage section" : "College page" })),
     { title: "Programmes and eligibility", href: "/#academics", detail: "Academic pathways" },
     { title: "College history", href: "/about#history", detail: "About AVASC" },
     { title: "Vellankanni Madha", href: "/about#madha", detail: "College heritage" },
     { title: "College leadership", href: "/staff#leadership", detail: "Faculty & staff" },
+    ...leadership.map(person => ({ title: person.name, href: "/staff#leader-" + person.role.toLowerCase(), detail: person.designation || person.role })),
+    { title: "College profile", href: "/about#profile", detail: "Institutional facts" },
+    { title: "Vision and mission", href: "/about#mission", detail: "About AVASC" },
+    { title: "Hostel accommodation", href: "/#campus", detail: "Campus life and facilities" },
+    { title: "Alumni Association", href: "/#community", detail: "Alumni and registration" },
     { title: "Contact and campus address", href: "/#contact", detail: "Visit AVASC" },
     { title: "College notices", href: "/#updates", detail: "News and announcements" },
     { title: "Online application", href: official.application, detail: "Admissions" },
     ...serviceGroups.flatMap(group => group.links.map(([title, href]) => ({ title, href, detail: group.title }))),
-    ...programmeCategories.flatMap(group => group.courses.map(title => ({ title, href: "/#academics", detail: group.title }))),
+    ...programmeCategories.flatMap(group => group.courses.map(title => ({ title, href: "/#" + courseAnchor(title), detail: group.title }))),
+    ...resourceGroups.flatMap(group => [
+      { title: group.title, href: "/resources#" + group.id, detail: "College resources" },
+      ...group.links.map(item => ({ title: item.label, href: item.href, detail: group.title, keywords: item.note })),
+    ]),
     ...departments.flatMap(group => [
       { title: group.department, href: "/staff?department=" + encodeURIComponent(group.department) + "#departments", detail: "Department" },
-      ...group.members.map(member => ({ title: member.name, href: "/staff?department=" + encodeURIComponent(group.department) + "&q=" + encodeURIComponent(member.name) + "#departments", detail: group.department })),
+      ...group.members.map(member => ({ title: member.name, href: "/staff?department=" + encodeURIComponent(group.department) + "&q=" + encodeURIComponent(member.name) + "#departments", detail: group.department, keywords: member.qualification })),
     ]),
   ];
   const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
   const words = searchQuery.trim().split(/\s+/).map(normalize).filter(Boolean);
-  const results = words.length ? searchItems.filter(item => words.every(word => normalize(item.title + " " + item.detail).includes(word))) : searchItems.slice(0, 6);
+  const matches = words.length ? searchItems.filter(item => words.every(word => normalize(item.title + " " + item.detail + " " + (item.keywords || "")).includes(word))) : searchItems.slice(0, 6);
+  const results = matches.filter((item, index) => matches.findIndex(other => other.href === item.href && normalize(other.title) === normalize(item.title)) === index);
 
   return (
     <>
@@ -275,79 +309,76 @@ function App({ page = "home" }) {
               <Link href="/#services">Student services</Link>
               <Link href="/#community">Alumni</Link>
               <Link href="/#contact">Contact</Link>
-              <Button
-                ref={searchButton}
-                ariaLabel={searchOpen ? "Close site search" : "Open site search"}
-                className="utility-search"
-                expanded={searchOpen}
-                onClick={() => setSearchOpen((value) => !value)}
-              >
-                <Icon name="search" size={16} /> Search
-              </Button>
             </nav>
           </div>
         </div>
+        <div className="identity-bar">
+          <div className="container identity-inner">
+            <Brand />
+            <p className="mobile-brand-name" aria-hidden="true">Annai Vailankanni Arts and Science College</p>
+          </div>
+        </div>
+      </header>
+      <div className="nav-shell" ref={navShell}>
+        <div className="container nav-inner">
+          <Button
+            ref={menuButton}
+            aria-controls="primary-navigation"
+            ariaLabel={menuOpen ? "Close navigation" : "Open navigation"}
+            className="menu-button"
+            expanded={menuOpen}
+            onClick={() => { setSearchOpen(false); setMenuOpen(value => !value); }}
+          >
+            <Icon name={menuOpen ? "close" : "menu"} />
+            Menu
+          </Button>
+          <nav
+            aria-label="Primary navigation"
+            id="primary-navigation"
+            className={`primary-nav${menuOpen ? " is-open" : ""}`}
+          >
+            {navItems.filter(item => item.label !== "Admissions").map(item => (
+              <Link href={item.target} key={item.label} onClick={closeMenu} aria-current={navCurrent(item.target)}>
+                {item.label}
+              </Link>
+            ))}
+            <Link className="mobile-community-link" href="/#contact" onClick={closeMenu} aria-current={navCurrent("/#contact")}>Contact</Link>
+            <Link className="mobile-community-link" href="/#community" onClick={closeMenu} aria-current={navCurrent("/#community")}>Alumni &amp; community</Link>
+          </nav>
+          <div className="nav-actions">
+            <Button
+              ref={searchButton}
+              ariaLabel={searchOpen ? "Close site search" : "Open site search"}
+              aria-controls={searchOpen ? "site-search-panel" : undefined}
+              className="nav-search"
+              expanded={searchOpen}
+              onClick={() => { setMenuOpen(false); setSearchOpen(value => !value); }}
+            >
+              <Icon name={searchOpen ? "close" : "search"} size={20} /><span>Search</span>
+            </Button>
+            <Link className="button button-primary nav-cta" href="/#admissions" onClick={closeMenu} aria-current={navCurrent("/#admissions")}>
+              Admissions <Icon name="arrow" size={17} />
+            </Link>
+          </div>
+        </div>
         {searchOpen && (
-          <section className="site-search" aria-label="Website search">
+          <section className="site-search" id="site-search-panel" aria-label="Website search">
             <div className="container">
               <div className="site-search-top">
                 <label htmlFor="site-search-input">Search AVASC</label>
                 <Button ariaLabel="Close search" onClick={() => { setSearchOpen(false); searchButton.current?.focus(); }}><Icon name="close" /></Button>
               </div>
-              <input id="site-search-input" ref={searchInput} type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="Search departments, faculty, admissions…" />
+              <input id="site-search-input" ref={searchInput} type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="Programmes, faculty, services…" />
               <p role="status">{words.length ? results.length + (results.length === 1 ? " result" : " results") : "Popular destinations"}</p>
-              <div className="site-search-results">{results.slice(0, 12).map((item, index) => <Link href={item.href} key={item.href + index} onClick={() => setSearchOpen(false)}><strong>{item.title}</strong><small>{item.detail}</small><Icon name="arrow" size={16} /></Link>)}</div>
+              <div className="site-search-results">{results.slice(0, 12).map((item, index) => <Link href={item.href} key={item.href + index} onClick={closeMenu}><strong>{item.title}</strong><small>{item.detail}</small><Icon name="arrow" size={16} /></Link>)}</div>
               {results.length > 12 && <p>Showing the first 12 results. Refine your search for more specific results.</p>}
               {results.length === 0 && <p>No results. Try a different search.</p>}
             </div>
           </section>
         )}
-        <div className="identity-bar">
-          <div className="container identity-inner">
-            <Brand />
-          </div>
-        </div>
-        <div className="nav-shell">
-          <div className="container nav-inner">
-            <Button
-              ref={menuButton}
-              aria-controls="primary-navigation"
-              ariaLabel={menuOpen ? "Close navigation" : "Open navigation"}
-              className="menu-button"
-              expanded={menuOpen}
-              onClick={() => setMenuOpen((value) => !value)}
-            >
-              <Icon name={menuOpen ? "close" : "menu"} />
-              Menu
-            </Button>
-            <nav
-              aria-label="Primary navigation"
-              id="primary-navigation"
-              className={`primary-nav${menuOpen ? " is-open" : ""}`}
-            >
-              {navItems.map((item) => (
-                <Link
-                  href={item.target}
-                  key={item.label}
-                  onClick={closeMenu}
-                  aria-current={(isAbout && item.target === "/about") || (page === "staff" && item.target === "/staff") ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <Link className="mobile-community-link" href="/#contact" onClick={closeMenu}>Contact</Link>
-              <Link className="mobile-community-link" href="/#community" onClick={closeMenu}>
-                Alumni & community
-              </Link>
-            </nav>
-            <Link className="button button-primary nav-cta" href="/#admissions">
-              Admissions <Icon name="arrow" size={17} />
-            </Link>
-          </div>
-        </div>
-      </header>
+      </div>
 
-      {page === "staff" ? <StaffPage /> : isAbout ? <AboutPage /> : (
+      {page === "staff" ? <StaffPage /> : isAbout ? <AboutPage /> : page === "resources" ? <ResourcesPage /> : (
       <main id="main" tabIndex={-1}>
         <section aria-labelledby="notice-heading" className="notice-strip">
           <div className="container notice-inner">
@@ -419,7 +450,7 @@ function App({ page = "home" }) {
         <section
           aria-labelledby="academics-title"
           className="section programmes-section"
-          id="academics"
+          id="academics" tabIndex={-1}
         >
           <div className="container">
             <div className="section-heading-row">
@@ -438,7 +469,7 @@ function App({ page = "home" }) {
                   <Heading as={3}>{programme.title}</Heading>
                   <p className="programme-duration">{programme.duration}</p>
                   <ul className="programme-list">
-                    {programme.courses.map(course => <li key={course}>{course}</li>)}
+                    {programme.courses.map(course => <li key={course} id={courseAnchor(course)} tabIndex={-1}>{course}</li>)}
                   </ul>
                 </article>
               ))}
@@ -449,7 +480,7 @@ function App({ page = "home" }) {
           </div>
         </section>
 
-        <section aria-labelledby="about-title" className="section about-section" id="about">
+        <section aria-labelledby="about-title" className="section about-section" id="about" tabIndex={-1}>
           <div className="container split-layout">
             <SectionImage
                 name="velankanni-coast"
@@ -477,7 +508,7 @@ function App({ page = "home" }) {
         <section
           aria-labelledby="admissions-title"
           className="section admissions-section"
-          id="admissions"
+          id="admissions" tabIndex={-1}
         >
           <div className="container admissions-grid">
             <div>
@@ -499,7 +530,7 @@ function App({ page = "home" }) {
                 ["Apply online", "Register or sign in through the official application portal."],
               ].map(([title, copy], index) => (
                 <li key={title}>
-                  <span>{index + 1}</span>
+                  <span aria-hidden="true">{index + 1}</span>
                   <div>
                     <strong>{title}</strong>
                     <p>{copy}</p>
@@ -510,7 +541,7 @@ function App({ page = "home" }) {
           </div>
         </section>
 
-        <section aria-labelledby="campus-title" className="section campus-section" id="campus">
+        <section aria-labelledby="campus-title" className="section campus-section" id="campus" tabIndex={-1}>
           <div className="container">
             <div className="section-heading-row">
               <SectionIntro
@@ -546,7 +577,7 @@ function App({ page = "home" }) {
 
         <section className="opportunity-section" aria-label="Research and careers">
           <div className="container opportunity-grid">
-            <article id="research">
+            <article id="research" tabIndex={-1}>
               <span className="opportunity-icon">
                 <Icon name="spark" />
               </span>
@@ -556,7 +587,7 @@ function App({ page = "home" }) {
               </p>
               <Link href={official.programmes}>View doctoral programmes <Icon name="arrow" size={17} /></Link>
             </article>
-            <article id="placements">
+            <article id="placements" tabIndex={-1}>
               <span className="opportunity-icon">
                 <Icon name="briefcase" />
               </span>
@@ -569,7 +600,7 @@ function App({ page = "home" }) {
           </div>
         </section>
 
-        <section aria-labelledby="updates-title" className="section updates-section" id="updates">
+        <section aria-labelledby="updates-title" className="section updates-section" id="updates" tabIndex={-1}>
           <div className="container">
             <div className="section-heading-row">
               <SectionIntro id="updates-title" title="News and notices" copy="Find college announcements and student resources from the official website." />
@@ -589,7 +620,7 @@ function App({ page = "home" }) {
         <section
           aria-labelledby="services-title"
           className="section services-section"
-          id="services"
+          id="services" tabIndex={-1}
         >
           <div className="container">
             <SectionIntro
@@ -613,13 +644,17 @@ function App({ page = "home" }) {
                 </article>
               ))}
             </div>
+            <div className="resource-directory-action">
+              <Link className="button button-secondary" href="/resources#student-support">All student support committees <Icon name="arrow" /></Link>
+              <Link className="text-link" href="/resources">Explore all college resources <Icon name="arrow" size={16} /></Link>
+            </div>
           </div>
         </section>
 
         <section
           aria-labelledby="community-title"
           className="section community-section"
-          id="community"
+          id="community" tabIndex={-1}
         >
           <div className="container community-grid">
             <div>
@@ -643,7 +678,7 @@ function App({ page = "home" }) {
           </div>
         </section>
 
-        <section aria-labelledby="contact-title" className="contact-section" id="contact">
+        <section aria-labelledby="contact-title" className="contact-section" id="contact" tabIndex={-1}>
           <div className="container contact-inner">
             <div>
               <Heading id="contact-title">Contact AVASC</Heading>
@@ -671,14 +706,14 @@ function App({ page = "home" }) {
             <span>Bishop Sundaram Campus, Thanjavur 613007 · 04362-230434</span>
           </div>
           {[
-            ["Institution", ["About AVASC", "Faculty & staff", "Leadership", "Departments", "College profile"]],
+            ["Institution", ["About AVASC", "Faculty & staff", "Leadership", "Departments", "College profile", "College resources", "IQAC and NAAC"]],
             ["Academics", ["Programmes", "Admissions", "News and notices", "Research"]],
             ["Student services", ["Student ERP", "Scholarships", "Student support", "Contact"]],
           ].map(([title, links]) => (
             <div className="footer-group" key={title}>
               <Heading as={3}>{title}</Heading>
               {links.map((link) => (
-                <Link href={({ "About AVASC": "/about", "Faculty & staff": "/staff", Leadership: "/staff#leadership", Departments: "/staff#departments", "College profile": "/about#profile", Programmes: "/#academics", Admissions: "/#admissions", "News and notices": "/#updates", "Student ERP": official.studentERP, Scholarships: official.scholarships, Research: "/#research", "Student support": "/#services", Contact: "/#contact" })[link]} key={link}>
+                <Link href={({ "About AVASC": "/about", "Faculty & staff": "/staff", Leadership: "/staff#leadership", Departments: "/staff#departments", "College profile": "/about#profile", "College resources": "/resources", "IQAC and NAAC": "/resources#quality-assurance", Programmes: "/#academics", Admissions: "/#admissions", "News and notices": "/#updates", "Student ERP": official.studentERP, Scholarships: official.scholarships, Research: "/#research", "Student support": "/resources#student-support", Contact: "/#contact" })[link]} key={link}>
                   {link}
                 </Link>
               ))}
@@ -697,4 +732,3 @@ function App({ page = "home" }) {
 }
 
 export default App;
-
