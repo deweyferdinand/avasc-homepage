@@ -172,7 +172,7 @@ const navItems = [
 const quickLinks = [
   { icon: "graduation", label: "Admissions", detail: "Process & guidance", href: "#admissions" },
   { icon: "book", label: "Programmes", detail: "Explore study pathways", href: "#academics" },
-  { icon: "monitor", label: "Student ERP", detail: "Availability unverified", href: "#services" },
+  { icon: "monitor", label: "Student ERP", detail: "Student services", href: "#services" },
   { icon: "document", label: "Examinations", detail: "Resources & notices", href: "#services" },
   { icon: "calendar", label: "Academic calendar", detail: "Publication pending", href: "#updates" },
   { icon: "users", label: "Faculty & staff", detail: "Department directory", href: "/staff" },
@@ -182,17 +182,17 @@ const programmeCategories = [
   {
     eyebrow: "Pathway 01",
     title: "Undergraduate studies",
-    copy: "Build strong foundations through structured academic study and a broader campus experience.",
+    copy: "Choose from 16 undergraduate programmes in languages, commerce, management, computing and science.",
   },
   {
     eyebrow: "Pathway 02",
     title: "Postgraduate studies",
-    copy: "Deepen subject expertise and prepare for advanced professional or academic opportunities.",
+    copy: "Explore nine postgraduate programmes, including MBA, M.Com., M.A. English and M.Sc. degrees.",
   },
   {
     eyebrow: "Pathway 03",
-    title: "Research & enrichment",
-    copy: "Discover research, certificate and value-added learning when verified listings are published.",
+    title: "Doctoral research",
+    copy: "Pursue doctoral research in English, Commerce, Mathematics or Computer Science.",
   },
 ];
 
@@ -294,7 +294,7 @@ function App({ page = "home" }) {
       <header id="top">
         <div className="utility-bar">
           <div className="container utility-inner">
-            <span className="utility-note">Official information gateway</span>
+            <span className="utility-note">Annai Vailankanni Arts and Science College</span>
             <nav aria-label="Utility navigation" className="utility-links">
               <Link href="/#services">Student services</Link>
               <Link href="/#community">Alumni</Link>
@@ -381,8 +381,7 @@ function App({ page = "home" }) {
                 Important institutional notice
               </Heading>
               <p>
-                <strong>Admissions information:</strong> Current cycle dates and application details
-                are awaiting official publication.
+                <strong>Admissions information:</strong> Contact the college office for application dates, eligibility and available seats.
               </p>
             </div>
             <Link href="#admissions">
@@ -397,10 +396,10 @@ function App({ page = "home" }) {
             <div className="hero-content">
               <span className="eyebrow eyebrow-light">Welcome to AVASC</span>
               <Heading as={1} className="hero-title" id="hero-title">
-                Your future begins <em>at AVASC.</em>
+                Education with ethics. <em>Excellence in life.</em>
               </Heading>
               <p className="hero-lead">
-                Explore academic pathways, student life and the college community at Annai Vailankanni Arts and Science College, Thanjavur.
+                Study at a coeducational college managed by the Diocese of Tanjore Society and affiliated to Bharathidasan University.
               </p>
               <div className="hero-actions">
                 <Link className="button button-gold" href="#academics">
@@ -452,7 +451,7 @@ function App({ page = "home" }) {
                 id="academics-title"
                 eyebrow="Academic pathways"
                 title="Explore academic pathways."
-                copy="Explore programme categories before moving to verified course, eligibility and admission details."
+                copy="Explore undergraduate, postgraduate and doctoral programmes at AVASC."
               />
               <Link className="text-link" href="/staff#departments">
                 Explore departments <Icon name="arrow" size={17} />
@@ -468,8 +467,7 @@ function App({ page = "home" }) {
               ))}
             </div>
             <p className="verification-note">
-              <Icon name="shield" size={17} /> Programme names, duration and eligibility will be
-              published only after academic verification.
+              <Icon name="shield" size={17} /> <a href="https://avasctnj.edu.in/programmes-offered">View the official programme list and course durations</a>.
             </p>
           </div>
         </section>
@@ -485,10 +483,10 @@ function App({ page = "home" }) {
               <SectionIntro
                 id="about-title"
                 eyebrow="Discover AVASC"
-                title="An education shaped around curiosity, capability and community."
+                title="Education for personal growth and social responsibility."
               />
               <p className="large-copy">
-                A college community rooted in academic learning, service and opportunity.
+                Founded in 2009, AVASC welcomes students from diverse social and cultural backgrounds.
               </p>
               <p>
                 Read about the college’s beginnings in Thanjavur, its approach to education
@@ -511,8 +509,8 @@ function App({ page = "home" }) {
               <SectionIntro
                 id="admissions-title"
                 eyebrow="Admissions"
-                title="A clearer route from interest to enrolment."
-                copy="Use this pathway to understand the steps. Official dates, criteria and application services remain subject to publication."
+                title="Plan your admission to AVASC."
+                copy="Explore the courses and contact the college office to confirm eligibility, application dates and required documents."
               />
               <Link className="button button-primary" href="#academics">
                 Review academic pathways <Icon name="arrow" />
@@ -523,7 +521,7 @@ function App({ page = "home" }) {
                 ["Discover", "Review the approved programme portfolio."],
                 ["Check eligibility", "Confirm criteria from the official admission guide."],
                 ["Prepare", "Gather the documents listed for your pathway."],
-                ["Apply", "Use the official portal when its availability is confirmed."],
+                ["Apply", "Check the official college website for application instructions."],
               ].map(([title, copy], index) => (
                 <li key={title}>
                   <span>{index + 1}</span>
@@ -544,7 +542,7 @@ function App({ page = "home" }) {
                 id="campus-title"
                 eyebrow="Life at AVASC"
                 title="Learning extends beyond the classroom."
-                copy="A balanced view of academic life, student development and community participation."
+                copy="Study in a connected campus with specialist laboratories, library resources, sports and student clubs."
               />
             </div>
             <div className="campus-layout">
@@ -556,10 +554,10 @@ function App({ page = "home" }) {
               <div className="campus-links">
                 <Heading as={3}>Spaces for learning and connection</Heading>
                 {[
-                  "Library & learning resources",
-                  "Laboratories & classrooms",
-                  "Sports & student activities",
-                  "Clubs & community engagement",
+                  "Library, journals & research resources",
+                  "Computer, science, media & language laboratories",
+                  "Sports, NSS, NCC & Youth Red Cross",
+                  "Student clubs & community outreach",
                 ].map((item) => (
                   <div className="campus-resource" key={item}><strong>{item}</strong></div>
                 ))}
@@ -577,8 +575,7 @@ function App({ page = "home" }) {
               <span className="eyebrow eyebrow-light">Research & innovation</span>
               <Heading as={3}>Ideas grow through inquiry.</Heading>
               <p>
-                Discover official research activities, publications and opportunities as they are
-                verified.
+                Explore full-time and part-time doctoral programmes in four disciplines.
               </p>
             </article>
             <article id="placements">
@@ -588,8 +585,7 @@ function App({ page = "home" }) {
               <span className="eyebrow eyebrow-light">Careers & placements</span>
               <Heading as={3}>Preparing for what comes next.</Heading>
               <p>
-                Access career guidance, skill development and recruiter information without
-                unsupported outcome claims.
+                The Training and Placement Cell supports career readiness through guidance, skills training and industry interaction.
               </p>
             </article>
           </div>
@@ -602,20 +598,20 @@ function App({ page = "home" }) {
             </div>
             <div className="updates-grid">
               <article className="featured-update">
-                <span className="status-pill">Publication pending</span>
+                <span className="status-pill">Official updates</span>
                 <div>
                   <span className="eyebrow">Institutional news</span>
-                  <Heading as={3}>Verified campus news will appear here.</Heading>
+                  <Heading as={3}>College announcements</Heading>
                   <p>
-                    College announcements will be added when available.
+                    <a href="https://avasctnj.edu.in/">Read notices on the official college website.</a>
                   </p>
                 </div>
               </article>
               <div className="update-list">
                 {[
-                  ["Admissions", "Current cycle notice", "Awaiting official dates"],
+                  ["Admissions", "Current cycle notice", "Contact the admissions office"],
                   ["Academic", "Academic calendar", "Document not yet available"],
-                  ["Events", "Upcoming events", "No verified events published"],
+                  ["Events", "Upcoming events", "Check official announcements"],
                 ].map(([category, title, status]) => (
                   <article key={title}>
                     <span>{category}</span>
@@ -641,7 +637,7 @@ function App({ page = "home" }) {
               id="services-title"
               eyebrow="Student gateway"
               title="Services and support, easier to find."
-              copy="Official service links will be published when confirmed."
+              copy="Find academic resources and student support services."
             />
             <div className="services-grid">
               {serviceGroups.map((group) => (
@@ -701,10 +697,10 @@ function App({ page = "home" }) {
             </div>
             <div className="contact-actions">
               <p>
-                Bishop Sundaram Campus, Pudukkottai Road, Thanjavur, Tamil Nadu 613007. Telephone, email and office hours will be added once confirmed.
+                Bishop Sundaram Campus, Pudukkottai Road, Thanjavur, Tamil Nadu 613007. Call <a href="tel:+914362230434">04362-230434</a> or <a href="tel:+914362233434">04362-233434</a>.
               </p>
-              <Link className="button button-gold" href="/about#profile">
-                View college profile <Icon name="arrow" />
+              <Link className="button button-gold" href="https://avasctnj.edu.in/contacts">
+                Contact the college <Icon name="arrow" />
               </Link>
             </div>
           </div>
@@ -717,7 +713,7 @@ function App({ page = "home" }) {
           <div className="footer-brand">
             <Brand compact />
             <p>Annai Vailankanni Arts and Science College, Thanjavur.</p>
-            <span>Institutional contact details pending verification.</span>
+            <span>Bishop Sundaram Campus, Thanjavur 613007 · 04362-230434</span>
           </div>
           {[
             ["Institution", ["About AVASC", "Faculty & staff", "Leadership", "Departments", "College profile"]],
