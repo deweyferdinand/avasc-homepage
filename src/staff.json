@@ -1,0 +1,650 @@
+[
+  {
+    "department": "Tamil",
+    "members": [
+      {
+        "name": "Dr. K.Kaleeswari",
+        "qualification": "M.A.,M.Phil.,Ph.D.,"
+      },
+      {
+        "name": "Dr. D.RameshGandhi",
+        "qualification": "M.A.,M.Sc.,B.Ed.,M.Phil.,Ph.D.,"
+      },
+      {
+        "name": "Dr. P.Priya",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. R.Kanimozhi",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. M.Jenifer Mary",
+        "qualification": "M.A.,B.Ed.,M.Phil.,Ph.D.,NET"
+      },
+      {
+        "name": "Dr. M.Praveena",
+        "qualification": "M.A.,B.Ed.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. N.Paari",
+        "qualification": "M.A.,M.Phil.,Ph.D.,"
+      },
+      {
+        "name": "Dr. R.Rajeswari",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. S.Jancy",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. K.Kannaki",
+        "qualification": "M.A.,M.Ed.,M.Phil.,Ph.D., NET.,SET"
+      },
+      {
+        "name": "Dr. K.Poonkodi",
+        "qualification": "M.A.,M.Phil.,Ph.D., NET.,SET"
+      },
+      {
+        "name": "Dr. P.Rajeswari",
+        "qualification": "M.A.,B.Ed.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. S. Jeyasudha",
+        "qualification": "M.A.,M.Phil.,B.Ed.,Ph.D.,"
+      },
+      {
+        "name": "Dr. K. Angel Kavitha",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      }
+    ],
+    "photoCount": 13
+  },
+  {
+    "department": "English",
+    "members": [
+      {
+        "name": "Mrs. J. Joy Faith",
+        "qualification": "M.A., M.Phil.,"
+      },
+      {
+        "name": "Mr. D. Kabilan",
+        "qualification": "M.A., M.Phil., M.Ed., SET."
+      },
+      {
+        "name": "Dr. T. Kavitha",
+        "qualification": "M.A.,B.Ed, Ph.D.,"
+      },
+      {
+        "name": "Mr. S. Anbuthambi",
+        "qualification": "M.A., M.Phil.,B.Ed.,SET."
+      },
+      {
+        "name": "Ms.M. Aishwarya",
+        "qualification": "M.A., NET"
+      },
+      {
+        "name": "Dr. A. Susai Devanesan",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. S. Kavimurasu",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. V. Chandra Mohan",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. A. Valavaraj",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. T. Veeramanikandan",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. K. Sathish Kumar",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. J. Xavier Raj",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr.M. E. Faridha Begum",
+        "qualification": "M.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Mr. S. Venkatesh",
+        "qualification": "M.A., M.Phil., B.Ed.,"
+      },
+      {
+        "name": "Mr. J. Emmanuvel",
+        "qualification": "M.A., M.Phil.,"
+      },
+      {
+        "name": "Ms. X. Francisca Familial Sanetae",
+        "qualification": "M.A., M.Phil.,"
+      },
+      {
+        "name": "Ms. S. Hebsiba",
+        "qualification": "M.A., M.Phil., B.Ed.,"
+      }
+    ],
+    "photoCount": 14
+  },
+  {
+    "department": "Commerce",
+    "members": [
+      {
+        "name": "Mr. P. Balakrishnan",
+        "qualification": "M.Com., M.Phil., M.Ed.,M.Phil.,"
+      },
+      {
+        "name": "Dr. K. Robert",
+        "qualification": "M.Com.,M.Phil.,B.Ed.,Ph.D."
+      },
+      {
+        "name": "Dr. D. Dhanalakshmi",
+        "qualification": "M.Com., M.Ed., M.B.A., M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. P. Indira Gandhi",
+        "qualification": "M.Com.,M.Phil.,B.Ed.,Ph.D."
+      },
+      {
+        "name": "Dr. M. Sethuraman",
+        "qualification": "M.Com.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. G.Arul Selvi",
+        "qualification": "M.Com.,M.Phil.,B.Ed.,Ph.D."
+      },
+      {
+        "name": "Dr. K. Aruna",
+        "qualification": "M.Com., M.B.A.,M.Phil., Ph.D.,SET,"
+      },
+      {
+        "name": "Mr.G.Kothandapani",
+        "qualification": "M.Com, M. Phil,"
+      }
+    ],
+    "photoCount": 8
+  },
+  {
+    "department": "Commerce Bank Management",
+    "members": [
+      {
+        "name": "Dr. P.Nandhini",
+        "qualification": "M.Com., M.B.A., M.Phil., Ph.D.,"
+      },
+      {
+        "name": "Mrs. A. Kavitha",
+        "qualification": "M.Com., M.Phil., NET"
+      },
+      {
+        "name": "Mrs. B.Sheela",
+        "qualification": "M.Com., M. Phil., M.B.A.,"
+      },
+      {
+        "name": "Mr. D. Bharathidasan",
+        "qualification": "M.Com., M.Phil.,"
+      }
+    ],
+    "photoCount": 4
+  },
+  {
+    "department": "Commerce Computer Application",
+    "members": [
+      {
+        "name": "Dr. L.Arockia Malar",
+        "qualification": "M.Com.,B.Ed.,M.Phil., Ph.D.,"
+      },
+      {
+        "name": "Dr. N.Rajesh",
+        "qualification": "M.Com.,M.B.A., M.Phil., Ph.D.,"
+      },
+      {
+        "name": "Dr. N.Selvakumar",
+        "qualification": "M.Com.,B.Ed.,M.Phil., Ph.D.,"
+      },
+      {
+        "name": "Dr. D. Jayaseelan",
+        "qualification": "M.Com., DCM., M.Ed., M.Phil., Ph.D."
+      },
+      {
+        "name": "Ms. A. Catherine Nancy",
+        "qualification": "M.Com.,NET"
+      },
+      {
+        "name": "Dr. N. Kalyani",
+        "qualification": "M.Com.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Mr. T. Karthi",
+        "qualification": "M.Com.,NET"
+      },
+      {
+        "name": "Dr. R.D. Sathya",
+        "qualification": "M.Com.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. S. John Vasantha Kumar",
+        "qualification": "M.Com.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Mrs.A.Rajpriya",
+        "qualification": "M.Com.,M.Phil.,B.Ed.,"
+      },
+      {
+        "name": "Mrs.D.Anusiya Mary",
+        "qualification": "M.Com.,M.Phil.,"
+      },
+      {
+        "name": "Mr. S. Sivakumar",
+        "qualification": "M.Com., M.Phil.,"
+      }
+    ],
+    "photoCount": 8
+  },
+  {
+    "department": "Business Administration",
+    "members": [
+      {
+        "name": "Dr. N.Indhra",
+        "qualification": "M.B.A., M.Phil., Ph.D."
+      },
+      {
+        "name": "Mr. D.Arokiya Samy",
+        "qualification": "M.B.A., M.Phil., SET.,"
+      },
+      {
+        "name": "Mr. T.A. Louis Stevenson",
+        "qualification": "M.B.A.,NET"
+      },
+      {
+        "name": "Dr. G. Vigneshwaran",
+        "qualification": "M.B.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. A. Antony Raj",
+        "qualification": "M.B.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Mr. A. Arivazhagan",
+        "qualification": "M.B.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Mrs. G. Rathika",
+        "qualification": "M.B.A.,M.Phil.,NET"
+      },
+      {
+        "name": "Dr. S. Yoganathan",
+        "qualification": "M.B.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. S.Soniya",
+        "qualification": "M.B.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Mrs. S.Rosy Felciya",
+        "qualification": "M.B.A., M.Phil.,"
+      },
+      {
+        "name": "Mrs. J.Keerthana",
+        "qualification": "M.B.A., M.Phil.,"
+      },
+      {
+        "name": "Mr. S. Dhayanithi",
+        "qualification": "M.B.A.,"
+      }
+    ],
+    "photoCount": 6
+  },
+  {
+    "department": "Mathematics",
+    "members": [
+      {
+        "name": "Dr. D.Sargunasundari",
+        "qualification": "M.Sc., M.Phil.,B.Ed.,M.B.A.,Ph.D"
+      },
+      {
+        "name": "Dr. P.Caroline Mary",
+        "qualification": "M.Sc.,M.Phil.,B.Ed.,Ph.D"
+      },
+      {
+        "name": "Dr. K.Prabhakaran",
+        "qualification": "M.Sc., M.Phil., Ph.D.,"
+      },
+      {
+        "name": "Dr. A. Rajkumar",
+        "qualification": "M.Sc., B.Ed.,M.Phil., Ph.D.,"
+      },
+      {
+        "name": "Mrs. M. Joice Mabel",
+        "qualification": "M.Sc., B.Ed., M.Phil., SET.,"
+      },
+      {
+        "name": "Lt. Dr. K.Perarasan",
+        "qualification": "M.Sc.,M.Phil.,Ph.D"
+      },
+      {
+        "name": "Dr. M. Rajesh",
+        "qualification": "M.Sc, M.Phil.,Ph.D.,"
+      },
+      {
+        "name": "Dr. M. Vanishree",
+        "qualification": "M.Sc.,B.Ed.,M.Phil.,Ph.D"
+      },
+      {
+        "name": "Mr. T.Rajesh Kumar",
+        "qualification": "M.Sc., M.Ed.,M.Phil.,"
+      },
+      {
+        "name": "Ms. B. Preethi",
+        "qualification": "M.Sc.,"
+      }
+    ],
+    "photoCount": 9
+  },
+  {
+    "department": "Physics",
+    "members": [
+      {
+        "name": "Dr. R. Kesavamoorthi",
+        "qualification": "M.Sc., B.Ed., M.Phil., Ph.D.,"
+      },
+      {
+        "name": "Dr. C. Kayathiri",
+        "qualification": "M.Sc., B.Ed., M.Phil., Ph.D.,"
+      },
+      {
+        "name": "Dr. P. Yogheshwari",
+        "qualification": "M.Sc., M.Phil., Ph.D.,"
+      },
+      {
+        "name": "Dr. K. Sathishkumar",
+        "qualification": "M.Sc.,M.Phil.,Ph.D.,"
+      },
+      {
+        "name": "Mr. S.Lucas",
+        "qualification": "M.Sc., M.Phil.,"
+      },
+      {
+        "name": "Mr. V. Suresh",
+        "qualification": "M.Sc., B.Ed., M. Phil.,"
+      },
+      {
+        "name": "Mrs. S. Karthiga",
+        "qualification": "M.Sc., B.Ed., M.Phil.,"
+      },
+      {
+        "name": "Ms. M. Bhuvaneshwari",
+        "qualification": "M.Sc., B.Ed.,"
+      }
+    ],
+    "photoCount": 7
+  },
+  {
+    "department": "Chemistry",
+    "members": [
+      {
+        "name": "Dr. N. Prakash",
+        "qualification": "M.Sc., B.Ed.,M.Phil., Ph.D.,"
+      },
+      {
+        "name": "Mrs. G. Kavitha",
+        "qualification": "M.Sc.,M. Phil., B.Ed., SET"
+      },
+      {
+        "name": "Dr. A. Maria Jancy Rani",
+        "qualification": "M.Sc.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. K. Raja",
+        "qualification": "M.Sc.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr.M.Surendra Varma",
+        "qualification": "M.Sc.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. V. Krishnaveni",
+        "qualification": "M.Sc., M.Phil., B.Ed.,Ph.D.,"
+      },
+      {
+        "name": "Mrs. K. Amutha",
+        "qualification": "M.Sc., M.Ed.,"
+      },
+      {
+        "name": "Mrs. J. Vasanthi",
+        "qualification": "M.Sc., B.Ed.,"
+      }
+    ],
+    "photoCount": 7
+  },
+  {
+    "department": "Botany",
+    "members": [
+      {
+        "name": "Dr. P. Manogar",
+        "qualification": "M.Sc., M.Phil., B.Ed., Ph.D.,"
+      },
+      {
+        "name": "Dr. B. Anandha raj",
+        "qualification": "M.Sc., M.Phil., Ph.D.,"
+      },
+      {
+        "name": "Dr. A. Vimala",
+        "qualification": "M.Sc., Ph.D.,"
+      },
+      {
+        "name": "Ms. A. Aarthi",
+        "qualification": "M.Sc.,B.Ed."
+      }
+    ],
+    "photoCount": 3
+  },
+  {
+    "department": "Zoology",
+    "members": [
+      {
+        "name": "Dr. T. Jayaseelan",
+        "qualification": "M.Sc.,M.Phil.,B.Ed.,Ph.D"
+      },
+      {
+        "name": "Dr. J. Babitha",
+        "qualification": "M.Sc.,M.Phil.,B.Ed.,Ph.D"
+      },
+      {
+        "name": "Dr. S.Sujitha",
+        "qualification": "M.Sc.,M.Phil.,B.Ed.,Ph.D"
+      },
+      {
+        "name": "Dr. S. Subathra",
+        "qualification": "M.Sc.,M.Phil.,Ph.D"
+      },
+      {
+        "name": "Dr. R. Karnan",
+        "qualification": "M.Sc.,Ph.D"
+      },
+      {
+        "name": "Dr.K.Vasanthakumar",
+        "qualification": "M.Sc.,M.Phil.,Ph.D"
+      },
+      {
+        "name": "Mrs. S.Suganya",
+        "qualification": "M.Sc.,M.Phil.,B.Ed.,"
+      },
+      {
+        "name": "Ms. Amirtha Varshini",
+        "qualification": "M.Sc.,"
+      }
+    ],
+    "photoCount": 6
+  },
+  {
+    "department": "Computer Science",
+    "members": [
+      {
+        "name": "Dr. J.Maria Selvam",
+        "qualification": "M.Sc.,M.Phil., Ph.D."
+      },
+      {
+        "name": "Mr.S.Sivakumar",
+        "qualification": "M.C.A., M.Phil., NET"
+      },
+      {
+        "name": "Mrs.N.Roja Ramani",
+        "qualification": "M.C.A., M.Phil., NET"
+      },
+      {
+        "name": "Dr. M.Dhivya",
+        "qualification": "M.C.A, B.Ed., M.Phil,Ph.D."
+      },
+      {
+        "name": "Mrs. Jesmina Begam",
+        "qualification": "M.Sc.,NET"
+      },
+      {
+        "name": "Mr. K.Saravanan",
+        "qualification": "M.Sc.,M.Phil.,SET"
+      },
+      {
+        "name": "Mr. B. Ramkumar",
+        "qualification": "M.C.A.,M.Phil.,NET"
+      },
+      {
+        "name": "Dr. R. Kather Farook",
+        "qualification": "M.Sc.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Mr. Sivamoorthy",
+        "qualification": "M.Sc.,M.Phil.,SET"
+      },
+      {
+        "name": "Mrs. C. Jenefer",
+        "qualification": "M.Sc., M.Phil.,"
+      },
+      {
+        "name": "Mr.B.Ranjeth Bala",
+        "qualification": "M.Sc.,"
+      },
+      {
+        "name": "Ms.R.Suguna",
+        "qualification": "M.Sc.,"
+      }
+    ],
+    "photoCount": 6
+  },
+  {
+    "department": "Computer Application",
+    "members": [
+      {
+        "name": "Dr. M.Juno Isabel Susinthra",
+        "qualification": "M.C.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. V.Uthaman",
+        "qualification": "M.CA., M.Phil., SET.,NET.,Ph.D"
+      },
+      {
+        "name": "Mr.R.Murugesan",
+        "qualification": "M.Sc., M.Phil., M.Tech., NET."
+      },
+      {
+        "name": "Ms. F. Ursula",
+        "qualification": "M.Sc.,B.Ed.,"
+      }
+    ],
+    "photoCount": 4
+  },
+  {
+    "department": "Data Science",
+    "members": [
+      {
+        "name": "Dr. R.Gnanakumaran",
+        "qualification": "M.C.A., M.Tech., Ph.D."
+      },
+      {
+        "name": "Dr. V. Sobanadevi",
+        "qualification": "M.Sc.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. A.Victor Benevent Raj",
+        "qualification": "M.C.A.,Ph.D."
+      },
+      {
+        "name": "Mrs. E. Anjukam",
+        "qualification": "M.Sc.,M.Phil.,"
+      }
+    ],
+    "photoCount": 2
+  },
+  {
+    "department": "Information Technology",
+    "members": [
+      {
+        "name": "Dr. S. Rajesh Kumar",
+        "qualification": "M.C.A.,M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. S. Prakash Kumar",
+        "qualification": "M.C.A.,Ph.D."
+      },
+      {
+        "name": "Dr. S. Vigneswaran",
+        "qualification": "M.C.A.,Ph.D."
+      },
+      {
+        "name": "Mrs. J. Anitha Arockia Rani",
+        "qualification": "M.Sc., M.Phil.,"
+      }
+    ],
+    "photoCount": 2
+  },
+  {
+    "department": "Visual Communication",
+    "members": [
+      {
+        "name": "Dr. S. Arockia Doss",
+        "qualification": "M.A., M.Phil.,Ph.D."
+      },
+      {
+        "name": "Dr. J. P. Josephine Mary",
+        "qualification": "M.A.,M.Phil.,NET"
+      },
+      {
+        "name": "Dr.Amrit Raj Gananam",
+        "qualification": "M.A.,M.B.A.,Ph.D"
+      },
+      {
+        "name": "Mr. N. U. Maya Feroskhan",
+        "qualification": "M.Sc., M.B.A"
+      }
+    ],
+    "photoCount": 2
+  },
+  {
+    "department": "Physical Education",
+    "members": [
+      {
+        "name": "Dr. V. Vijay Anand",
+        "qualification": "M.P.Ed.,M.Phil.,Ph.D."
+      }
+    ],
+    "photoCount": 1
+  },
+  {
+    "department": "Library",
+    "members": [
+      {
+        "name": "Dr. T. Sivakumar",
+        "qualification": "M.A.,MLIS.,Ph.D."
+      }
+    ],
+    "photoCount": 1
+  }
+]

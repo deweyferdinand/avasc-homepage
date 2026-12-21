@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import AboutPage from "./AboutPage.jsx";
+import StaffPage from "./StaffPage.jsx";
 import SectionImage from "./SectionImage.jsx";
 
 const iconPaths = {
@@ -351,7 +352,7 @@ function App({ page = "home" }) {
         </div>
       </header>
 
-      {isAbout ? <AboutPage /> : (
+      {page === "staff" ? <StaffPage /> : isAbout ? <AboutPage /> : (
       <main id="main">
         <section aria-labelledby="notice-heading" className="notice-strip">
           <div className="container notice-inner">
@@ -714,7 +715,7 @@ function App({ page = "home" }) {
               <div className="audience-links">
                 {["Current students", "Faculty & staff", "Alumni", "Recruiters & partners"].map(
                   (item) => (
-                    <Link href="#contact" key={item}>
+                    <Link href={item === "Faculty & staff" ? "/staff" : "#contact"} key={item}>
                       {item}
                       <Icon name="chevron" size={16} />
                     </Link>
@@ -753,14 +754,14 @@ function App({ page = "home" }) {
             <span>Institutional contact details pending verification.</span>
           </div>
           {[
-            ["Institution", ["About AVASC", "Leadership", "Departments", "Quality assurance"]],
+            ["Institution", ["About AVASC", "Faculty & staff", "Leadership", "Departments", "Quality assurance"]],
             ["Academics", ["Programmes", "Admissions", "Academic calendar", "Research"]],
             ["Student services", ["ERP", "LMS", "Examinations", "Student support"]],
           ].map(([title, links]) => (
             <div className="footer-group" key={title}>
               <Heading as={3}>{title}</Heading>
               {links.map((link) => (
-                <Link href={link === "About AVASC" ? "/about" : "/#contact"} key={link}>
+                <Link href={({ "About AVASC": "/about", "Faculty & staff": "/staff", Leadership: "/staff#leadership", Departments: "/staff#departments" })[link] ?? "/#contact"} key={link}>
                   {link}
                 </Link>
               ))}

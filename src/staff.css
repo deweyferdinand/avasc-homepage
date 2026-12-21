@@ -1,0 +1,15 @@
+.staff-content { padding-block: var(--section-space); }
+.staff-directory .hero-title + p { margin-top: 1rem; }
+.staff-leadership { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-block: 2rem 3.5rem; }
+.staff-leadership img { width: 120px; height: 150px; object-fit: contain; background: white; }
+.staff-leadership figcaption { margin-top: .5rem; font-weight: 600; }
+.staff-filter { display: grid; gap: .4rem; max-width: 24rem; margin-block: 1.5rem; font-weight: 600; }
+.staff-filter select { border: 1px solid var(--color-muted); background: white; padding: .7rem; }
+.staff-group { margin-block: 2rem; }
+.staff-group h3 { font: 500 2rem/1.2 var(--font-display); color: var(--color-forest); margin-bottom: .75rem; }
+.staff-group ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .75rem 1.5rem; }
+.staff-group li { display: flex; align-items: center; gap: .9rem; border-top: 1px solid var(--border); padding-block: .75rem; overflow-wrap: anywhere; }
+.staff-gallery { margin: 1rem 0 1.75rem; }
+.staff-gallery figcaption, .staff-group h4 { font-weight: 600; margin-bottom: .5rem; }
+.staff-gallery img { max-width: min(100%, 32rem); height: auto; }
+.staff-group li p { font-size: .9rem; color: var(--color-muted); margin-top: .3rem; }
