@@ -18,17 +18,17 @@ export const official = {
 
 export const programmeCategories = [
   {
-    title: "Undergraduate programmes",
+    title: "Undergraduate",
     duration: "3 years",
     courses: ["B.A. Tamil", "B.A. English", "B.B.A.", "B.Com.", "B.Com. (Bank Management)", "B.Com. (Computer Applications)", "B.C.A.", "B.Sc. Computer Science", "B.Sc. Data Science", "B.Sc. Information Technology", "B.Sc. Mathematics", "B.Sc. Physics", "B.Sc. Chemistry", "B.Sc. Botany", "B.Sc. Zoology", "B.Sc. Visual Communication"],
   },
   {
-    title: "Postgraduate programmes",
+    title: "Postgraduate",
     duration: "2 years",
     courses: ["M.A. English", "M.Com.", "M.Com. (Computer Application)", "M.B.A.", "M.Sc. Mathematics", "M.Sc. Computer Science", "M.Sc. Physics", "M.Sc. Chemistry", "M.Sc. Zoology"],
   },
   {
-    title: "Doctoral programmes",
+    title: "Doctoral research",
     duration: "Full-time or part-time",
     courses: ["Ph.D. English", "Ph.D. Commerce", "Ph.D. Mathematics", "Ph.D. Computer Science"],
   },
@@ -48,3 +48,4 @@ export const serviceGroups = [
     ["Grievance redressal", official.grievance],
   ] },
 ];
+

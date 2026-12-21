@@ -436,7 +436,7 @@ function App({ page = "home" }) {
               {programmeCategories.map(programme => (
                 <article className="programme-card" key={programme.title}>
                   <Heading as={3}>{programme.title}</Heading>
-                  <p className="programme-duration">{programme.duration} · {programme.courses.length} programmes</p>
+                  <p className="programme-duration">{programme.duration}</p>
                   <ul className="programme-list">
                     {programme.courses.map(course => <li key={course}>{course}</li>)}
                   </ul>
@@ -697,3 +697,4 @@ function App({ page = "home" }) {
 }
 
 export default App;
+
