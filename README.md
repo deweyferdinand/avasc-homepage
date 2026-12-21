@@ -43,3 +43,13 @@ npm run preview
 The mobile menu and section links work within one page. Search opens an availability notice. Admissions dates, service URLs and contact details are marked as pending. The hero is an AI rendering based on the supplied campus photograph. Discover AVASC and Campus Life use original illustrations. Each image in `public/images/` has a 640-pixel and a 1280-pixel version. The college banner and favicon are bundled locally. Google Fonts supplies the display and body fonts, with local fallbacks.
 
 The source marked the homepage as provisional and disabled search indexing. This version preserves that setting in the robots meta tag in `index.html` and in `public/robots.txt`. Review both when the college is ready for search engines to index the site.
+
+## December 2026 content and migration release
+
+The Vercel site has dedicated admissions, programme directory (29 programme pages), campus, hostel, news, placements, research, student-services, quality, contact and alumni pages. Programme data, dated notices, fee/status facts and placement evidence are maintained in `src/admissionsData.js`. Detail views are in `src/DetailPage.jsx`; ranked whole-token search is in `src/search.js`. The build generates route-specific HTML shells with `scripts/generate-pages.mjs`. Legacy routes are listed in `scripts/generate-vercel.mjs` and materialized in `vercel.json` (run the generator after editing aliases).
+
+Validation: `npm run build` then `node scripts/check-site.mjs`. Preserve the provisional noindex settings until the college approves launch.
+
+Historical facts come from the official college site, its 2023 SSR and 2024 NIRF submission, and Bharathidasan University regulations. Programme subjects and careers are indicative, not exact syllabi or guaranteed placements. 2027–28 dates, available seats, complete tuition/hostel fees and current placement numbers need client verification. Do not enable an application CTA that implies admissions are open until confirmed.
+
+Campus photos are from the official gallery, hostel and media-studio pages. The media studio image is an official facilities poster. Older galleries, ERP/LMS, documents and detailed committee records remain linked to their external official systems, clearly marked. Before moving the original domain, archive the old site and PDFs, verify every external URL and coordinate the original domain's DNS/hosting. Redirect aliases on the Vercel host alone do not redirect requests to the original domain.

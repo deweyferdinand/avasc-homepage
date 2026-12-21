@@ -2,3 +2,14 @@ node_modules/
 dist/
 .vercel/
 *.log
+/programmes/
+/admissions/
+/campus/
+/hostel/
+/placements/
+/research/
+/news/
+/student-services/
+/quality/
+/contact/
+/alumni/

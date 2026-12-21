@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { Children, isValidElement, useEffect, useRef, useState } from "react";
+import DetailPage, { CampusPhotos, NoticeCards, PlacementEvidence, sitePages } from "./DetailPage.jsx";
+import { programmeHref } from "./admissionsData.js";
+import { normalize, prioritySearchItems, searchSite } from "./search.js";
 import AboutPage from "./AboutPage.jsx";
 import StaffPage, { leadership } from "./StaffPage.jsx";
 import ResourcesPage from "./ResourcesPage.jsx";
 import { resourceGroups } from "./resourceContent.js";
-import useCurrentSection from "./useCurrentSection.js";
 import SectionImage from "./SectionImage.jsx";
 import departments from "./staff.json";
 import { official, programmeCategories, serviceGroups } from "./collegeContent.js";
@@ -122,8 +124,10 @@ function Icon({ name, size = 20 }) {
   );
 }
 
-function Link({ children, ...props }) {
-  return <a {...props}>{children}</a>;
+function Link({ children, className="", href, ...props }) {
+  const external=/^https?:\/\//i.test(href||"");
+  const marked=external?Children.map(children,child=>isValidElement(child)&&child.type===Icon&&["arrow","chevron","external"].includes(child.props.name)?null:child):children;
+  return <a {...props} href={href} className={className+(external?" is-external":"")}>{marked}{external&&<><span className="external-mark" aria-hidden="true">↗</span><span className="sr-only"> (external website)</span></>}</a>;
 }
 
 function Button({
@@ -164,27 +168,26 @@ function Heading({
   );
 }
 
-const homeSections = ["academics", "about", "admissions", "campus", "research", "placements", "updates", "services", "community", "contact"];
 const courseAnchor = course => "programme-" + course.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
 const navItems = [
   { label: "Home", target: "/" },
   { label: "About", target: "/about" },
-  { label: "Academics", target: "/#academics" },
+  { label: "Academics", target: "/programmes" },
   { label: "Faculty", target: "/staff" },
-  { label: "Admissions", target: "/#admissions" },
-  { label: "Campus life", target: "/#campus" },
-  { label: "Research", target: "/#research" },
-  { label: "Student services", target: "/#services" },
-  { label: "Placements", target: "/#placements" },
+  { label: "Admissions", target: "/admissions" },
+  { label: "Campus life", target: "/campus" },
+  { label: "Research", target: "/research" },
+  { label: "Student services", target: "/student-services" },
+  { label: "Placements", target: "/placements" },
   { label: "Resources", target: "/resources" },
 ];
 
 const quickLinks = [
-  { icon: "graduation", label: "Admissions", detail: "Apply and get guidance", href: "#admissions" },
-  { icon: "book", label: "Programmes", detail: "Degrees and duration", href: "#academics" },
+  { icon: "graduation", label: "Admissions", detail: "Apply and get guidance", href: "/admissions" },
+  { icon: "book", label: "Programmes", detail: "Degrees and duration", href: "/programmes" },
   { icon: "monitor", label: "Student ERP", detail: "Sign in", href: official.studentERP },
   { icon: "document", label: "Examinations", detail: "Forms and downloads", href: official.downloads },
-  { icon: "calendar", label: "College notices", detail: "News and announcements", href: "#updates" },
+  { icon: "calendar", label: "College notices", detail: "News and announcements", href: "/news" },
   { icon: "users", label: "Faculty & staff", detail: "Department directory", href: "/staff" },
 ];
 
@@ -218,7 +221,7 @@ function SectionIntro({
   );
 }
 
-function App({ page = "home" }) {
+function App({ page = "home", path = window.location.pathname }) {
   const isAbout = page === "about";
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -228,7 +231,6 @@ function App({ page = "home" }) {
   const menuButton = useRef(null);
   const searchButton = useRef(null);
   const navShell = useRef(null);
-  const currentSection = useCurrentSection(homeSections, page === "home");
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -261,27 +263,29 @@ function App({ page = "home" }) {
 
   const closeMenu = () => { setMenuOpen(false); setSearchOpen(false); };
   function navCurrent(target) {
-    if (["about", "staff", "resources"].includes(page) && target === "/" + page) return "page";
-    if (page !== "home") return undefined;
-    if (target === "/" && !currentSection) return "page";
-    return target === "/#" + currentSection ? "location" : undefined;
+    const current=path.replace(/\/$/,"")||"/";
+    if(target===current) return "page";
+    if(target==="/programmes"&&current.startsWith("/programmes/")) return "location";
+    if(current==="/hostel"&&target==="/campus")return "location";
+    return undefined;
   }
   const searchItems = [
+    ...prioritySearchItems,
+    ...Object.entries(sitePages).map(([href,[title,detail]])=>({href,title,detail})),
     ...navItems.map(item => ({ title: item.label, href: item.target, detail: item.target.startsWith("/#") ? "Homepage section" : "College page" })),
-    { title: "Programmes and eligibility", href: "/#academics", detail: "Academic pathways" },
+    { title: "Programmes and eligibility", href: "/programmes", detail: "Academic pathways" },
     { title: "College history", href: "/about#history", detail: "About AVASC" },
     { title: "Vellankanni Madha", href: "/about#madha", detail: "College heritage" },
     { title: "College leadership", href: "/staff#leadership", detail: "Faculty & staff" },
     ...leadership.map(person => ({ title: person.name, href: "/staff#leader-" + person.role.toLowerCase(), detail: person.designation || person.role })),
     { title: "College profile", href: "/about#profile", detail: "Institutional facts" },
     { title: "Vision and mission", href: "/about#mission", detail: "About AVASC" },
-    { title: "Hostel accommodation", href: "/#campus", detail: "Campus life and facilities" },
-    { title: "Alumni Association", href: "/#community", detail: "Alumni and registration" },
-    { title: "Contact and campus address", href: "/#contact", detail: "Visit AVASC" },
-    { title: "College notices", href: "/#updates", detail: "News and announcements" },
-    { title: "Online application", href: official.application, detail: "Admissions" },
+    { title: "Hostel accommodation", href: "/hostel", detail: "Campus life and facilities" },
+    { title: "Alumni Association", href: "/alumni", detail: "Alumni and registration" },
+    { title: "Contact and campus address", href: "/contact", detail: "Visit AVASC" },
+    { title: "College notices", href: "/news", detail: "News and announcements" },
+    { title: "Application status", href: official.application, detail: "Admissions" },
     ...serviceGroups.flatMap(group => group.links.map(([title, href]) => ({ title, href, detail: group.title }))),
-    ...programmeCategories.flatMap(group => group.courses.map(title => ({ title, href: "/#" + courseAnchor(title), detail: group.title }))),
     ...resourceGroups.flatMap(group => [
       { title: group.title, href: "/resources#" + group.id, detail: "College resources" },
       ...group.links.map(item => ({ title: item.label, href: item.href, detail: group.title, keywords: item.note })),
@@ -291,11 +295,8 @@ function App({ page = "home" }) {
       ...group.members.map(member => ({ title: member.name, href: "/staff?department=" + encodeURIComponent(group.department) + "&q=" + encodeURIComponent(member.name) + "#departments", detail: group.department, keywords: member.qualification })),
     ]),
   ];
-  const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
-  const words = searchQuery.trim().split(/\s+/).map(normalize).filter(Boolean);
-  const matches = words.length ? searchItems.filter(item => words.every(word => normalize(item.title + " " + item.detail + " " + (item.keywords || "")).includes(word))) : searchItems.slice(0, 6);
-  const results = matches.filter((item, index) => matches.findIndex(other => other.href === item.href && normalize(other.title) === normalize(item.title)) === index);
-
+  const words = normalize(searchQuery).split(" ").filter(Boolean);
+  const results = searchSite(searchItems,searchQuery);
   return (
     <>
       <Link className="skip-link" href="#main">
@@ -306,9 +307,9 @@ function App({ page = "home" }) {
           <div className="container utility-inner">
             <span className="utility-note">Annai Vailankanni Arts and Science College</span>
             <nav aria-label="Utility navigation" className="utility-links">
-              <Link href="/#services">Student services</Link>
-              <Link href="/#community">Alumni</Link>
-              <Link href="/#contact">Contact</Link>
+              <Link href="/student-services">Student services</Link>
+              <Link href="/alumni">Alumni</Link>
+              <Link href="/contact">Contact</Link>
             </nav>
           </div>
         </div>
@@ -337,13 +338,13 @@ function App({ page = "home" }) {
             id="primary-navigation"
             className={`primary-nav${menuOpen ? " is-open" : ""}`}
           >
-            {navItems.filter(item => item.label !== "Admissions").map(item => (
+            {navItems.map(item => (
               <Link href={item.target} key={item.label} onClick={closeMenu} aria-current={navCurrent(item.target)}>
                 {item.label}
               </Link>
             ))}
-            <Link className="mobile-community-link" href="/#contact" onClick={closeMenu} aria-current={navCurrent("/#contact")}>Contact</Link>
-            <Link className="mobile-community-link" href="/#community" onClick={closeMenu} aria-current={navCurrent("/#community")}>Alumni &amp; community</Link>
+            <Link className="mobile-community-link" href="/contact" onClick={closeMenu} aria-current={navCurrent("/contact")}>Contact</Link>
+            <Link className="mobile-community-link" href="/alumni" onClick={closeMenu} aria-current={navCurrent("/alumni")}>Alumni &amp; community</Link>
           </nav>
           <div className="nav-actions">
             <Button
@@ -356,8 +357,8 @@ function App({ page = "home" }) {
             >
               <Icon name={searchOpen ? "close" : "search"} size={20} /><span>Search</span>
             </Button>
-            <Link className="button button-primary nav-cta" href="/#admissions" onClick={closeMenu} aria-current={navCurrent("/#admissions")}>
-              Admissions <Icon name="arrow" size={17} />
+            <Link className="button button-primary nav-cta" href="/admissions#apply" onClick={closeMenu}>
+              Enquire <Icon name="arrow" size={17} />
             </Link>
           </div>
         </div>
@@ -378,7 +379,7 @@ function App({ page = "home" }) {
         )}
       </div>
 
-      {page === "staff" ? <StaffPage /> : isAbout ? <AboutPage /> : page === "resources" ? <ResourcesPage /> : (
+      {page === "staff" ? <StaffPage /> : isAbout ? <AboutPage /> : page === "resources" ? <ResourcesPage /> : page === "detail" ? <DetailPage path={path} /> : (
       <main id="main" tabIndex={-1}>
         <section aria-labelledby="notice-heading" className="notice-strip">
           <div className="container notice-inner">
@@ -388,10 +389,10 @@ function App({ page = "home" }) {
                 Important institutional notice
               </Heading>
               <p>
-                <strong>Admissions:</strong> Explore available programmes and contact the college for the latest intake details.
+                <strong>Admissions:</strong> 2026–27 application deadlines have passed. Check published fees and enquire about the next intake.
               </p>
             </div>
-            <Link href="#admissions">
+            <Link href="/admissions">
               Admission information <Icon name="arrow" size={16} />
             </Link>
           </div>
@@ -409,7 +410,7 @@ function App({ page = "home" }) {
                 Study at a coeducational college managed by the Diocese of Tanjore Society and affiliated to Bharathidasan University.
               </p>
               <div className="hero-actions">
-                <Link className="button button-gold" href="#academics">
+                <Link className="button button-gold" href="/programmes">
                   Explore programmes <Icon name="arrow" />
                 </Link>
                 <Link className="button button-ghost" href="/about">
@@ -469,13 +470,13 @@ function App({ page = "home" }) {
                   <Heading as={3}>{programme.title}</Heading>
                   <p className="programme-duration">{programme.duration}</p>
                   <ul className="programme-list">
-                    {programme.courses.map(course => <li key={course} id={courseAnchor(course)} tabIndex={-1}>{course}</li>)}
+                    {programme.courses.map(course => <li key={course} id={courseAnchor(course)} tabIndex={-1}><Link href={programmeHref(course)}>{course}<Icon name="chevron" size={17}/></Link></li>)}
                   </ul>
                 </article>
               ))}
             </div>
             <p className="verification-note">
-              <Icon name="shield" size={17} /> <a href={official.programmes}>View the official programme list and course durations</a>.
+              <Icon name="shield" size={17} /> <a href={official.programmes}>View all programme details and entry requirements</a>.
             </p>
           </div>
         </section>
@@ -515,19 +516,19 @@ function App({ page = "home" }) {
               <SectionIntro
                 id="admissions-title"
                 title="Admissions"
-                copy="Choose your programme and confirm eligibility, seats, dates and fees with the college office before applying."
+                copy="The college opened 2026–27 admissions on 22 April 2026. Published application deadlines have passed; the next intake is not confirmed."
               />
               <div className="admission-actions">
-                <Link className="button button-primary" href={official.application}>Online application <Icon name="external" /></Link>
-                <Link className="text-link" href="#contact">Contact the admissions office <Icon name="arrow" size={17} /></Link>
+                <Link className="button button-primary" href="/admissions">View admissions and fees <Icon name="arrow" /></Link>
+                <Link className="text-link" href="/contact">Contact the admissions office <Icon name="arrow" size={17} /></Link>
               </div>
             </div>
             <ol className="steps-list">
               {[
-                ["Choose a programme", "Review the list of degrees and their durations."],
-                ["Confirm eligibility", "Ask the college office about entry requirements and available seats."],
-                ["Prepare your documents", "Check the required documents and fees with the college."],
-                ["Apply online", "Register or sign in through the official application portal."],
+                ["Choose a programme", "Explore eligibility, subjects, historical seats and careers."],
+                ["Check published charges", "2026–27: ₹2,000 UG admission fee; ₹1,000 miscellaneous fee in applicable semesters (not total tuition)."],
+                ["Prepare your documents", "Marksheets, transfer certificate, ID and applicable category or scholarship documents."],
+                ["Enquire for the next intake", "Confirm the new application dates, vacancies and complete fee statement."],
               ].map(([title, copy], index) => (
                 <li key={title}>
                   <span aria-hidden="true">{index + 1}</span>
@@ -551,11 +552,7 @@ function App({ page = "home" }) {
               />
             </div>
             <div className="campus-layout">
-              <SectionImage
-                name="campus-workshop"
-                className="campus-image"
-                alt="Stained-glass illustration of Vellankanni Madha and the infant Jesus surrounded by green and gold glass."
-              />
+              <CampusPhotos compact/>
               <div className="campus-links">
                 <Heading as={3}>Spaces for learning and connection</Heading>
                 {[
@@ -585,7 +582,7 @@ function App({ page = "home" }) {
               <p>
                 Full-time and part-time Ph.D. programmes are offered in English, Commerce, Mathematics and Computer Science.
               </p>
-              <Link href={official.programmes}>View doctoral programmes <Icon name="arrow" size={17} /></Link>
+              <Link href="/research">View doctoral programmes <Icon name="arrow" size={17} /></Link>
             </article>
             <article id="placements" tabIndex={-1}>
               <span className="opportunity-icon">
@@ -595,7 +592,8 @@ function App({ page = "home" }) {
               <p>
                 The Placement Cell helps students prepare for careers through training, internships, recruitment support and guidance for further study.
               </p>
-              <Link href={official.placement}>Placement Cell <Icon name="arrow" size={17} /></Link>
+              <PlacementEvidence compact/>
+              <Link href={official.placement}>View placement outcomes <Icon name="arrow" size={17} /></Link>
             </article>
           </div>
         </section>
@@ -603,17 +601,10 @@ function App({ page = "home" }) {
         <section aria-labelledby="updates-title" className="section updates-section" id="updates" tabIndex={-1}>
           <div className="container">
             <div className="section-heading-row">
-              <SectionIntro id="updates-title" title="News and notices" copy="Find college announcements and student resources from the official website." />
+              <SectionIntro id="updates-title" title="News and notices" copy="Published college announcements and activity records, with their dates." />
             </div>
-            <div className="notice-links">
-              {[
-                ["College announcements", "News, events and e-circulars", official.home],
-                ["Examinations and downloads", "Forms and academic resources", official.downloads],
-                ["Scholarships", "Schemes, applications and eligibility guidance", official.scholarships],
-              ].map(([title, detail, href]) => (
-                <Link key={title} href={href}><span><strong>{title}</strong><small>{detail}</small></span><Icon name="arrow" /></Link>
-              ))}
-            </div>
+            <NoticeCards/>
+            <Link className="text-link" href="/news">View all notices <Icon name="arrow" size={17}/></Link>
           </div>
         </section>
 
@@ -637,7 +628,7 @@ function App({ page = "home" }) {
                   <ul>
                     {group.links.map(([label, href]) => (
                       <li key={href}>
-                        <Link href={href}><span>{label}</span><Icon name="external" size={16} /></Link>
+                        <Link href={href}><span>{label}</span><Icon name="arrow" size={16} /></Link>
                       </li>
                     ))}
                   </ul>
@@ -667,9 +658,9 @@ function App({ page = "home" }) {
               <div className="audience-links">
                 {[
                   ["Alumni Association", official.alumni],
-                  ["Register as alumni", official.alumniRegistration],
+                  ["Alumni registration", "/alumni"],
                   ["Faculty & staff", "/staff"],
-                  ["Recruiters & partners", "#placements"],
+                  ["Recruiters & partners", "/placements"],
                 ].map(([label, href]) => (
                   <Link href={href} key={label}>{label}<Icon name="chevron" size={16} /></Link>
                 ))}
@@ -690,7 +681,7 @@ function App({ page = "home" }) {
               <p className="contact-phone"><a href="tel:+914362230434">04362-230434</a> · <a href="tel:+914362231434">04362-231434</a><br/><a href="tel:+914362233434">04362-233434</a> · <a href="tel:+914362234434">04362-234434</a></p>
               <p><a href="mailto:info@avasctnj.edu.in">info@avasctnj.edu.in</a><br/><a href="mailto:office@avasctnj.edu.in">office@avasctnj.edu.in</a></p>
               <Link className="button button-gold" href={official.contact}>
-                Enquiry form and directions <Icon name="arrow" />
+                Contact details and directions <Icon name="arrow" />
               </Link>
             </div>
           </div>
@@ -713,7 +704,7 @@ function App({ page = "home" }) {
             <div className="footer-group" key={title}>
               <Heading as={3}>{title}</Heading>
               {links.map((link) => (
-                <Link href={({ "About AVASC": "/about", "Faculty & staff": "/staff", Leadership: "/staff#leadership", Departments: "/staff#departments", "College profile": "/about#profile", "College resources": "/resources", "IQAC and NAAC": "/resources#quality-assurance", Programmes: "/#academics", Admissions: "/#admissions", "News and notices": "/#updates", "Student ERP": official.studentERP, Scholarships: official.scholarships, Research: "/#research", "Student support": "/resources#student-support", Contact: "/#contact" })[link]} key={link}>
+                <Link href={({ "About AVASC": "/about", "Faculty & staff": "/staff", Leadership: "/staff#leadership", Departments: "/staff#departments", "College profile": "/about#profile", "College resources": "/resources", "IQAC and NAAC": "/quality", Programmes: "/programmes", Admissions: "/admissions", "News and notices": "/news", "Student ERP": official.studentERP, Scholarships: official.scholarships, Research: "/research", "Student support": "/resources#student-support", Contact: "/contact" })[link]} key={link}>
                   {link}
                 </Link>
               ))}

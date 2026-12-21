@@ -52,7 +52,7 @@ export default function AboutPage() {
             <p>On 16 June 2010, teaching began at Bishop Sundaram Campus on Pudukkottai Road.
               Sixty-nine students and six faculty members made up the first four departments
               on the new campus.</p>
-            <a className="college-reference" href={`${collegeSite}/history`}>Read the college history</a>
+            <a className="college-reference external-link" href={`${collegeSite}/history`}>Official history source <span aria-hidden="true">↗</span></a>
             </section>
           <section id="madha" tabIndex={-1} aria-labelledby="madha-title">
             <h2 className="section-title" id="madha-title">Vellankanni Madha</h2>
@@ -73,7 +73,7 @@ export default function AboutPage() {
             <p>The college’s mission includes widening access for rural students, developing
               communication and independent study skills, and helping graduates take responsibility
               for the communities in which they live.</p>
-            <a className="college-reference" href={`${collegeSite}/vision-and-mission`}>Read the full vision and mission</a>
+            <a className="college-reference external-link" href={`${collegeSite}/vision-and-mission`}>Official vision and mission source <span aria-hidden="true">↗</span></a>
           </section>
           <section id="profile" tabIndex={-1} aria-labelledby="profile-title">
             <h2 className="section-title" id="profile-title">College profile</h2>
@@ -88,7 +88,7 @@ export default function AboutPage() {
               <div><dt>Accreditation</dt><dd>NAAC A+ in the first cycle, with a score of 3.45</dd></div>
               <div><dt>Campus address</dt><dd>Bishop Sundaram Campus, Pudukkottai Road, Thanjavur, Tamil Nadu 613007</dd></div>
             </dl>
-            <a className="college-reference" href={`${collegeSite}/college-profile`}>View the official college profile</a>
+            <a className="college-reference external-link" href={`${collegeSite}/college-profile`}>Official college profile source <span aria-hidden="true">↗</span></a>
           </section>
         </div>
       </div>

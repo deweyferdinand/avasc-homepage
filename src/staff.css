@@ -139,3 +139,4 @@
   .staff-controls { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .staff-reset { justify-self: start; }
 }
+.department-grid small, .placeholder-text { font-size:.875rem; }

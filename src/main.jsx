@@ -6,6 +6,7 @@ import "./index.css";
 const rootElement = document.getElementById("root");
 createRoot(rootElement).render(
   <StrictMode>
-    <App page={rootElement.dataset.page} />
+    <App page={rootElement.dataset.page} path={window.location.pathname} />
   </StrictMode>,
 );
+

@@ -4,9 +4,288 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/admission",
+      "destination": "/admissions",
+      "permanent": false
+    },
+    {
+      "source": "/courses",
+      "destination": "/programmes",
+      "permanent": false
+    },
+    {
+      "source": "/programmes-offered",
+      "destination": "/programmes",
+      "permanent": false
+    },
+    {
+      "source": "/departments",
+      "destination": "/staff#departments",
+      "permanent": false
+    },
+    {
+      "source": "/college-profile",
+      "destination": "/about#profile",
+      "permanent": false
+    },
+    {
+      "source": "/history",
+      "destination": "/about#history",
+      "permanent": false
+    },
+    {
+      "source": "/vision-and-mission",
+      "destination": "/about#mission",
+      "permanent": false
+    },
+    {
+      "source": "/chronology",
+      "destination": "/about#history",
+      "permanent": false
+    },
+    {
+      "source": "/principal",
+      "destination": "/staff#leader-principal",
+      "permanent": false
+    },
+    {
+      "source": "/administrator",
+      "destination": "/staff#leader-administrator",
+      "permanent": false
+    },
+    {
+      "source": "/correspondent",
+      "destination": "/staff#leader-secretary",
+      "permanent": false
+    },
+    {
+      "source": "/management-board",
+      "destination": "/resources#governance",
+      "permanent": false
+    },
+    {
+      "source": "/administrative-body",
+      "destination": "/resources#governance",
+      "permanent": false
+    },
+    {
+      "source": "/facilities",
+      "destination": "/campus#facilities",
+      "permanent": false
+    },
+    {
+      "source": "/media-studio",
+      "destination": "/campus#facilities",
+      "permanent": false
+    },
+    {
+      "source": "/gallery",
+      "destination": "/campus#gallery",
+      "permanent": false
+    },
+    {
+      "source": "/nss",
+      "destination": "/campus#activities",
+      "permanent": false
+    },
+    {
+      "source": "/ncc",
+      "destination": "/campus#activities",
+      "permanent": false
+    },
+    {
+      "source": "/yrc",
+      "destination": "/campus#activities",
+      "permanent": false
+    },
+    {
+      "source": "/ccc",
+      "destination": "/campus#activities",
+      "permanent": false
+    },
+    {
+      "source": "/gender-champion-club",
+      "destination": "/campus#activities",
+      "permanent": false
+    },
+    {
+      "source": "/uba",
+      "destination": "/campus#activities",
+      "permanent": false
+    },
+    {
+      "source": "/sports",
+      "destination": "/campus#activities",
+      "permanent": false
+    },
+    {
+      "source": "/placement-cell",
+      "destination": "/placements",
+      "permanent": false
+    },
+    {
+      "source": "/press-news",
+      "destination": "/news",
+      "permanent": false
+    },
+    {
+      "source": "/downloads",
+      "destination": "/student-services#examinations",
+      "permanent": false
+    },
+    {
+      "source": "/results",
+      "destination": "/student-services#examinations",
+      "permanent": false
+    },
+    {
+      "source": "/syllabus",
+      "destination": "/student-services#syllabus",
+      "permanent": false
+    },
+    {
+      "source": "/library",
+      "destination": "/campus#facilities",
+      "permanent": false
+    },
+    {
+      "source": "/scholarship",
+      "destination": "/student-services#scholarships",
+      "permanent": false
+    },
+    {
+      "source": "/students-support-committee",
+      "destination": "/student-services#student-support",
+      "permanent": false
+    },
+    {
+      "source": "/grievance-redressal-committee",
+      "destination": "/student-services#student-support",
+      "permanent": false
+    },
+    {
+      "source": "/sc-st-committee",
+      "destination": "/resources#student-support",
+      "permanent": false
+    },
+    {
+      "source": "/bc-obc-committee",
+      "destination": "/resources#student-support",
+      "permanent": false
+    },
+    {
+      "source": "/anti-ragging-committee",
+      "destination": "/resources#student-support",
+      "permanent": false
+    },
+    {
+      "source": "/anti-drug-committee",
+      "destination": "/resources#student-support",
+      "permanent": false
+    },
+    {
+      "source": "/anti-sexual-harassment-cell",
+      "destination": "/resources#student-support",
+      "permanent": false
+    },
+    {
+      "source": "/internal-complaints-committee",
+      "destination": "/resources#student-support",
+      "permanent": false
+    },
+    {
+      "source": "/iqac",
+      "destination": "/quality#iqac",
+      "permanent": false
+    },
+    {
+      "source": "/naac",
+      "destination": "/quality#naac",
+      "permanent": false
+    },
+    {
+      "source": "/rti",
+      "destination": "/quality#disclosures",
+      "permanent": false
+    },
+    {
+      "source": "/contacts",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/alumni/reg",
+      "destination": "/alumni",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/about", "destination": "/about/index.html" },
-    { "source": "/staff", "destination": "/staff/index.html" },
-    { "source": "/resources", "destination": "/resources/index.html" }
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/staff",
+      "destination": "/staff/index.html"
+    },
+    {
+      "source": "/resources",
+      "destination": "/resources/index.html"
+    },
+    {
+      "source": "/programmes",
+      "destination": "/programmes/index.html"
+    },
+    {
+      "source": "/admissions",
+      "destination": "/admissions/index.html"
+    },
+    {
+      "source": "/campus",
+      "destination": "/campus/index.html"
+    },
+    {
+      "source": "/hostel",
+      "destination": "/hostel/index.html"
+    },
+    {
+      "source": "/placements",
+      "destination": "/placements/index.html"
+    },
+    {
+      "source": "/research",
+      "destination": "/research/index.html"
+    },
+    {
+      "source": "/news",
+      "destination": "/news/index.html"
+    },
+    {
+      "source": "/student-services",
+      "destination": "/student-services/index.html"
+    },
+    {
+      "source": "/quality",
+      "destination": "/quality/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/alumni",
+      "destination": "/alumni/index.html"
+    },
+    {
+      "source": "/programmes/:slug",
+      "destination": "/programmes/:slug/index.html"
+    }
   ]
 }
