@@ -66,3 +66,26 @@ for(const [route,profile] of [["/principal","principal"],["/correspondent","secr
 }
 for(const q of Object.keys(queries)){const hits=searchSite(prioritySearchItems,q);assert.equal(new Set(hits.map(x=>x.href)).size,hits.length,q+" duplicate destinations");}
 console.log("PASS: "+Object.keys(detailRoutes).length+" native detail routes, "+config.redirects.length+" legacy redirects, "+Object.keys(queries).length+" search regression queries, 29 unique programmes, 5 campus images, management order, four management and four Officials profile pages, Tamil programme and search coverage, Chairman designation, Founder portrait and legacy bookmarks.");
+
+const roster=JSON.parse(fs.readFileSync("src/staff.json","utf8"));
+assert.equal(roster.length,18);
+const members=roster.flatMap(d=>d.members);
+assert.equal(members.length,135);
+assert.equal(members.filter(m=>m.portrait).length,120);
+assert.equal(members.filter(m=>!m.portrait).length,15);
+for(const d of roster){
+ const serials=d.members.map(m=>m.serial);
+ assert.equal(new Set(serials).size,serials.length,d.department+" serials");
+ const photos=d.members.filter(m=>m.portrait);
+ assert.equal(photos.length,d.photoCount,d.department+" photo count");
+ assert.deepEqual(photos.map(m=>m.portrait.tile),photos.map((_,i)=>i),d.department+" atlas ordering");
+ assert.equal(new Set(photos.map(m=>m.portrait.file)).size,photos.length,d.department+" duplicate filenames");
+ for(const m of photos){
+  if(!["Physical Education","Library"].includes(d.department)){
+   assert.equal(Number(m.portrait.file.match(/(\d+)\s*\.\w+$/)?.[1]),m.serial,d.department+" "+m.name+" serial match");
+  }
+ }
+ const filename=d.department.toLowerCase().replace(/\s+/g,"-")+".jpg";
+ assert.ok(fs.existsSync("dist/staff/"+filename),filename);
+}
+console.log("PASS: 135 roster entries, 120 matched faculty photos, 15 placeholders, 18 department atlases and serial ordering.");

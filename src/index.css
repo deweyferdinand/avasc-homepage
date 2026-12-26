@@ -1814,3 +1814,8 @@ html[lang="ta"] .college-story .section-title { font-size: clamp(1.6rem, 2.7vw, 
   .language-switch button { font-size: .8rem; padding-inline: .2rem; }
   html[lang="ta"] .menu-button svg { width: 18px; }
 }
+@media (max-width:480px) {
+  html[lang="ta"] .nav-inner { gap: .25rem; }
+  html[lang="ta"] .menu-button { font-size: 0; min-width: 44px; gap: 0; justify-content: center; }
+  html[lang="ta"] .nav-actions { gap: .2rem; }
+}
