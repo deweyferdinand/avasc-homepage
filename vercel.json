@@ -66,6 +66,11 @@
       "permanent": false
     },
     {
+      "source": "/officials/dean-of-infrastructure",
+      "destination": "/about#officials",
+      "permanent": false
+    },
+    {
       "source": "/management-board",
       "destination": "/resources#governance",
       "permanent": false
@@ -308,8 +313,12 @@
       "destination": "/officials/dean-of-arts/index.html"
     },
     {
-      "source": "/officials/dean-of-infrastructure",
-      "destination": "/officials/dean-of-infrastructure/index.html"
+      "source": "/officials/dean-of-infrastructure-robert",
+      "destination": "/officials/dean-of-infrastructure-robert/index.html"
+    },
+    {
+      "source": "/officials/dean-of-infrastructure-lucas",
+      "destination": "/officials/dean-of-infrastructure-lucas/index.html"
     },
     {
       "source": "/programmes/:slug",

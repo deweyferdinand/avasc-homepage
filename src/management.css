@@ -105,9 +105,7 @@
 .management-profile-aside span { color: var(--color-muted); font-size: .875rem; }
 .management-profile-aside a[aria-current="page"] { background: var(--color-cream); border-left: 3px solid var(--color-gold); }
 .management-profile-aside a:hover strong { text-decoration: underline; }
-@media (min-width: 1150px) {
-  .management-grid-officials { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+.management-grid-officials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 940px) {
   .management-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

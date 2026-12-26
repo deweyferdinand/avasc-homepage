@@ -11,7 +11,7 @@ export default function Management({ compact = false, members = management }) {
   return (
     <div className={`management-grid${compact ? " management-grid-compact" : ""}${members[0]?.group === "officials" ? " management-grid-officials" : ""}`}>
       {members.map(person => (
-        <figure className="management-card" key={person.role} id={managementAnchor(person)} tabIndex={-1}>
+        <figure className="management-card" key={managementAnchor(person)} id={managementAnchor(person)} tabIndex={-1}>
           <div className="management-portrait">
             <ProfilePortrait person={person} />
           </div>

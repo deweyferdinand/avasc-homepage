@@ -51,14 +51,12 @@ export default function AboutPage() {
         <div className="college-story">
           <section id="history" tabIndex={-1} aria-labelledby="history-title">
             <h2 className="section-title" id="history-title">Our history</h2>
-            <p>Bishop M. Devadass Ambrose founded the college so that a student’s background or
-              family income would not stand in the way of earning a degree. The first classes
-              met in V.O.C. Nagar in the 2009–10 academic year.</p>
+            <p>Annai Vailankanni Arts and Science College was founded by Bishop M. Devadass Ambrose to widen access to higher education for young people of every community, regardless of their social or economic circumstances.</p>
             <FounderCard />
-            <p>On 16 June 2010, teaching began at Bishop Sundaram Campus on Pudukkottai Road.
-              Sixty-nine students and six faculty members made up the first four departments
-              on the new campus.</p>
-            <a className="college-reference external-link" href={`${collegeSite}/history`}>Official history source <span aria-hidden="true">↗</span></a>
+            <p>The governing body approved the establishment of the college on 26 August 2008. The Government of Tamil Nadu approved its opening through G.O. 17 dated 8 June 2009. Classes began in V.O.C. Nagar, Thanjavur, in the 2009–10 academic year.</p>
+            <p>On 19 September 2009, the governing body approved the new premises at Bishop Sundaram Campus on Pudukkottai Road. Teaching began there on 16 June 2010, with four departments, 69 students, six faculty members and around 35 non-teaching staff.</p>
+            <p>The college has since developed its academic facilities, campus environment and opportunities for sports, arts and community service. Its founding commitment remains education rooted in ethical values and the development of responsible graduates.</p>
+            <p className="college-history-source">Based on the college's published institutional history.</p>
             </section>
           <section id="management" tabIndex={-1} aria-labelledby="management-title">
             <h2 className="section-title" id="management-title">College Management</h2>

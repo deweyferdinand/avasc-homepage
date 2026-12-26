@@ -32,7 +32,7 @@ export default function ManagementProfilePage({ person }) {
           <section aria-labelledby="profile-title" id="profile">
             <h2 id="profile-title" className="section-title">Profile</h2>
             <p>{person.profile || "The official profile is not currently available."}</p>
-            {person.profileSources?.length > 0 && <div className="management-sources">{person.profileSources.map(([label,href])=><a className="detail-link external-link" href={href} key={href}>{label} <span aria-hidden="true">&#8599;</span></a>)}</div>}
+            {person.profileSources?.length > 0 && <div className="management-sources">{person.profileSources.map(([label,href])=><a className={`detail-link${href.startsWith("https://") ? " external-link" : ""}`} href={href} key={href}>{label} <span aria-hidden="true">{href.startsWith("https://") ? "↗" : "→"}</span></a>)}</div>}
           </section>
           <section aria-labelledby="message-title" id="message" className="management-message">
             <h2 id="message-title" className="section-title">{person.personalMessage ? "Message from the Principal's Desk" : groupAnchor === "officials" ? "Message" : "College message"}</h2>
@@ -43,7 +43,7 @@ export default function ManagementProfilePage({ person }) {
         </div>
         <aside className="management-profile-aside" aria-label={`Other ${group.toLowerCase()} profiles`}>
           <h2>{group}</h2>
-          {members.map(member=><a key={member.role} href={managementProfileHref(member)} aria-current={member.role===person.role ? "page" : undefined}>{member.name && <span>{member.office || member.designation || member.role}</span>}<strong>{profileName(member)}</strong></a>)}
+          {members.map(member=><a key={managementAnchor(member)} href={managementProfileHref(member)} aria-current={managementAnchor(member)===managementAnchor(person) ? "page" : undefined}>{member.name && <span>{member.office || member.designation || member.role}</span>}<strong>{profileName(member)}</strong></a>)}
         </aside>
       </div>
     </main>

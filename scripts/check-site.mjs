@@ -21,7 +21,7 @@ for(const redirect of config.redirects){
 const queries={fees:"/admissions#fees",hostel:"/hostel",syllabus:"/student-services#syllabus",result:"/student-services#examinations",principal:"/management/principal",NAAC:"/quality#naac",MBA:"/programmes/mba","B.Com Bank Management":"/programmes/bcom-bank-management","MBA fees":"/programmes/mba#fees","MBA tuition":"/programmes/mba#fees","hostel fees":"/hostel#admission","admission form":"/admissions#enquiry","MBA eligibility":"/programmes/mba#eligibility","MBA syllabus":"/programmes/mba#subjects","MBA careers":"/programmes/mba#careers","revaluation form":"/student-services#forms","college management":"/about#management","college leadership":"/about#management","Bishop of Tanjore":"/management/bishop","Secretary and Correspondent":"/management/secretary",administrator:"/management/administrator","John Zacharias":"/management/secretary"};
 Object.assign(queries,{Chairman:"/management/bishop",Founder:"/about#founder","Devadass Ambrose":"/about#founder"});
 Object.assign(queries,{Administration:"/about#administration",Officials:"/about#officials",Organogram:"/about?administration=organogram#administration","Academic Council":"/about?administration=academic-council#administration"});
-Object.assign(queries,{"Vice Principal":"/officials/vice-principal-dean-of-science","Vice Principle":"/officials/vice-principal-dean-of-science","Dean of Science":"/officials/vice-principal-dean-of-science","Dean of Arts":"/officials/dean-of-arts","Dean of Infrastructure":"/officials/dean-of-infrastructure"});
+Object.assign(queries,{"Vice Principal":"/officials/vice-principal-dean-of-science","Vice Principle":"/officials/vice-principal-dean-of-science","Dean of Science":"/officials/vice-principal-dean-of-science","Dean of Arts":"/officials/dean-of-arts","Dean of Infrastructure":"/officials/dean-of-infrastructure-robert"});
 for(const [q,expected] of Object.entries(queries)){
  assert.equal(searchSite(prioritySearchItems,q)[0]?.href,expected,q);
 }
@@ -45,12 +45,13 @@ for(const person of management){
  assert.ok(fs.existsSync("dist"+managementProfileHref(person)+"/index.html"),person.role+" profile page");
  assert.ok(person.qualifications&&person.profile&&person.message&&person.profileSources.length,person.role+" profile content");
 }
-assert.deepEqual(officials.map(person=>person.role),["Vice Principal & Dean of Science","Dean of Arts","Dean of Infrastructure"]);
-assert.equal(new Set(officials.map(managementAnchor)).size,3);
+assert.deepEqual(officials.map(person=>person.role),["Vice Principal & Dean of Science","Dean of Arts","Dean of Infrastructure","Dean of Infrastructure"]);
+assert.equal(new Set(officials.map(managementAnchor)).size,4);
 for(const person of officials){
  assert.ok(fs.existsSync("dist"+managementProfileHref(person)+"/index.html"),person.role+" profile page");
  assert.equal(config.rewrites.find(r=>r.source===managementProfileHref(person))?.destination,managementProfileHref(person)+"/index.html");
- assert.equal(managementPortrait(person),null,person.role+" neutral placeholder");
+ assert.ok(fs.existsSync("dist"+managementPortrait(person)),person.name+" faculty portrait");
+ assert.ok(person.name&&person.qualifications&&person.profile,person.role+" confirmed profile");
  assert.equal(legacyManagementDestination("/staff","#"+managementAnchor(person)),null);
 }
 for(const [route,profile] of [["/principal","principal"],["/correspondent","secretary"],["/administrator","administrator"]]){

@@ -5,6 +5,7 @@ const legacy={
  "/departments":"/staff#departments", "/college-profile":"/about#profile", "/history":"/about#history",
  "/vision-and-mission":"/about#mission", "/chronology":"/about#history",
  "/principal":"/management/principal", "/administrator":"/management/administrator", "/correspondent":"/management/secretary",
+ "/officials/dean-of-infrastructure":"/about#officials",
  "/management-board":"/resources#governance", "/administrative-body":"/resources#governance",
  "/facilities":"/campus#facilities", "/media-studio":"/campus#facilities", "/gallery":"/campus#gallery",
  "/nss":"/campus#activities", "/ncc":"/campus#activities", "/yrc":"/campus#activities", "/ccc":"/campus#activities",
