@@ -51,25 +51,25 @@ export default function AboutPage() {
         <div className="college-story">
           <section id="history" tabIndex={-1} aria-labelledby="history-title">
             <h2 className="section-title" id="history-title">Our history</h2>
-            <p>Annai Vailankanni Arts and Science College was founded by Bishop M. Devadass Ambrose to widen access to higher education for young people of every community, regardless of their social or economic circumstances.</p>
+            <section id="madha" className="history-devotion" data-section-bounded tabIndex={-1} aria-labelledby="madha-title">
+              <h3 className="history-devotion-title" id="madha-title">Annai Velankanni</h3>
+              <p>Annai Velankanni, honoured as Our Lady of Good Health, is reflected in the college name and its Catholic heritage.</p>
+              <figure className="college-devotion">
+                <SectionImage
+                  name="annai-velankanni-matha"
+                  alt="Annai Velankanni in her traditional golden sari and red-and-gold crown, holding the crowned infant Jesus and a sceptre."
+                  sizes="(max-width: 740px) 94vw, (max-width: 1120px) 62vw, 704px"
+                />
+                <figcaption>Annai Velankanni (Our Lady of Good Health)</figcaption>
+              </figure>
+            </section>
+              <p>Annai Vailankanni Arts and Science College was founded by Bishop M. Devadass Ambrose to widen access to higher education for young people of every community, regardless of their social or economic circumstances.</p>
             <FounderCard />
             <p>The governing body approved the establishment of the college on 26 August 2008. The Government of Tamil Nadu approved its opening through G.O. 17 dated 8 June 2009. Classes began in V.O.C. Nagar, Thanjavur, in the 2009–10 academic year.</p>
             <p>On 19 September 2009, the governing body approved the new premises at Bishop Sundaram Campus on Pudukkottai Road. Teaching began there on 16 June 2010, with four departments, 69 students, six faculty members and around 35 non-teaching staff.</p>
             <p>The college has since developed its academic facilities, campus environment and opportunities for sports, arts and community service. Its founding commitment remains education rooted in ethical values and the development of responsible graduates.</p>
             <p className="college-history-source">Based on the college's published institutional history.</p>
             </section>
-          <section id="madha" tabIndex={-1} aria-labelledby="madha-title">
-            <h2 className="section-title" id="madha-title">Annai Velankanni</h2>
-            <p>Annai Velankanni, honoured as Our Lady of Good Health, is reflected in the college name and its Catholic heritage.</p>
-            <figure className="college-devotion">
-              <SectionImage
-                name="annai-velankanni-matha"
-                alt="Annai Velankanni in her traditional golden sari and red-and-gold crown, holding the crowned infant Jesus and a sceptre."
-                sizes="(max-width: 740px) 94vw, (max-width: 1120px) 62vw, 704px"
-              />
-              <figcaption>Annai Velankanni (Our Lady of Good Health)</figcaption>
-            </figure>
-          </section>
           <section id="mission" tabIndex={-1} aria-labelledby="mission-title">
             <h2 className="section-title" id="mission-title">Vision and mission</h2>
             <p>AVASC connects academic study with ethical judgment. Its vision gives physical

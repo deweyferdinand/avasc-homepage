@@ -16,7 +16,9 @@ export default function useCurrentSection(ids, enabled = true) {
       for (const id of ids) {
         const section = document.getElementById(id);
         if (!section) continue;
-        const top = section.getBoundingClientRect().top;
+        const bounds = section.getBoundingClientRect();
+        const top = bounds.top;
+        if (section.hasAttribute("data-section-bounded") && bounds.bottom <= offset) continue;
         if (top <= offset && (Math.abs(top - lastTop) > 10 || hash === id)) { current = id; lastTop = top; }
       }
       setActive(current);
