@@ -7,15 +7,16 @@ const page = (label, slug, note) => link(label, college + "/" + slug, note);
 export const resourceGroups = [
   {
     id: "governance", title: "Governance and administration",
-    description: "College leadership, management and institutional background.",
+    description: "College management and institutional background.",
     links: [
-      link("College leadership", "/staff#leadership"),
+      link("College Management", "/about#management"),
       link("History, vision and college profile", "/about"),
       page("Management Board", "management-board"),
       page("Administrative Body", "administrative-body"),
-      link("Secretary and Correspondent", "/staff#leader-secretary"),
-      link("Principal", "/staff#leader-principal"),
-      link("Administrator", "/staff#leader-administrator"),
+      link("Bishop of Tanjore", "/management/bishop"),
+      link("Secretary and Correspondent", "/management/secretary"),
+      link("Principal", "/management/principal"),
+      link("Administrator", "/management/administrator"),
       link("College chronology", "/about#history"),
     ],
   },

@@ -1,9 +1,10 @@
 import SectionImage from "./SectionImage.jsx";
+import Management, { FounderCard } from "./Management.jsx";
 import useCurrentSection from "./useCurrentSection.js";
 
 const collegeSite = "https://avasctnj.edu.in";
 
-const aboutSections = ["history", "madha", "mission", "profile"];
+const aboutSections = ["history", "management", "madha", "mission", "profile"];
 
 export default function AboutPage() {
   const active = useCurrentSection(aboutSections);
@@ -37,10 +38,10 @@ export default function AboutPage() {
         <nav aria-label="On this page" className="college-index">
           <h2>On this page</h2>
           <a href="#history" aria-current={active === "history" ? "location" : undefined}>Our history</a>
+          <a href="#management" aria-current={active === "management" ? "location" : undefined}>College Management</a>
           <a href="#madha" aria-current={active === "madha" ? "location" : undefined}>Annai Velankanni Matha</a>
           <a href="#mission" aria-current={active === "mission" ? "location" : undefined}>Vision and mission</a>
           <a href="#profile" aria-current={active === "profile" ? "location" : undefined}>College profile</a>
-          <a href="/staff#leadership">College leadership</a>
           <a href="/resources#governance">Governance and administration</a>
         </nav>
         <div className="college-story">
@@ -49,11 +50,16 @@ export default function AboutPage() {
             <p>Bishop M. Devadass Ambrose founded the college so that a student’s background or
               family income would not stand in the way of earning a degree. The first classes
               met in V.O.C. Nagar in the 2009–10 academic year.</p>
+            <FounderCard />
             <p>On 16 June 2010, teaching began at Bishop Sundaram Campus on Pudukkottai Road.
               Sixty-nine students and six faculty members made up the first four departments
               on the new campus.</p>
             <a className="college-reference external-link" href={`${collegeSite}/history`}>Official history source <span aria-hidden="true">↗</span></a>
             </section>
+          <section id="management" tabIndex={-1} aria-labelledby="management-title">
+            <h2 className="section-title" id="management-title">College Management</h2>
+            <Management compact />
+          </section>
           <section id="madha" tabIndex={-1} aria-labelledby="madha-title">
             <h2 className="section-title" id="madha-title">Annai Velankanni Matha</h2>
             <p>Annai Velankanni Matha, honoured as Our Lady of Good Health, is reflected in the college name and its Catholic heritage.</p>

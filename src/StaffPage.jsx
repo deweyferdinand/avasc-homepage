@@ -2,13 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import departments from "./staff.json";
 import "./staff.css";
 
-export const leadership = [
-  { role: "Bishop", designation: "Bishop of Tanjore", name: "Most. Rev. Dr. T. Sagayaraj" },
-  { role: "Secretary", designation: "Secretary and Correspondent", name: "Rev. Dr. A. John Zacharias" },
-  { role: "Principal", name: "Dr A John Peter" },
-  { role: "Administrator", name: "Rev Fr Arone M" },
-];
-
 const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
 const formatQualification = value => value.trim().replace(/,\s*/g, ", ").replace(/,\s*$/, "");
 const plural = (count, singular, pluralForm = singular + "s") => count === 1 ? singular : pluralForm;
@@ -89,7 +82,7 @@ export default function StaffPage() {
           <nav className="college-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Faculty &amp; staff</span></nav>
           <h1 className="hero-title" id="staff-title">Faculty &amp; staff</h1>
           <p>Academic year 2026–27</p>
-          <div className="staff-intro-actions"><a className="staff-leadership-link" href="#departments">Browse departments ↓</a><a className="staff-leadership-link" href="#leadership">Meet college leadership ↓</a></div>
+          <div className="staff-intro-actions"><a className="staff-directory-link" href="#departments">Browse departments ↓</a><a className="staff-directory-link" href="/about#management">College Management →</a></div>
         </div>
       </section>
       <div className="container staff-content">
@@ -130,15 +123,6 @@ export default function StaffPage() {
               ))}</ul>
             </section>
           )) : <p className="staff-empty">No staff found. Try a different name or department.</p>}
-        </section>
-        <section id="leadership" tabIndex={-1} aria-labelledby="leadership-title">
-          <h2 className="section-title" id="leadership-title">College leadership</h2>
-          <div className="staff-leadership">{leadership.map(({ role, name, designation }) => (
-            <figure key={role} id={"leader-" + role.toLowerCase()} tabIndex={-1}>
-              <img src={`/staff/${role.toLowerCase()}.jpg`} alt="" width="120" height="150" loading="lazy" />
-              <figcaption><strong>{name}</strong><span>{designation || role}</span></figcaption>
-            </figure>
-          ))}</div>
         </section>
       </div>
     </main>

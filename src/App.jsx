@@ -3,7 +3,10 @@ import DetailPage, { CampusPhotos, NoticeCards, PlacementEvidence, sitePages, en
 import { programmeHref, programmes } from "./admissionsData.js";
 import { normalize, prioritySearchItems, searchSite, groupSearchResults } from "./search.js";
 import AboutPage from "./AboutPage.jsx";
-import StaffPage, { leadership } from "./StaffPage.jsx";
+import StaffPage from "./StaffPage.jsx";
+import Management from "./Management.jsx";
+import ManagementProfilePage from "./ManagementProfilePage.jsx";
+import { management, managementProfileHref } from "./managementData.js";
 import ResourcesPage from "./ResourcesPage.jsx";
 import { resourceGroups } from "./resourceContent.js";
 import SectionImage from "./SectionImage.jsx";
@@ -182,7 +185,7 @@ const navItems = [
   { label: "News", target: "/news" },
 ];
 const mobileNavGroups = [
-  ["College", [["Home","/"],["About","/about"],["Leadership","/staff#leadership"],["IQAC & NAAC","/quality"],["News","/news"]]],
+  ["College", [["Home","/"],["About","/about"],["College Management","/about#management"],["IQAC & NAAC","/quality"],["News","/news"]]],
   ["Study at AVASC", [["Programmes","/programmes"],["Faculty & staff","/staff"],["Admissions","/admissions"],["Research","/research"]]],
   ["Student life & support", [["Campus life","/campus"],["Hostel","/hostel"],["Student services","/student-services"],["Placements","/placements"],["Resources","/resources"]]],
   ["Connect", [["Alumni","/alumni"],["Contact","/contact"]]],
@@ -229,6 +232,7 @@ function SectionIntro({
 
 function App({ page = "home", path = window.location.pathname }) {
   const isAbout = page === "about";
+  const activeManagement = management.find(person=>managementProfileHref(person)===path.replace(/\/$/,""));
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -272,6 +276,7 @@ function App({ page = "home", path = window.location.pathname }) {
     const current=path.replace(/\/$/,"")||"/";
     if(target===current) return "page";
     if(target==="/programmes"&&current.startsWith("/programmes/")) return "location";
+    if(target==="/about"&&activeManagement) return "location";
     if(current==="/hostel"&&target==="/campus")return "location";
     return undefined;
   }
@@ -282,8 +287,6 @@ function App({ page = "home", path = window.location.pathname }) {
     { title: "Programmes and eligibility", href: "/programmes", detail: "Academic pathways" },
     { title: "College history", href: "/about#history", detail: "About AVASC" },
     { title: "Annai Velankanni Matha", href: "/about#madha", detail: "Our Lady of Good Health · College heritage", keywords: "Vellankanni Madha Vailankanni Matha Velankanni Madha Arokia Matha" },
-    { title: "College leadership", href: "/staff#leadership", detail: "Faculty & staff" },
-    ...leadership.map(person => ({ title: person.name, href: "/staff#leader-" + person.role.toLowerCase(), detail: person.designation || person.role })),
     { title: "College profile", href: "/about#profile", detail: "Institutional facts" },
     { title: "Vision and mission", href: "/about#mission", detail: "About AVASC" },
     { title: "Hostel accommodation", href: "/hostel", detail: "Campus life and facilities" },
@@ -386,7 +389,7 @@ function App({ page = "home", path = window.location.pathname }) {
         )}
       </div>
 
-      {page === "staff" ? <StaffPage /> : isAbout ? <AboutPage /> : page === "resources" ? <ResourcesPage /> : page === "detail" ? <DetailPage path={path} /> : (
+      {page === "staff" ? <StaffPage /> : isAbout ? <AboutPage /> : activeManagement ? <ManagementProfilePage person={activeManagement} /> : page === "resources" ? <ResourcesPage /> : page === "detail" ? <DetailPage path={path} /> : (
       <main id="main" tabIndex={-1}>
         <section aria-labelledby="notice-heading" className="notice-strip">
           <div className="container notice-inner">
@@ -510,6 +513,16 @@ function App({ page = "home", path = window.location.pathname }) {
                 Learn more about AVASC <Icon name="arrow" size={17} />
               </Link>
             </div>
+          </div>
+        </section>
+
+        <section className="section management-section" id="management" tabIndex={-1} aria-labelledby="management-title">
+          <div className="container">
+            <div className="section-heading-row">
+              <SectionIntro id="management-title" title="College Management" />
+              <Link className="text-link" href="/about#management">View college management <Icon name="arrow" size={17} /></Link>
+            </div>
+            <Management />
           </div>
         </section>
 
@@ -704,14 +717,14 @@ function App({ page = "home", path = window.location.pathname }) {
             <span>Bishop Sundaram Campus, Thanjavur 613007 · 04362-230434</span>
           </div>
           {[
-            ["Institution", ["About AVASC", "Faculty & staff", "Leadership", "Departments", "College profile", "College resources", "IQAC and NAAC"]],
+            ["Institution", ["About AVASC", "College Management", "Faculty & staff", "Departments", "College profile", "College resources", "IQAC and NAAC"]],
             ["Academics", ["Programmes", "Admissions", "News and notices", "Research"]],
             ["Student services", ["Student ERP", "Scholarships", "Student support", "Contact"]],
           ].map(([title, links]) => (
             <div className="footer-group" key={title}>
               <Heading as={3}>{title}</Heading>
               {links.map((link) => (
-                <Link href={({ "About AVASC": "/about", "Faculty & staff": "/staff", Leadership: "/staff#leadership", Departments: "/staff#departments", "College profile": "/about#profile", "College resources": "/resources", "IQAC and NAAC": "/quality", Programmes: "/programmes", Admissions: "/admissions", "News and notices": "/news", "Student ERP": official.studentERP, Scholarships: official.scholarships, Research: "/research", "Student support": "/resources#student-support", Contact: "/contact" })[link]} key={link}>
+                <Link href={({ "About AVASC": "/about", "College Management": "/about#management", "Faculty & staff": "/staff", Departments: "/staff#departments", "College profile": "/about#profile", "College resources": "/resources", "IQAC and NAAC": "/quality", Programmes: "/programmes", Admissions: "/admissions", "News and notices": "/news", "Student ERP": official.studentERP, Scholarships: official.scholarships, Research: "/research", "Student support": "/resources#student-support", Contact: "/contact" })[link]} key={link}>
                   {link}
                 </Link>
               ))}

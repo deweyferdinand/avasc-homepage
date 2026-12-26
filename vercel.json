@@ -52,17 +52,17 @@
     },
     {
       "source": "/principal",
-      "destination": "/staff#leader-principal",
+      "destination": "/management/principal",
       "permanent": false
     },
     {
       "source": "/administrator",
-      "destination": "/staff#leader-administrator",
+      "destination": "/management/administrator",
       "permanent": false
     },
     {
       "source": "/correspondent",
-      "destination": "/staff#leader-secretary",
+      "destination": "/management/secretary",
       "permanent": false
     },
     {
@@ -282,6 +282,22 @@
     {
       "source": "/alumni",
       "destination": "/alumni/index.html"
+    },
+    {
+      "source": "/management/bishop",
+      "destination": "/management/bishop/index.html"
+    },
+    {
+      "source": "/management/secretary",
+      "destination": "/management/secretary/index.html"
+    },
+    {
+      "source": "/management/principal",
+      "destination": "/management/principal/index.html"
+    },
+    {
+      "source": "/management/administrator",
+      "destination": "/management/administrator/index.html"
     },
     {
       "source": "/programmes/:slug",

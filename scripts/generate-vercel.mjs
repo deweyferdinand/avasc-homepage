@@ -4,7 +4,7 @@ const legacy={
  "/home":"/", "/admission":"/admissions", "/courses":"/programmes", "/programmes-offered":"/programmes",
  "/departments":"/staff#departments", "/college-profile":"/about#profile", "/history":"/about#history",
  "/vision-and-mission":"/about#mission", "/chronology":"/about#history",
- "/principal":"/staff#leader-principal", "/administrator":"/staff#leader-administrator", "/correspondent":"/staff#leader-secretary",
+ "/principal":"/management/principal", "/administrator":"/management/administrator", "/correspondent":"/management/secretary",
  "/management-board":"/resources#governance", "/administrative-body":"/resources#governance",
  "/facilities":"/campus#facilities", "/media-studio":"/campus#facilities", "/gallery":"/campus#gallery",
  "/nss":"/campus#activities", "/ncc":"/campus#activities", "/yrc":"/campus#activities", "/ccc":"/campus#activities",

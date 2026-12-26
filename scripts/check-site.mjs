@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { detailRoutes } from "./generate-pages.mjs";
 import { programmes } from "../src/admissionsData.js";
 import { searchSite, prioritySearchItems } from "../src/search.js";
+import { founder, management, managementAnchor, managementProfileHref, legacyManagementDestination } from "../src/managementData.js";
 const config=JSON.parse(fs.readFileSync("vercel.json","utf8"));
 assert.equal(programmes.length,29);
 assert.equal(new Set(programmes.map(p=>p.href)).size,29);
@@ -16,12 +17,30 @@ for(const redirect of config.redirects){
  assert.ok(path==="/"||fs.existsSync("dist"+path+"/index.html"),redirect.source+" -> "+redirect.destination);
  assert.notEqual(redirect.source,path);
 }
-const queries={fees:"/admissions#fees",hostel:"/hostel",syllabus:"/student-services#syllabus",result:"/student-services#examinations",principal:"/staff#leader-principal",NAAC:"/quality#naac",MBA:"/programmes/mba","B.Com Bank Management":"/programmes/bcom-bank-management","MBA fees":"/programmes/mba#fees","MBA tuition":"/programmes/mba#fees","hostel fees":"/hostel#admission","admission form":"/admissions#enquiry","MBA eligibility":"/programmes/mba#eligibility","MBA syllabus":"/programmes/mba#subjects","MBA careers":"/programmes/mba#careers","revaluation form":"/student-services#forms"};
+const queries={fees:"/admissions#fees",hostel:"/hostel",syllabus:"/student-services#syllabus",result:"/student-services#examinations",principal:"/management/principal",NAAC:"/quality#naac",MBA:"/programmes/mba","B.Com Bank Management":"/programmes/bcom-bank-management","MBA fees":"/programmes/mba#fees","MBA tuition":"/programmes/mba#fees","hostel fees":"/hostel#admission","admission form":"/admissions#enquiry","MBA eligibility":"/programmes/mba#eligibility","MBA syllabus":"/programmes/mba#subjects","MBA careers":"/programmes/mba#careers","revaluation form":"/student-services#forms","college management":"/about#management","college leadership":"/about#management","Bishop of Tanjore":"/management/bishop","Secretary and Correspondent":"/management/secretary",administrator:"/management/administrator","John Zacharias":"/management/secretary"};
+Object.assign(queries,{Chairman:"/management/bishop",Founder:"/about#founder","Devadass Ambrose":"/about#founder"});
 for(const [q,expected] of Object.entries(queries)){
  assert.equal(searchSite(prioritySearchItems,q)[0]?.href,expected,q);
 }
 assert.ok(!searchSite(prioritySearchItems,"MBA").some(x=>x.href==="/programmes/bcom-bank-management"));
 for(const image of ["avasc-job-fair-students.jpg","avasc-media-studio.jpg","avasc-hostel.jpg","avasc-job-fair-2025.jpg","avasc-annual-day-2023.jpg"]) assert.ok(fs.existsSync("dist/images/"+image),image);
 assert.equal(searchSite(prioritySearchItems,"zzzzinvalidquery").length,0);
+assert.deepEqual(management.map(person=>person.role),["Bishop","Secretary","Principal","Administrator"]);
+assert.equal(management[0].office,"Chairman");
+assert.ok(fs.existsSync("dist"+founder.photo),"Founder portrait");
+assert.equal(legacyManagementDestination("/staff","#leadership"),"/about#management");
+assert.equal(legacyManagementDestination("/staff","#management"),"/about#management");
+assert.equal(legacyManagementDestination("/staff","#departments"),null);
+assert.equal(legacyManagementDestination("/about","#leader-principal"),null);
+for(const person of management){
+ const anchor="#"+managementAnchor(person);
+ assert.equal(legacyManagementDestination("/staff/",anchor),"/about"+anchor);
+ assert.ok(fs.existsSync("dist/staff/"+person.role.toLowerCase()+".jpg"),person.role);
+ assert.ok(fs.existsSync("dist"+managementProfileHref(person)+"/index.html"),person.role+" profile page");
+ assert.ok(person.qualifications&&person.profile&&person.message&&person.profileSources.length,person.role+" profile content");
+}
+for(const [route,profile] of [["/principal","principal"],["/correspondent","secretary"],["/administrator","administrator"]]){
+ assert.equal(config.redirects.find(r=>r.source===route)?.destination,"/management/"+profile);
+}
 for(const q of Object.keys(queries)){const hits=searchSite(prioritySearchItems,q);assert.equal(new Set(hits.map(x=>x.href)).size,hits.length,q+" duplicate destinations");}
-console.log("PASS: "+Object.keys(detailRoutes).length+" native detail routes, "+config.redirects.length+" legacy redirects, "+Object.keys(queries).length+" search regression queries, 29 unique programmes and 5 campus images.");
+console.log("PASS: "+Object.keys(detailRoutes).length+" native detail routes, "+config.redirects.length+" legacy redirects, "+Object.keys(queries).length+" search regression queries, 29 unique programmes, 5 campus images, management order, four management profile pages, Chairman designation, Founder portrait and legacy bookmarks.");
