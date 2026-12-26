@@ -1,10 +1,11 @@
 import SectionImage from "./SectionImage.jsx";
 import Management, { FounderCard } from "./Management.jsx";
+import AdministrationTabs from "./AdministrationTabs.jsx";
 import useCurrentSection from "./useCurrentSection.js";
 
 const collegeSite = "https://avasctnj.edu.in";
 
-const aboutSections = ["history", "management", "madha", "mission", "profile"];
+const aboutSections = ["history", "management", "administration", "officials", "madha", "mission", "profile"];
 
 export default function AboutPage() {
   const active = useCurrentSection(aboutSections);
@@ -39,10 +40,12 @@ export default function AboutPage() {
           <h2>On this page</h2>
           <a href="#history" aria-current={active === "history" ? "location" : undefined}>Our history</a>
           <a href="#management" aria-current={active === "management" ? "location" : undefined}>College Management</a>
+          <a href="#administration" aria-current={active === "administration" ? "location" : undefined}>Administration</a>
+          <a href="#officials" aria-current={active === "officials" ? "location" : undefined}>Officials</a>
           <a href="#madha" aria-current={active === "madha" ? "location" : undefined}>Annai Velankanni Matha</a>
           <a href="#mission" aria-current={active === "mission" ? "location" : undefined}>Vision and mission</a>
           <a href="#profile" aria-current={active === "profile" ? "location" : undefined}>College profile</a>
-          <a href="/resources#governance">Governance and administration</a>
+          <a href="/resources#governance">Governance resources</a>
         </nav>
         <div className="college-story">
           <section id="history" tabIndex={-1} aria-labelledby="history-title">
@@ -59,6 +62,14 @@ export default function AboutPage() {
           <section id="management" tabIndex={-1} aria-labelledby="management-title">
             <h2 className="section-title" id="management-title">College Management</h2>
             <Management compact />
+          </section>
+          <section id="administration" tabIndex={-1} aria-labelledby="administration-title">
+            <h2 className="section-title" id="administration-title">Administration</h2>
+            <AdministrationTabs />
+          </section>
+          <section id="officials" tabIndex={-1} aria-labelledby="officials-title">
+            <h2 className="section-title" id="officials-title">Officials</h2>
+            <p>Details of college officials are yet to be provided by the college.</p>
           </section>
           <section id="madha" tabIndex={-1} aria-labelledby="madha-title">
             <h2 className="section-title" id="madha-title">Annai Velankanni Matha</h2>

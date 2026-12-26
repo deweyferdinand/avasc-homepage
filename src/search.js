@@ -1,5 +1,6 @@
 import { programmes, notices, documents } from "./admissionsData.js";
 import { founder, management, managementProfileHref } from "./managementData.js";
+import { administrationSections, administrationHref } from "./administrationData.js";
 const degrees = [
   [/\b(?:m\.?\s*b\.?\s*a)\b\.?/g,"mba"], [/\b(?:b\.?\s*b\.?\s*a)\b\.?/g,"bba"],
   [/\b(?:b\.?\s*c\.?\s*a)\b\.?/g,"bca"], [/\b([bm])\.?\s*com\b\.?/g,"$1com"],
@@ -52,6 +53,9 @@ export const prioritySearchItems=[
  {title:"College Management",href:"/about#management",detail:"Bishop, Secretary and Correspondent, Principal and Administrator",keywords:"college leadership governance administration"},
  ...management.map(person=>({title:person.designation||person.role,href:managementProfileHref(person),detail:[person.name,person.office,"College Management"].filter(Boolean).join(" · "),keywords:person.role})),
  {title:"Founder",href:"/about#founder",detail:founder.name+" · "+founder.designation,keywords:"founding college history"},
+ {title:"Administration",href:"/about#administration",detail:"College governance, councils and organogram"},
+ ...administrationSections.map(item=>({title:item.title,href:administrationHref(item),detail:"College administration",keywords:item.id})),
+ {title:"Officials",href:"/about#officials",detail:"College officials"},
  {title:"NAAC accreditation",href:"/quality#naac",detail:"A+ grade, quality assurance and reports"},
  {title:"IQAC",href:"/quality#iqac",detail:"Internal Quality Assurance Cell"},
  {title:"Admission status and application",href:"/admissions#apply",detail:"Dates, next intake, application and enquiry"},

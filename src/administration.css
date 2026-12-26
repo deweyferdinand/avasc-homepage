@@ -1,0 +1,38 @@
+.administration-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.administration-tab-list {
+  display: grid;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--color-gold);
+  background: #fff;
+  border-radius: 3px;
+}
+.administration-tab-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 48px;
+  padding: .7rem .85rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--color-forest);
+  background: #fff;
+  font-size: .9375rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.administration-tab-list button:last-child { border-bottom: 0; }
+.administration-tab-list button[aria-selected="true"] { background: var(--color-cream); font-weight: 700; box-shadow: inset 3px 0 var(--color-gold); }
+.administration-tab-list button:hover { background: var(--color-cream); }
+.administration-tab-list button:focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 2px; position: relative; z-index: 1; }
+.administration-panel { border: 1px solid var(--border); border-radius: 3px; background: #fff; padding: clamp(1rem, 2.2vw, 1.5rem); min-height: 11rem; }
+.administration-panel h3 { font: 500 clamp(1.4rem, 2vw, 1.75rem)/1.2 var(--font-display); color: var(--color-forest); }
+.college-story .administration-panel p { margin-top: .65rem; font-size: .9375rem; line-height: 1.6; }
+.administration-panel .detail-link { display: inline-block; margin-top: .8rem; }
+@media(max-width: 640px) { .administration-layout { grid-template-columns: minmax(0,1fr); } .administration-panel { min-height: auto; } }
