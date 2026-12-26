@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import departments from "./staff.json";
+import { tamilText } from "./language.js";
 import "./staff.css";
 
 const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
@@ -58,7 +59,7 @@ export default function StaffPage() {
     .filter(group => !selected || group.department === selected)
     .map(group => ({
       ...group,
-      members: group.members.filter(member => words.every(word => normalize(member.name + " " + member.qualification + " " + group.department).includes(word))),
+      members: group.members.filter(member => words.every(word => normalize(member.name + " " + member.qualification + " " + group.department + " " + tamilText(group.department)).includes(word))),
     }))
     .filter(group => group.members.length);
   const count = groups.reduce((total, group) => total + group.members.length, 0);

@@ -1786,3 +1786,28 @@ html { scroll-padding-top: 4.5rem; }
  .campus-photo-grid,.campus-photo-grid:not(.compact-campus-photos),.compact-campus-photos { grid-template-columns:minmax(0,1fr); }
  .campus-event-photos { max-width:425px; }
 }
+.college-history-source { font-size: .875rem; color: var(--color-muted) !important; }
+.language-switch { display: inline-flex; align-items: center; gap: 2px; border: 1px solid currentColor; border-radius: 4px; padding: 2px; white-space: nowrap; }
+.language-switch button { display: inline-flex; justify-content: center; align-items: center; min-height: 32px; padding: .2rem .45rem; cursor: pointer; border-radius: 2px; font-size: .875rem; font-weight: 600; color: inherit; }
+.language-switch button[aria-pressed="true"] { background: var(--color-gold); color: #0e342d; }
+.language-switch-desktop { display: flex; align-items: center; }
+.language-switch-mobile { display: none; }
+html[lang="ta"] { --font-sans: "Noto Sans Tamil", "Nirmala UI", Latha, sans-serif; --font-display: var(--font-sans); font-family: var(--font-sans); }
+html[lang="ta"] .hero-title, html[lang="ta"] .section-title { font-family: "Noto Sans Tamil", "Nirmala UI", Latha, sans-serif; line-height: 1.35; overflow-wrap: anywhere; }
+html[lang="ta"] .hero-title { font-size: clamp(1.95rem, 3.5vw, 3.25rem); }
+html[lang="ta"] .section-title { font-size: clamp(1.6rem, 2.7vw, 2.5rem); }
+html[lang="ta"] .utility-inner { flex-wrap: wrap; gap: .25rem 1rem; }
+html[lang="ta"] .desktop-nav-links { flex-wrap: wrap; row-gap: .2rem; }
+html[lang="ta"] .primary-nav a { white-space: normal; }
+html[lang="ta"] .college-story .section-title { font-size: clamp(1.6rem, 2.7vw, 2.5rem); }
+@media (max-width:1120px) {
+  .language-switch-desktop { display: none; }
+  .language-switch-mobile { display: flex; }
+  .language-switch button { min-height: 40px; padding-inline: .3rem; }
+  html[lang="ta"] .nav-cta { padding-inline: .45rem; }
+  html[lang="ta"] .nav-cta svg { display: none; }
+}
+@media (max-width:380px) {
+  .language-switch button { font-size: .8rem; padding-inline: .2rem; }
+  html[lang="ta"] .menu-button svg { width: 18px; }
+}

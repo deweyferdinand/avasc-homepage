@@ -5,6 +5,7 @@ import { programmes } from "../src/admissionsData.js";
 import { searchSite, prioritySearchItems } from "../src/search.js";
 import { founder, management, officials, managementAnchor, managementProfileHref, managementPortrait, legacyManagementDestination } from "../src/managementData.js";
 import { administrationSections, administrationHref } from "../src/administrationData.js";
+import { tamilText } from "../src/language.js";
 const config=JSON.parse(fs.readFileSync("vercel.json","utf8"));
 assert.equal(programmes.length,29);
 assert.equal(new Set(programmes.map(p=>p.href)).size,29);
@@ -47,6 +48,12 @@ for(const person of management){
 }
 assert.deepEqual(officials.map(person=>person.role),["Vice Principal & Dean of Science","Dean of Arts","Dean of Infrastructure","Dean of Infrastructure"]);
 assert.equal(new Set(officials.map(managementAnchor)).size,4);
+for (const [query, expected] of Object.entries({"கட்டணம்":"/admissions#fees","விடுதி":"/hostel","தேர்வு முடிவுகள்":"/student-services#examinations","முதல்வர்":"/management/principal","கலைப் புல முதன்மையர்":"/officials/dean-of-arts"})) {
+ assert.equal(searchSite(prioritySearchItems,query)[0]?.href,expected,query);
+}
+for (const programme of programmes) for (const text of [programme.title,programme.eligibility,...programme.topics,...programme.careers]) {
+ assert.ok(/[\u0B80-\u0BFF]/u.test(tamilText(text)),"Missing Tamil programme text: "+text);
+}
 for(const person of officials){
  assert.ok(fs.existsSync("dist"+managementProfileHref(person)+"/index.html"),person.role+" profile page");
  assert.equal(config.rewrites.find(r=>r.source===managementProfileHref(person))?.destination,managementProfileHref(person)+"/index.html");
@@ -58,4 +65,4 @@ for(const [route,profile] of [["/principal","principal"],["/correspondent","secr
  assert.equal(config.redirects.find(r=>r.source===route)?.destination,"/management/"+profile);
 }
 for(const q of Object.keys(queries)){const hits=searchSite(prioritySearchItems,q);assert.equal(new Set(hits.map(x=>x.href)).size,hits.length,q+" duplicate destinations");}
-console.log("PASS: "+Object.keys(detailRoutes).length+" native detail routes, "+config.redirects.length+" legacy redirects, "+Object.keys(queries).length+" search regression queries, 29 unique programmes, 5 campus images, management order, four management and three Officials profile pages, Chairman designation, Founder portrait and legacy bookmarks.");
+console.log("PASS: "+Object.keys(detailRoutes).length+" native detail routes, "+config.redirects.length+" legacy redirects, "+Object.keys(queries).length+" search regression queries, 29 unique programmes, 5 campus images, management order, four management and four Officials profile pages, Tamil programme and search coverage, Chairman designation, Founder portrait and legacy bookmarks.");

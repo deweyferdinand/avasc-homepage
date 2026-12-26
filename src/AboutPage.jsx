@@ -6,7 +6,7 @@ import useCurrentSection from "./useCurrentSection.js";
 
 const collegeSite = "https://avasctnj.edu.in";
 
-const aboutSections = ["history", "management", "administration", "officials", "madha", "mission", "profile"];
+const aboutSections = ["history", "madha", "mission", "profile", "management", "administration", "officials"];
 
 export default function AboutPage() {
   const active = useCurrentSection(aboutSections);
@@ -40,12 +40,12 @@ export default function AboutPage() {
         <nav aria-label="On this page" className="college-index">
           <h2>On this page</h2>
           <a href="#history" aria-current={active === "history" ? "location" : undefined}>Our history</a>
-          <a href="#management" aria-current={active === "management" ? "location" : undefined}>College Management</a>
-          <a href="#administration" aria-current={active === "administration" ? "location" : undefined}>Administration</a>
-          <a href="#officials" aria-current={active === "officials" ? "location" : undefined}>Officials</a>
           <a href="#madha" aria-current={active === "madha" ? "location" : undefined}>Annai Velankanni</a>
           <a href="#mission" aria-current={active === "mission" ? "location" : undefined}>Vision and mission</a>
           <a href="#profile" aria-current={active === "profile" ? "location" : undefined}>College profile</a>
+          <a href="#management" aria-current={active === "management" ? "location" : undefined}>College Management</a>
+          <a href="#administration" aria-current={active === "administration" ? "location" : undefined}>Administration</a>
+          <a href="#officials" aria-current={active === "officials" ? "location" : undefined}>Officials</a>
           <a href="/resources#governance">Governance resources</a>
         </nav>
         <div className="college-story">
@@ -58,18 +58,6 @@ export default function AboutPage() {
             <p>The college has since developed its academic facilities, campus environment and opportunities for sports, arts and community service. Its founding commitment remains education rooted in ethical values and the development of responsible graduates.</p>
             <p className="college-history-source">Based on the college's published institutional history.</p>
             </section>
-          <section id="management" tabIndex={-1} aria-labelledby="management-title">
-            <h2 className="section-title" id="management-title">College Management</h2>
-            <Management compact />
-          </section>
-          <section id="administration" tabIndex={-1} aria-labelledby="administration-title">
-            <h2 className="section-title" id="administration-title">Administration</h2>
-            <AdministrationTabs />
-          </section>
-          <section id="officials" tabIndex={-1} aria-labelledby="officials-title">
-            <h2 className="section-title" id="officials-title">Officials</h2>
-            <Management compact members={officials} />
-          </section>
           <section id="madha" tabIndex={-1} aria-labelledby="madha-title">
             <h2 className="section-title" id="madha-title">Annai Velankanni</h2>
             <p>Annai Velankanni, honoured as Our Lady of Good Health, is reflected in the college name and its Catholic heritage.</p>
@@ -105,6 +93,18 @@ export default function AboutPage() {
               <div><dt>Campus address</dt><dd>Bishop Sundaram Campus, Pudukkottai Road, Thanjavur, Tamil Nadu 613007</dd></div>
             </dl>
             <a className="college-reference external-link" href={`${collegeSite}/college-profile`}>Official college profile source <span aria-hidden="true">↗</span></a>
+          </section>
+          <section id="management" tabIndex={-1} aria-labelledby="management-title">
+            <h2 className="section-title" id="management-title">College Management</h2>
+            <Management compact />
+          </section>
+          <section id="administration" tabIndex={-1} aria-labelledby="administration-title">
+            <h2 className="section-title" id="administration-title">Administration</h2>
+            <AdministrationTabs />
+          </section>
+          <section id="officials" tabIndex={-1} aria-labelledby="officials-title">
+            <h2 className="section-title" id="officials-title">Officials</h2>
+            <Management compact members={officials} />
           </section>
         </div>
       </div>

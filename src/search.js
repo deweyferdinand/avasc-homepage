@@ -1,6 +1,7 @@
 import { programmes, notices, documents } from "./admissionsData.js";
 import { founder, management, officials, managementProfileHref } from "./managementData.js";
 import { administrationSections, administrationHref } from "./administrationData.js";
+import { tamilText } from "./language.js";
 const degrees = [
   [/\b(?:m\.?\s*b\.?\s*a)\b\.?/g,"mba"], [/\b(?:b\.?\s*b\.?\s*a)\b\.?/g,"bba"],
   [/\b(?:b\.?\s*c\.?\s*a)\b\.?/g,"bca"], [/\b([bm])\.?\s*com\b\.?/g,"$1com"],
@@ -20,7 +21,8 @@ export function searchSite(items,query) {
   const seen=new Set();
   return items.map((item,index)=>{
     if(item.intent && (!terms.some(term=>item.intent.some(word=>variants(term).includes(word))) || !terms.some(term=>normalize(item.programmeTitle).split(" ").includes(term))))return null;
-    const title=normalize(item.title), details=normalize(item.detail+" "+(item.keywords||""));
+    const tamilQuery=/[\u0B80-\u0BFF]/u.test(q);
+    const title=normalize(tamilQuery?tamilText(item.title):item.title), details=normalize(item.detail+" "+(item.keywords||"")+(tamilQuery?" "+tamilText(item.detail)+" "+tamilText(item.title):""));
     const tokens=title.split(" "), info=details.split(" ");
     let score=0;
     for(const term of terms){

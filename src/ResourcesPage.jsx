@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { resourceGroups } from "./resourceContent.js";
+import { tamilText } from "./language.js";
 
 const normalize = text => text.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
 
@@ -9,7 +10,7 @@ export default function ResourcesPage() {
   const groups = resourceGroups.map(group => ({
     ...group,
     links: group.links.filter(item => words.every(word =>
-      normalize([group.title, item.label, item.note].join(" ")).includes(word))),
+      normalize([group.title, item.label, item.note, tamilText(group.title), tamilText(item.label), tamilText(item.note)].join(" ")).includes(word))),
   })).filter(group => group.links.length);
   const count = groups.reduce((sum, group) => sum + group.links.length, 0);
 

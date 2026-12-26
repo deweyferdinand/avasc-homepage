@@ -6,6 +6,7 @@ import AboutPage from "./AboutPage.jsx";
 import StaffPage from "./StaffPage.jsx";
 import Management from "./Management.jsx";
 import ManagementProfilePage from "./ManagementProfilePage.jsx";
+import LanguageSwitch from "./LanguageSwitch.jsx";
 import { collegeProfiles, managementProfileHref } from "./managementData.js";
 import ResourcesPage from "./ResourcesPage.jsx";
 import { resourceGroups } from "./resourceContent.js";
@@ -322,6 +323,7 @@ function App({ page = "home", path = window.location.pathname }) {
               <Link href="/resources">Resources</Link>
               <Link href="/alumni">Alumni</Link>
               <Link href="/contact">Contact</Link>
+              <div className="language-switch-desktop"><LanguageSwitch /></div>
             </nav>
           </div>
         </div>
@@ -358,6 +360,7 @@ function App({ page = "home", path = window.location.pathname }) {
             <div className="mobile-nav-groups">{mobileNavGroups.map(([title,links])=><div className="mobile-nav-group" key={title}><h2>{title}</h2><div>{links.map(([label,target])=><Link key={target} href={target} onClick={closeMenu} aria-current={navCurrent(target)}>{label}</Link>)}</div></div>)}</div>
           </nav>
           <div className="nav-actions">
+            <div className="language-switch-mobile"><LanguageSwitch /></div>
             <Button
               ref={searchButton}
               ariaLabel={searchOpen ? "Close site search" : "Open site search"}
