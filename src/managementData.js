@@ -8,6 +8,7 @@ export const management = [
   },
   {
     role: "Secretary", designation: "Secretary and Correspondent", name: "Rev. Dr. A. John Zacharias",
+    portrait: "/staff/secretary-portrait.jpg", officePhoto: "/staff/secretary-office.jpg",
     qualifications: "M.A., M.Phil., S.T.D.",
     profile: "Rev. Dr. A. John Zacharias serves as Secretary and Correspondent of Annai Vailankanni Arts and Science College. The college's published administrative body identifies him as its convener.",
     profileSources: [["Official Correspondent's Desk", "https://avasctnj.edu.in/correspondent"], ["AVASC Administrative Body", "https://avasctnj.edu.in/administrative-body"]],
@@ -15,6 +16,7 @@ export const management = [
   },
   {
     role: "Principal", name: "Dr A John Peter",
+    portrait: "/staff/principal-portrait.jpg", officePhoto: "/staff/principal-office.jpg",
     qualifications: "M.A., M.A., M.A., M.Phil., M.Ed., Ph.D.",
     profile: "Dr A John Peter is an academic from the Tamil department. His published profile identifies toponymy, the study of place names, as his specialization, with research interests in Sangam literature and Tamil history. He has taught at government arts colleges in Tiruvarur and Kudavasal and guided doctoral research.",
     profileSources: [["Official Principal's Desk", "https://avasctnj.edu.in/principal"]],
@@ -30,14 +32,56 @@ export const management = [
   },
 ];
 
+export const officials = [
+  {
+    role: "Vice Principal & Dean of Science",
+    slug: "vice-principal-dean-of-science",
+    group: "officials",
+    portrait: null,
+    name: null,
+    qualifications: null,
+    profile: null,
+    profileSources: [],
+    message: null,
+  },
+  {
+    role: "Dean of Arts",
+    slug: "dean-of-arts",
+    group: "officials",
+    portrait: null,
+    name: null,
+    qualifications: null,
+    profile: null,
+    profileSources: [],
+    message: null,
+  },
+  {
+    role: "Dean of Infrastructure",
+    slug: "dean-of-infrastructure",
+    group: "officials",
+    portrait: null,
+    name: null,
+    qualifications: null,
+    profile: null,
+    profileSources: [],
+    message: null,
+  },
+];
+
+export const collegeProfiles = [...management, ...officials];
+export const profileName = person => person.name || person.designation || person.role;
+export const profileGroup = person => person.group === "officials" ? "Officials" : "College Management";
+export const profileGroupAnchor = person => person.group === "officials" ? "officials" : "management";
+export const managementPortrait = person => person.portrait === null ? null : person.portrait || `/staff/${person.role.toLowerCase()}.jpg`;
+
 export const founder = {
   name: "Most Rev. Dr. M. Devadass Ambrose",
   designation: "Bishop of Thanjavur at the time of founding",
   photo: "/staff/founder-devadass-ambrose.jpg",
 };
 
-export const managementAnchor = person => "leader-" + person.role.toLowerCase();
-export const managementProfileHref = person => "/management/" + person.role.toLowerCase();
+export const managementAnchor = person => (person.group === "officials" ? "official-" : "leader-") + (person.slug || person.role.toLowerCase());
+export const managementProfileHref = person => "/" + profileGroupAnchor(person) + "/" + (person.slug || person.role.toLowerCase());
 
 // URL fragments do not reach the server. Preserve shared links from the former
 // Faculty leadership section before rendering the page.

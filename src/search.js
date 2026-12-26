@@ -1,5 +1,5 @@
 import { programmes, notices, documents } from "./admissionsData.js";
-import { founder, management, managementProfileHref } from "./managementData.js";
+import { founder, management, officials, managementProfileHref } from "./managementData.js";
 import { administrationSections, administrationHref } from "./administrationData.js";
 const degrees = [
   [/\b(?:m\.?\s*b\.?\s*a)\b\.?/g,"mba"], [/\b(?:b\.?\s*b\.?\s*a)\b\.?/g,"bba"],
@@ -56,6 +56,7 @@ export const prioritySearchItems=[
  {title:"Administration",href:"/about#administration",detail:"College governance, councils and organogram"},
  ...administrationSections.map(item=>({title:item.title,href:administrationHref(item),detail:"College administration",keywords:item.id})),
  {title:"Officials",href:"/about#officials",detail:"College officials"},
+ ...officials.map(person=>({title:person.role,href:managementProfileHref(person),detail:[person.name,"College officials"].filter(Boolean).join(" - "),keywords:person.slug+" "+(person.slug.startsWith("vice-principal")?"vice principle":"")})),
  {title:"NAAC accreditation",href:"/quality#naac",detail:"A+ grade, quality assurance and reports"},
  {title:"IQAC",href:"/quality#iqac",detail:"Internal Quality Assurance Cell"},
  {title:"Admission status and application",href:"/admissions#apply",detail:"Dates, next intake, application and enquiry"},

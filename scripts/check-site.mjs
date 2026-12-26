@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { detailRoutes } from "./generate-pages.mjs";
 import { programmes } from "../src/admissionsData.js";
 import { searchSite, prioritySearchItems } from "../src/search.js";
-import { founder, management, managementAnchor, managementProfileHref, legacyManagementDestination } from "../src/managementData.js";
+import { founder, management, officials, managementAnchor, managementProfileHref, managementPortrait, legacyManagementDestination } from "../src/managementData.js";
 import { administrationSections, administrationHref } from "../src/administrationData.js";
 const config=JSON.parse(fs.readFileSync("vercel.json","utf8"));
 assert.equal(programmes.length,29);
@@ -21,6 +21,7 @@ for(const redirect of config.redirects){
 const queries={fees:"/admissions#fees",hostel:"/hostel",syllabus:"/student-services#syllabus",result:"/student-services#examinations",principal:"/management/principal",NAAC:"/quality#naac",MBA:"/programmes/mba","B.Com Bank Management":"/programmes/bcom-bank-management","MBA fees":"/programmes/mba#fees","MBA tuition":"/programmes/mba#fees","hostel fees":"/hostel#admission","admission form":"/admissions#enquiry","MBA eligibility":"/programmes/mba#eligibility","MBA syllabus":"/programmes/mba#subjects","MBA careers":"/programmes/mba#careers","revaluation form":"/student-services#forms","college management":"/about#management","college leadership":"/about#management","Bishop of Tanjore":"/management/bishop","Secretary and Correspondent":"/management/secretary",administrator:"/management/administrator","John Zacharias":"/management/secretary"};
 Object.assign(queries,{Chairman:"/management/bishop",Founder:"/about#founder","Devadass Ambrose":"/about#founder"});
 Object.assign(queries,{Administration:"/about#administration",Officials:"/about#officials",Organogram:"/about?administration=organogram#administration","Academic Council":"/about?administration=academic-council#administration"});
+Object.assign(queries,{"Vice Principal":"/officials/vice-principal-dean-of-science","Vice Principle":"/officials/vice-principal-dean-of-science","Dean of Science":"/officials/vice-principal-dean-of-science","Dean of Arts":"/officials/dean-of-arts","Dean of Infrastructure":"/officials/dean-of-infrastructure"});
 for(const [q,expected] of Object.entries(queries)){
  assert.equal(searchSite(prioritySearchItems,q)[0]?.href,expected,q);
 }
@@ -39,12 +40,21 @@ assert.equal(legacyManagementDestination("/about","#leader-principal"),null);
 for(const person of management){
  const anchor="#"+managementAnchor(person);
  assert.equal(legacyManagementDestination("/staff/",anchor),"/about"+anchor);
- assert.ok(fs.existsSync("dist/staff/"+person.role.toLowerCase()+".jpg"),person.role);
+ assert.ok(fs.existsSync("dist"+managementPortrait(person)),person.role);
+ if(person.officePhoto) assert.ok(fs.existsSync("dist"+person.officePhoto),person.role+" office photograph");
  assert.ok(fs.existsSync("dist"+managementProfileHref(person)+"/index.html"),person.role+" profile page");
  assert.ok(person.qualifications&&person.profile&&person.message&&person.profileSources.length,person.role+" profile content");
+}
+assert.deepEqual(officials.map(person=>person.role),["Vice Principal & Dean of Science","Dean of Arts","Dean of Infrastructure"]);
+assert.equal(new Set(officials.map(managementAnchor)).size,3);
+for(const person of officials){
+ assert.ok(fs.existsSync("dist"+managementProfileHref(person)+"/index.html"),person.role+" profile page");
+ assert.equal(config.rewrites.find(r=>r.source===managementProfileHref(person))?.destination,managementProfileHref(person)+"/index.html");
+ assert.equal(managementPortrait(person),null,person.role+" neutral placeholder");
+ assert.equal(legacyManagementDestination("/staff","#"+managementAnchor(person)),null);
 }
 for(const [route,profile] of [["/principal","principal"],["/correspondent","secretary"],["/administrator","administrator"]]){
  assert.equal(config.redirects.find(r=>r.source===route)?.destination,"/management/"+profile);
 }
 for(const q of Object.keys(queries)){const hits=searchSite(prioritySearchItems,q);assert.equal(new Set(hits.map(x=>x.href)).size,hits.length,q+" duplicate destinations");}
-console.log("PASS: "+Object.keys(detailRoutes).length+" native detail routes, "+config.redirects.length+" legacy redirects, "+Object.keys(queries).length+" search regression queries, 29 unique programmes, 5 campus images, management order, four management profile pages, Chairman designation, Founder portrait and legacy bookmarks.");
+console.log("PASS: "+Object.keys(detailRoutes).length+" native detail routes, "+config.redirects.length+" legacy redirects, "+Object.keys(queries).length+" search regression queries, 29 unique programmes, 5 campus images, management order, four management and three Officials profile pages, Chairman designation, Founder portrait and legacy bookmarks.");

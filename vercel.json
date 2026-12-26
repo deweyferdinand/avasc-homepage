@@ -300,6 +300,18 @@
       "destination": "/management/administrator/index.html"
     },
     {
+      "source": "/officials/vice-principal-dean-of-science",
+      "destination": "/officials/vice-principal-dean-of-science/index.html"
+    },
+    {
+      "source": "/officials/dean-of-arts",
+      "destination": "/officials/dean-of-arts/index.html"
+    },
+    {
+      "source": "/officials/dean-of-infrastructure",
+      "destination": "/officials/dean-of-infrastructure/index.html"
+    },
+    {
       "source": "/programmes/:slug",
       "destination": "/programmes/:slug/index.html"
     }

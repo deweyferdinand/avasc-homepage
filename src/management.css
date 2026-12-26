@@ -27,6 +27,22 @@
 }
 .management-portrait { flex: 0 0 auto; width: min(100%, 10rem); height: 12rem; }
 .management-portrait img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.management-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  color: var(--color-forest);
+  background: #ebefe9;
+  font-size: .875rem;
+  text-align: center;
+}
+.management-placeholder .placeholder-person { flex: 0 0 auto; }
+.management-placeholder > span:last-child { padding-inline: .25rem; }
 .management-card figcaption { display: flex; flex-direction: column; flex: 1; width: 100%; gap: .4rem; margin-top: 1rem; line-height: 1.45; }
 .management-card strong { color: var(--color-ink); font-size: 1rem; }
 .management-card figcaption span { color: var(--color-muted); font-size: .9375rem; }
@@ -69,6 +85,9 @@
 .founder-card:target { outline: 3px solid var(--color-leaf); outline-offset: 3px; }
 .management-profile-hero { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: center; }
 .management-profile-hero .management-profile-photo { width: 100%; max-width: 13rem; height: auto; aspect-ratio: 5 / 6; object-fit: contain; background: #fff; border: 3px solid var(--color-gold); border-radius: 3px; }
+.management-profile-hero .management-placeholder { background: #ebefe9; }
+.management-profile-hero-office { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.management-profile-hero-office .management-profile-photo { max-width: none; aspect-ratio: 3 / 2; }
 .management-profile-designation { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--color-gold-soft); font-weight: 600; margin-bottom: .6rem; }
 .management-profile-name { font-size: clamp(2rem, 4.5vw, 3.6rem); line-height: 1.12; overflow-wrap: anywhere; }
 .management-profile-qualifications { margin-top: .85rem; color: var(--color-paper); font-size: 1rem; line-height: 1.6; }
@@ -86,6 +105,9 @@
 .management-profile-aside span { color: var(--color-muted); font-size: .875rem; }
 .management-profile-aside a[aria-current="page"] { background: var(--color-cream); border-left: 3px solid var(--color-gold); }
 .management-profile-aside a:hover strong { text-decoration: underline; }
+@media (min-width: 1150px) {
+  .management-grid-officials { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 940px) {
   .management-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -93,6 +115,8 @@
   .management-profile-content { grid-template-columns: minmax(0, 1fr); }
   .management-profile-hero { grid-template-columns: minmax(0, 1fr); }
   .management-profile-hero .management-profile-photo { max-width: 9rem; }
+  .management-profile-hero-office .management-profile-photo { max-width: none; }
+  .management-profile-hero-office > div { order: -1; }
 }
 @media (max-width: 460px) {
   .management-grid { grid-template-columns: minmax(0, 1fr); }

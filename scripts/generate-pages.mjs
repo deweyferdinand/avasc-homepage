@@ -1,14 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { programmes } from "../src/admissionsData.js";
-import { management, managementProfileHref } from "../src/managementData.js";
+import { collegeProfiles, managementProfileHref, profileName, profileGroup } from "../src/managementData.js";
 export const detailRoutes = {
   "/programmes": "Programmes", "/admissions": "Admissions", "/campus": "Campus life",
   "/hostel": "Hostel accommodation", "/placements": "Careers and placements",
   "/research": "Research", "/news": "News and notices", "/student-services": "Student services",
   "/quality": "IQAC and NAAC", "/contact": "Contact AVASC", "/alumni": "Alumni",
   ...Object.fromEntries(programmes.map(p=>[p.href,p.title])),
-  ...Object.fromEntries(management.map(person=>[managementProfileHref(person),person.name+" | College Management"])),
+  ...Object.fromEntries(collegeProfiles.map(person=>[managementProfileHref(person),profileName(person)+" | "+profileGroup(person)])),
 };
 export function generatePages() {
  const pages=[];

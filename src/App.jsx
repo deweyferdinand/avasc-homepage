@@ -6,7 +6,7 @@ import AboutPage from "./AboutPage.jsx";
 import StaffPage from "./StaffPage.jsx";
 import Management from "./Management.jsx";
 import ManagementProfilePage from "./ManagementProfilePage.jsx";
-import { management, managementProfileHref } from "./managementData.js";
+import { collegeProfiles, managementProfileHref } from "./managementData.js";
 import ResourcesPage from "./ResourcesPage.jsx";
 import { resourceGroups } from "./resourceContent.js";
 import SectionImage from "./SectionImage.jsx";
@@ -232,7 +232,7 @@ function SectionIntro({
 
 function App({ page = "home", path = window.location.pathname }) {
   const isAbout = page === "about";
-  const activeManagement = management.find(person=>managementProfileHref(person)===path.replace(/\/$/,""));
+  const activeManagement = collegeProfiles.find(person=>managementProfileHref(person)===path.replace(/\/$/,""));
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -286,7 +286,7 @@ function App({ page = "home", path = window.location.pathname }) {
     ...navItems.map(item => ({ title: item.label, href: item.target, detail: item.target.startsWith("/#") ? "Homepage section" : "College page" })),
     { title: "Programmes and eligibility", href: "/programmes", detail: "Academic pathways" },
     { title: "College history", href: "/about#history", detail: "About AVASC" },
-    { title: "Annai Velankanni Matha", href: "/about#madha", detail: "Our Lady of Good Health · College heritage", keywords: "Vellankanni Madha Vailankanni Matha Velankanni Madha Arokia Matha" },
+    { title: "Annai Velankanni", href: "/about#madha", detail: "Our Lady of Good Health · College heritage", keywords: "Vellankanni Madha Vailankanni Matha Velankanni Madha Arokia Matha" },
     { title: "College profile", href: "/about#profile", detail: "Institutional facts" },
     { title: "Vision and mission", href: "/about#mission", detail: "About AVASC" },
     { title: "Hostel accommodation", href: "/hostel", detail: "Campus life and facilities" },
@@ -496,7 +496,7 @@ function App({ page = "home", path = window.location.pathname }) {
             <SectionImage
                 name="annai-velankanni-matha"
               className="about-image"
-                alt="Annai Velankanni Matha in her traditional golden sari and red-and-gold crown, holding the crowned infant Jesus and a sceptre."
+                alt="Annai Velankanni in her traditional golden sari and red-and-gold crown, holding the crowned infant Jesus and a sceptre."
             />
             <div className="about-copy">
               <SectionIntro

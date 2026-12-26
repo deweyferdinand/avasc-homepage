@@ -1,5 +1,6 @@
 import SectionImage from "./SectionImage.jsx";
 import Management, { FounderCard } from "./Management.jsx";
+import { officials } from "./managementData.js";
 import AdministrationTabs from "./AdministrationTabs.jsx";
 import useCurrentSection from "./useCurrentSection.js";
 
@@ -42,7 +43,7 @@ export default function AboutPage() {
           <a href="#management" aria-current={active === "management" ? "location" : undefined}>College Management</a>
           <a href="#administration" aria-current={active === "administration" ? "location" : undefined}>Administration</a>
           <a href="#officials" aria-current={active === "officials" ? "location" : undefined}>Officials</a>
-          <a href="#madha" aria-current={active === "madha" ? "location" : undefined}>Annai Velankanni Matha</a>
+          <a href="#madha" aria-current={active === "madha" ? "location" : undefined}>Annai Velankanni</a>
           <a href="#mission" aria-current={active === "mission" ? "location" : undefined}>Vision and mission</a>
           <a href="#profile" aria-current={active === "profile" ? "location" : undefined}>College profile</a>
           <a href="/resources#governance">Governance resources</a>
@@ -69,18 +70,18 @@ export default function AboutPage() {
           </section>
           <section id="officials" tabIndex={-1} aria-labelledby="officials-title">
             <h2 className="section-title" id="officials-title">Officials</h2>
-            <p>Details of college officials are yet to be provided by the college.</p>
+            <Management compact members={officials} />
           </section>
           <section id="madha" tabIndex={-1} aria-labelledby="madha-title">
-            <h2 className="section-title" id="madha-title">Annai Velankanni Matha</h2>
-            <p>Annai Velankanni Matha, honoured as Our Lady of Good Health, is reflected in the college name and its Catholic heritage.</p>
+            <h2 className="section-title" id="madha-title">Annai Velankanni</h2>
+            <p>Annai Velankanni, honoured as Our Lady of Good Health, is reflected in the college name and its Catholic heritage.</p>
             <figure className="college-devotion">
               <SectionImage
                 name="annai-velankanni-matha"
-                alt="Annai Velankanni Matha in her traditional golden sari and red-and-gold crown, holding the crowned infant Jesus and a sceptre."
+                alt="Annai Velankanni in her traditional golden sari and red-and-gold crown, holding the crowned infant Jesus and a sceptre."
                 sizes="(max-width: 740px) 94vw, (max-width: 1120px) 62vw, 704px"
               />
-              <figcaption>Annai Velankanni Matha (Our Lady of Good Health)</figcaption>
+              <figcaption>Annai Velankanni (Our Lady of Good Health)</figcaption>
             </figure>
           </section>
           <section id="mission" tabIndex={-1} aria-labelledby="mission-title">
