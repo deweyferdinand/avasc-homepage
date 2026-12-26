@@ -281,7 +281,7 @@ function App({ page = "home", path = window.location.pathname }) {
     ...navItems.map(item => ({ title: item.label, href: item.target, detail: item.target.startsWith("/#") ? "Homepage section" : "College page" })),
     { title: "Programmes and eligibility", href: "/programmes", detail: "Academic pathways" },
     { title: "College history", href: "/about#history", detail: "About AVASC" },
-    { title: "Vellankanni Madha", href: "/about#madha", detail: "College heritage" },
+    { title: "Annai Velankanni Matha", href: "/about#madha", detail: "Our Lady of Good Health · College heritage", keywords: "Vellankanni Madha Vailankanni Matha Velankanni Madha Arokia Matha" },
     { title: "College leadership", href: "/staff#leadership", detail: "Faculty & staff" },
     ...leadership.map(person => ({ title: person.name, href: "/staff#leader-" + person.role.toLowerCase(), detail: person.designation || person.role })),
     { title: "College profile", href: "/about#profile", detail: "Institutional facts" },
@@ -491,9 +491,9 @@ function App({ page = "home", path = window.location.pathname }) {
         <section aria-labelledby="about-title" className="section about-section" id="about" tabIndex={-1}>
           <div className="container split-layout">
             <SectionImage
-                name="velankanni-coast"
+                name="annai-velankanni-matha"
               className="about-image"
-                alt="Watercolour of Vellankanni Madha holding the infant Jesus, with the white basilica beside the sea."
+                alt="Annai Velankanni Matha in her traditional golden sari and red-and-gold crown, holding the crowned infant Jesus and a sceptre."
             />
             <div className="about-copy">
               <SectionIntro

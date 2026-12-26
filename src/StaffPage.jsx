@@ -4,9 +4,9 @@ import "./staff.css";
 
 export const leadership = [
   { role: "Bishop", designation: "Bishop of Tanjore", name: "Most. Rev. Dr. T. Sagayaraj" },
-  { role: "Administrator", name: "Rev Fr Arone M" },
-  { role: "Principal", name: "Dr A John Peter" },
   { role: "Secretary", designation: "Secretary and Correspondent", name: "Rev. Dr. A. John Zacharias" },
+  { role: "Principal", name: "Dr A John Peter" },
+  { role: "Administrator", name: "Rev Fr Arone M" },
 ];
 
 const normalize = value => value.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");

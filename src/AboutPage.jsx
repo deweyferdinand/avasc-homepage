@@ -37,7 +37,7 @@ export default function AboutPage() {
         <nav aria-label="On this page" className="college-index">
           <h2>On this page</h2>
           <a href="#history" aria-current={active === "history" ? "location" : undefined}>Our history</a>
-          <a href="#madha" aria-current={active === "madha" ? "location" : undefined}>Vellankanni Madha</a>
+          <a href="#madha" aria-current={active === "madha" ? "location" : undefined}>Annai Velankanni Matha</a>
           <a href="#mission" aria-current={active === "mission" ? "location" : undefined}>Vision and mission</a>
           <a href="#profile" aria-current={active === "profile" ? "location" : undefined}>College profile</a>
           <a href="/staff#leadership">College leadership</a>
@@ -55,15 +55,15 @@ export default function AboutPage() {
             <a className="college-reference external-link" href={`${collegeSite}/history`}>Official history source <span aria-hidden="true">↗</span></a>
             </section>
           <section id="madha" tabIndex={-1} aria-labelledby="madha-title">
-            <h2 className="section-title" id="madha-title">Vellankanni Madha</h2>
-            <p>Our Lady of Good Health is reflected in the college name and its Catholic heritage.</p>
+            <h2 className="section-title" id="madha-title">Annai Velankanni Matha</h2>
+            <p>Annai Velankanni Matha, honoured as Our Lady of Good Health, is reflected in the college name and its Catholic heritage.</p>
             <figure className="college-devotion">
               <SectionImage
-                name="velankanni-portrait"
-                alt="Devotional portrait of Vellankanni Madha in a gold sari, holding the crowned infant Jesus."
+                name="annai-velankanni-matha"
+                alt="Annai Velankanni Matha in her traditional golden sari and red-and-gold crown, holding the crowned infant Jesus and a sceptre."
                 sizes="(max-width: 740px) 94vw, (max-width: 1120px) 62vw, 704px"
               />
-              <figcaption>Vellankanni Madha, Our Lady of Good Health</figcaption>
+              <figcaption>Annai Velankanni Matha (Our Lady of Good Health)</figcaption>
             </figure>
           </section>
           <section id="mission" tabIndex={-1} aria-labelledby="mission-title">
